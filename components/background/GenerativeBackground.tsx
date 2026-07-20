@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { createFlowField, FlowFieldHandle } from "@/lib/generative/flowField";
 
@@ -23,7 +23,6 @@ const PALETTE = [
 export default function GenerativeBackground() {
   const pathname = usePathname();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [ready, setReady] = useState(false);
   const isHome = /^\/(fr|en)$/.test(pathname);
 
   useEffect(() => {
@@ -76,7 +75,10 @@ export default function GenerativeBackground() {
     mql.addEventListener("change", onMqlChange);
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibility);
-    setReady(true);
+
+    // Fondu d'apparition une fois le moteur prêt (sans re-render React)
+    canvas.classList.remove("opacity-0", "opacity-100", "opacity-40");
+    canvas.classList.add(isHome ? "opacity-100" : "opacity-40");
 
     return () => {
       mql.removeEventListener("change", onMqlChange);
@@ -92,9 +94,7 @@ export default function GenerativeBackground() {
     <div className="fixed inset-0 -z-10 overflow-hidden bg-[#0a0a0f]" aria-hidden="true">
       <canvas
         ref={canvasRef}
-        className={`absolute inset-0 w-full h-full transition-opacity duration-[1500ms] ease-out ${
-          ready ? (isHome ? "opacity-100" : "opacity-40") : "opacity-0"
-        }`}
+        className="absolute inset-0 w-full h-full transition-opacity duration-[1500ms] ease-out opacity-0"
       />
 
       {/* Léger vignettage pour garder le texte lisible */}

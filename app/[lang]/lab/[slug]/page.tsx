@@ -11,6 +11,9 @@ interface Props {
   params: Promise<{ lang: Language; slug: string }>;
 }
 
+// Slug inconnu → aucune tentative de rendu : 404 globale directement
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return labItems.map((item) => ({ slug: item.slug }));
 }

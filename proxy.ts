@@ -28,6 +28,9 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Tout sauf les internals Next, l'API et les fichiers statiques (contenant un point)
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  // Seuls les chemins SANS préfixe de locale ont besoin d'une redirection.
+  // On exclut aussi les internals Next, l'API, apple-icon et les fichiers
+  // statiques (contenant un point) — ainsi les URLs inconnues sous /fr ou /en
+  // sont servies par la 404 globale sans passer par le proxy.
+  matcher: ["/((?!fr(?:/|$)|en(?:/|$)|_next|api|apple-icon|.*\\..*).*)"],
 };

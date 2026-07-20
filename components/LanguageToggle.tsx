@@ -7,13 +7,17 @@ interface LanguageToggleProps {
   current: Language;
 }
 
+function persistLanguage(language: Language) {
+  document.cookie = `lang=${language};path=/;max-age=31536000;samesite=lax`;
+}
+
 export default function LanguageToggle({ current }: LanguageToggleProps) {
   const pathname = usePathname();
   const router = useRouter();
 
   function switchTo(next: Language) {
     if (next === current) return;
-    document.cookie = `lang=${next};path=/;max-age=31536000;samesite=lax`;
+    persistLanguage(next);
     const rest = pathname.replace(/^\/(fr|en)(?=\/|$)/, "");
     router.push(`/${next}${rest}`);
   }

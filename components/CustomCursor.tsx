@@ -1,6 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+
+function subscribeToPointerPreferences(onChange: () => void) {
+  const finePointer = window.matchMedia("(pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  finePointer.addEventListener("change", onChange);
+  reducedMotion.addEventListener("change", onChange);
+  return () => {
+    finePointer.removeEventListener("change", onChange);
+    reducedMotion.removeEventListener("change", onChange);
+  };
+}
+
+function cursorPreferenceSnapshot() {
+  return (
+    window.matchMedia("(pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
 
 /**
  * Curseur custom : un point qui suit le pointeur et un anneau lerpé qui
@@ -10,23 +28,7 @@ import { useEffect, useRef, useState } from "react";
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    const finePointer = window.matchMedia("(pointer: fine)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const compute = () => finePointer.matches && !reducedMotion.matches;
-    setEnabled(compute());
-
-    const onChange = () => setEnabled(compute());
-    finePointer.addEventListener("change", onChange);
-    reducedMotion.addEventListener("change", onChange);
-    return () => {
-      finePointer.removeEventListener("change", onChange);
-      reducedMotion.removeEventListener("change", onChange);
-    };
-  }, []);
+  const enabled = useSyncExternalStore(subscribeToPointerPreferences, cursorPreferenceSnapshot, () => false);
 
   useEffect(() => {
     if (!enabled) {

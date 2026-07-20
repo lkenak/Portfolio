@@ -14,8 +14,9 @@ interface LayoutProps {
   params: Promise<{ lang: string }>;
 }
 
-export const dynamicParams = false;
-
+// Pas de dynamicParams=false ici : il court-circuiterait le catch-all
+// [...rest] et la 404 localisée. Les locales inconnues sont rejetées
+// via isLanguage() → notFound() dans le layout.
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
