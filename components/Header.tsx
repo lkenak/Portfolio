@@ -27,24 +27,25 @@ export default function Header({ language }: HeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#0a0a0f]/40 backdrop-blur-2xl">
+    <header className="sticky top-0 z-50 border-b border-line bg-ink/70 backdrop-blur-md">
       <nav className="max-w-6xl mx-auto px-6 sm:px-8 py-4 flex items-center justify-between">
         <Link
           href={localePath(language, "/")}
-          className="text-base font-semibold tracking-tight text-white/70 hover:text-white transition-colors duration-400"
+          className="font-mono text-sm font-medium tracking-tight text-paper/80 hover:text-paper transition-colors duration-300"
         >
           {site.shortName}
         </Link>
-        <div className="flex items-center gap-4 sm:gap-5">
-          <ul className="flex gap-4 sm:gap-6 text-[13px] font-medium text-white/35">
-            {navLinks.map((link) => (
+        <div className="flex items-center gap-4 sm:gap-6">
+          <ul className="flex gap-4 sm:gap-6">
+            {navLinks.map((link, index) => (
               <li key={link.href}>
                 <Link
                   href={localePath(language, link.href)}
-                  className={`hover:text-white/80 transition-colors duration-400 ${
-                    isActive(link.href) ? "text-white/80" : ""
+                  className={`bp-label transition-colors duration-300 ${
+                    isActive(link.href) ? "text-accent" : "text-muted hover:text-paper"
                   }`}
                 >
+                  <span className="hidden sm:inline text-faint mr-1">{index}.</span>
                   {link.label}
                 </Link>
               </li>

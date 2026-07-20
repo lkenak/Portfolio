@@ -21,39 +21,37 @@ function cursorPreferenceSnapshot() {
 }
 
 /**
- * Curseur custom : un point qui suit le pointeur et un anneau lerpé qui
- * grossit sur les éléments interactifs. Activé uniquement sur pointeur fin
- * et sans prefers-reduced-motion.
+ * Réticule de mesure : deux lignes de construction pleine largeur/hauteur,
+ * un repère au pointeur et un relevé de coordonnées en mono.
+ * Actif uniquement sur pointeur fin, sans prefers-reduced-motion.
  */
 export default function CustomCursor() {
+  const hRef = useRef<HTMLDivElement>(null);
+  const vRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const readoutRef = useRef<HTMLDivElement>(null);
   const enabled = useSyncExternalStore(subscribeToPointerPreferences, cursorPreferenceSnapshot, () => false);
 
   useEffect(() => {
-    if (!enabled) {
-      document.body.classList.remove("cursor-hidden");
-      return;
-    }
-
-    document.body.classList.add("cursor-hidden");
+    if (!enabled) return;
 
     const pos = { x: -100, y: -100 };
-    const ring = { x: -100, y: -100 };
     let hovering = false;
     let visible = false;
     let rafId: number;
 
+    const setVisible = (value: boolean) => {
+      visible = value;
+      const opacity = value ? "1" : "0";
+      for (const ref of [hRef, vRef, dotRef, readoutRef]) {
+        if (ref.current) ref.current.style.opacity = opacity;
+      }
+    };
+
     const onMove = (e: PointerEvent) => {
       pos.x = e.clientX;
       pos.y = e.clientY;
-      if (!visible) {
-        visible = true;
-        ring.x = pos.x;
-        ring.y = pos.y;
-        if (dotRef.current) dotRef.current.style.opacity = "1";
-        if (ringRef.current) ringRef.current.style.opacity = "1";
-      }
+      if (!visible) setVisible(true);
     };
 
     const onOver = (e: PointerEvent) => {
@@ -61,22 +59,22 @@ export default function CustomCursor() {
       hovering = !!target?.closest("a, button, [role=button], input, textarea, select, [data-cursor]");
     };
 
-    const onLeave = () => {
-      visible = false;
-      if (dotRef.current) dotRef.current.style.opacity = "0";
-      if (ringRef.current) ringRef.current.style.opacity = "0";
-    };
+    const onLeave = () => setVisible(false);
 
     const loop = () => {
       rafId = requestAnimationFrame(loop);
-      ring.x += (pos.x - ring.x) * 0.16;
-      ring.y += (pos.y - ring.y) * 0.16;
-      const scale = hovering ? 1.9 : 1;
+      if (hRef.current) hRef.current.style.transform = `translate3d(0, ${pos.y}px, 0)`;
+      if (vRef.current) vRef.current.style.transform = `translate3d(${pos.x}px, 0, 0)`;
       if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
+        dotRef.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%) scale(${hovering ? 1.8 : 1})`;
+        dotRef.current.style.borderColor = hovering ? "var(--color-accent)" : "rgba(233,231,226,0.6)";
       }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ring.x}px, ${ring.y}px, 0) translate(-50%, -50%) scale(${scale})`;
+      if (readoutRef.current) {
+        // Relevé placé en bas-droite du pointeur, rabattu si près du bord
+        const flipX = pos.x > window.innerWidth - 110;
+        const flipY = pos.y > window.innerHeight - 50;
+        readoutRef.current.style.transform = `translate3d(${pos.x + (flipX ? -86 : 14)}px, ${pos.y + (flipY ? -30 : 14)}px, 0)`;
+        readoutRef.current.textContent = `${Math.round(pos.x)} × ${Math.round(pos.y)}`;
       }
     };
 
@@ -90,7 +88,6 @@ export default function CustomCursor() {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerover", onOver);
       document.documentElement.removeEventListener("pointerleave", onLeave);
-      document.body.classList.remove("cursor-hidden");
     };
   }, [enabled]);
 
@@ -98,15 +95,29 @@ export default function CustomCursor() {
 
   return (
     <>
+      {/* Lignes de construction */}
+      <div
+        ref={hRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[90] h-px w-screen bg-paper/[0.09] opacity-0 transition-opacity duration-300"
+      />
+      <div
+        ref={vRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[90] w-px h-screen bg-paper/[0.09] opacity-0 transition-opacity duration-300"
+      />
+      {/* Repère */}
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full bg-white opacity-0 transition-opacity duration-300 mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[92] h-3 w-3 rounded-full border opacity-0 transition-opacity duration-300"
+        style={{ borderColor: "rgba(233,231,226,0.6)" }}
       />
+      {/* Relevé de coordonnées */}
       <div
-        ref={ringRef}
+        ref={readoutRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-8 w-8 rounded-full border border-white/70 opacity-0 transition-opacity duration-300 mix-blend-difference will-change-transform"
+        className="pointer-events-none fixed left-0 top-0 z-[92] font-mono text-[10px] tracking-[0.15em] text-faint opacity-0 transition-opacity duration-300 tabular-nums"
       />
     </>
   );

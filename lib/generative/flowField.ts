@@ -3,7 +3,7 @@ import { valueNoise2D } from "./noise";
 /**
  * Moteur flow-field sur Canvas 2D : des particules suivent un champ d'angles
  * bruité qui dérive lentement dans le temps ; le pointeur les repousse.
- * Utilisé par le fond du site (GenerativeBackground) et le lab FlowFieldStudio.
+ * Utilisé par le lab FlowFieldStudio.
  */
 
 export interface FlowFieldOptions {

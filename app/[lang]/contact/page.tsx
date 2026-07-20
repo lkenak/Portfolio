@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Github, Linkedin, Mail } from "lucide-react";
 import SectionWrapper from "@/components/SectionWrapper";
-import SpotlightCard from "@/components/SpotlightCard";
 import Reveal from "@/components/Reveal";
 import { Language, languageAlternates, uiCopy } from "@/lib/i18n";
 import { site } from "@/data/site";
@@ -24,58 +23,37 @@ export default async function ContactPage({ params }: ContactPageProps) {
   const copy = uiCopy[language];
 
   const channels = [
-    {
-      label: "Email",
-      value: site.email,
-      href: `mailto:${site.email}`,
-      icon: Mail,
-      external: false,
-    },
-    {
-      label: "LinkedIn",
-      value: site.linkedin.replace("https://www.", ""),
-      href: site.linkedin,
-      icon: Linkedin,
-      external: true,
-    },
-    {
-      label: "GitHub",
-      value: site.github.replace("https://", ""),
-      href: site.github,
-      icon: Github,
-      external: true,
-    },
+    { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: Mail, external: false },
+    { label: "LinkedIn", value: site.linkedin.replace("https://www.", ""), href: site.linkedin, icon: Linkedin, external: true },
+    { label: "GitHub", value: site.github.replace("https://", ""), href: site.github, icon: Github, external: true },
   ];
 
   return (
     <SectionWrapper className="min-h-[70vh] flex flex-col justify-center">
       <div className="max-w-3xl">
-        <p className="text-[11px] font-medium tracking-[0.35em] uppercase text-[rgba(var(--accent),0.6)] mb-6 fade-up">
-          Contact
-        </p>
-        <h1 className="text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.05] tracking-tight text-white/95 fade-up-delay text-glow">
+        <p className="bp-label text-accent mb-6 fade-up">Contact</p>
+        <h1 className="text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.05] tracking-tight text-paper fade-up-delay">
           {copy.contactTitle}
         </h1>
-        <p className="text-lg leading-relaxed text-white/55 mt-6 max-w-xl fade-up-delay-2">{copy.contactIntro}</p>
-        <p className="text-sm text-white/35 mt-3 fade-up-delay-2">{copy.contactAvailability}</p>
+        <p className="text-lg leading-relaxed text-muted mt-6 max-w-xl fade-up-delay-2">{copy.contactIntro}</p>
+        <p className="font-mono text-xs text-faint mt-3 fade-up-delay-2">{copy.contactAvailability}</p>
       </div>
 
       <div className="grid sm:grid-cols-3 gap-5 mt-14">
         {channels.map((channel, index) => (
           <Reveal key={channel.label} delay={index * 0.08}>
-            <SpotlightCard>
-              <a
-                href={channel.href}
-                {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group block rounded-2xl glass-panel p-6 smooth-lift hover:border-white/15"
-              >
-                <channel.icon className="h-5 w-5 text-[rgba(var(--accent),0.7)] mb-4" aria-hidden="true" />
-                <h2 className="text-base font-semibold text-white/75 group-hover:text-white/95 transition-colors">
-                  {channel.label}
-                </h2>
-                <p className="text-sm text-white/30 mt-1 break-all">{channel.value}</p>
-              </a>
-            </SpotlightCard>
+            <a
+              href={channel.href}
+              {...(channel.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group block bp-panel bp-panel-hover bp-corners p-6"
+            >
+              <span className="bp-corners-b" aria-hidden="true" />
+              <channel.icon className="h-4 w-4 text-accent mb-4" aria-hidden="true" />
+              <h2 className="text-base font-semibold text-paper/80 group-hover:text-paper transition-colors">
+                {channel.label}
+              </h2>
+              <p className="font-mono text-xs text-muted mt-1.5 break-all">{channel.value}</p>
+            </a>
           </Reveal>
         ))}
       </div>

@@ -3,6 +3,8 @@ import Link from "next/link";
 import SectionWrapper from "@/components/SectionWrapper";
 import ProjectCard from "@/components/ProjectCard";
 import LabCard from "@/components/LabCard";
+import Parallax from "@/components/Parallax";
+import Reveal from "@/components/Reveal";
 import { projects } from "@/data/projects";
 import { labItems } from "@/data/lab";
 import { Language, languageAlternates, localePath, uiCopy } from "@/lib/i18n";
@@ -31,77 +33,99 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-      {/* ── Hero: Full-viewport immersive introduction ─────────── */}
-      <section className="relative min-h-[92vh] flex items-end pb-20 sm:pb-28">
-        {/* Ambient glow — colored light that ties into the video palette */}
-        <div className="hero-ambient-glow -bottom-20 left-[-10%] w-[70%] h-[60%]" />
-        <div className="hero-ambient-glow -top-10 right-[-5%] w-[40%] h-[40%] opacity-50" />
+      {/* ── Hero : plan de titre, parallax au scroll ───────────── */}
+      <section className="relative min-h-[88vh] flex items-center border-b border-line">
+        <div className="max-w-6xl mx-auto w-full px-6 sm:px-8 py-24">
+          <Parallax amount={-30}>
+            <p className="bp-label text-accent mb-8 fade-up">{copy.heroRole}</p>
 
-        <div className="max-w-6xl mx-auto w-full px-6 sm:px-8">
-          {/* Role tag */}
-          <p className="text-[11px] font-medium tracking-[0.35em] uppercase text-[rgba(var(--accent),0.6)] mb-6 fade-up">
-            {copy.heroRole}
-          </p>
+            <h1 className="fade-up-delay">
+              <span className="block text-[clamp(2.6rem,7vw,5.6rem)] font-semibold leading-[1.02] tracking-tight text-paper">
+                {copy.heroTitle}
+              </span>
+              <span className="block mt-4 text-[clamp(1.2rem,2.6vw,1.9rem)] font-normal leading-snug text-muted max-w-3xl">
+                {copy.heroAccent}
+              </span>
+            </h1>
 
-          {/* Name & statement — brutalist large type */}
-          <h1 className="fade-up-delay text-glow">
-            <span className="block text-[clamp(2.4rem,6vw,5.2rem)] font-bold leading-[1.05] tracking-tight text-white/95">
-              {copy.heroTitle}
-            </span>
-            <span className="block mt-2 text-[clamp(1.2rem,2.8vw,2rem)] font-light leading-snug text-white/65 max-w-3xl">
-              {copy.heroAccent}
-            </span>
-          </h1>
+            <div className="flex items-center gap-4 mt-12 mb-10 fade-up-delay-2" aria-hidden="true">
+              <span className="bp-rule w-24" />
+              <span className="font-mono text-[10px] tracking-[0.2em] text-faint">GRDF × CNAM PARIS</span>
+              <span className="bp-rule flex-1 max-w-xs" />
+            </div>
 
-          {/* Thin divider — accent-colored to match glow */}
-          <div className="gradient-divider-accent w-full max-w-md mt-10 mb-8 fade-up-delay-2" />
+            <p className="text-sm sm:text-base leading-relaxed text-muted max-w-xl fade-up-delay-2">
+              {copy.heroDescription}
+            </p>
 
-          {/* Description */}
-          <p className="text-sm sm:text-base leading-relaxed text-white/55 max-w-xl fade-up-delay-2">
-            {copy.heroDescription}
-          </p>
+            <div className="flex gap-4 mt-10 fade-up-delay-3">
+              <Link
+                href={localePath(language, "/projects")}
+                className="bp-label px-5 py-3 border border-accent text-accent hover:bg-accent hover:text-ink transition-colors duration-300"
+              >
+                {copy.ctaProjects}
+              </Link>
+              <Link
+                href={localePath(language, "/lab")}
+                className="bp-label px-5 py-3 border border-line text-muted hover:text-paper hover:border-line-strong transition-colors duration-300"
+              >
+                {copy.ctaLab}
+              </Link>
+            </div>
+          </Parallax>
+        </div>
+
+        {/* Cote verticale décorative */}
+        <div className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3" aria-hidden="true">
+          <span className="w-px h-24 bg-line" />
+          <span className="font-mono text-[10px] tracking-[0.25em] text-faint" style={{ writingMode: "vertical-rl" }}>
+            88VH
+          </span>
+          <span className="w-px h-24 bg-line" />
         </div>
       </section>
 
-      {/* ── Featured Projects ─────────────────────────────────── */}
+      {/* ── Projets en avant ───────────────────────────────────── */}
       <SectionWrapper>
-        <div className="flex items-end justify-between mb-10 fade-up">
-          <div>
-            <span className="block text-[11px] font-medium tracking-[0.35em] uppercase text-white/40 mb-2">01</span>
-            <h2 className="text-xl sm:text-2xl font-semibold text-white/90 tracking-tight">{copy.selectedWork}</h2>
+        <Reveal>
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <span className="block bp-label text-faint mb-2">01</span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-paper/90 tracking-tight">{copy.selectedWork}</h2>
+            </div>
+            <Link href={localePath(language, "/projects")} className="bp-label text-muted hover:text-accent transition-colors duration-300">
+              {copy.allProjects}
+            </Link>
           </div>
-          <Link
-            href={localePath(language, "/projects")}
-            className="text-xs tracking-wide text-white/40 hover:text-white/70 transition-colors duration-400 uppercase"
-          >
-            {copy.allProjects}
-          </Link>
-        </div>
+        </Reveal>
         <div className="grid sm:grid-cols-2 gap-5">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} language={language} />
+          {featuredProjects.map((project, index) => (
+            <Reveal key={project.slug} delay={index * 0.1}>
+              <ProjectCard project={project} language={language} index={index} />
+            </Reveal>
           ))}
         </div>
       </SectionWrapper>
 
-      {/* ── Featured Lab ──────────────────────────────────────── */}
+      {/* ── Lab en avant ───────────────────────────────────────── */}
       <SectionWrapper>
-        <div className="flex items-end justify-between mb-10 fade-up">
-          <div>
-            <span className="block text-[11px] font-medium tracking-[0.35em] uppercase text-white/40 mb-2">02</span>
-            <h2 className="text-xl sm:text-2xl font-semibold text-white/90 tracking-tight">Lab</h2>
-            <p className="text-xs text-white/35 mt-1">{copy.labSubtitle}</p>
+        <Reveal>
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <span className="block bp-label text-faint mb-2">02</span>
+              <h2 className="text-xl sm:text-2xl font-semibold text-paper/90 tracking-tight">Lab</h2>
+              <p className="font-mono text-xs text-faint mt-1">{copy.labSubtitle}</p>
+            </div>
+            <Link href={localePath(language, "/lab")} className="bp-label text-muted hover:text-accent transition-colors duration-300">
+              {copy.allExperiments}
+            </Link>
           </div>
-          <Link
-            href={localePath(language, "/lab")}
-            className="text-xs tracking-wide text-white/40 hover:text-white/70 transition-colors duration-400 uppercase"
-          >
-            {copy.allExperiments}
-          </Link>
-        </div>
+        </Reveal>
         <div className="grid sm:grid-cols-2 gap-5">
-          {featuredLab.map((item) => (
-            <LabCard key={item.slug} item={item} language={language} />
+          {featuredLab.map((item, index) => (
+            <Reveal key={item.slug} delay={index * 0.1}>
+              <LabCard item={item} language={language} />
+            </Reveal>
           ))}
         </div>
       </SectionWrapper>

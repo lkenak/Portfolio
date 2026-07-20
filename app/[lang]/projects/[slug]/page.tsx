@@ -4,6 +4,7 @@ import Link from "next/link";
 import SectionWrapper from "@/components/SectionWrapper";
 import Tag from "@/components/Tag";
 import Reveal from "@/components/Reveal";
+import Parallax from "@/components/Parallax";
 import ProjectVisual from "@/components/ProjectVisual";
 import MetricStrip from "@/components/MetricStrip";
 import ProjectPagination from "@/components/ProjectPagination";
@@ -48,45 +49,48 @@ export default async function ProjectDetailPage({ params }: Props) {
       <div className="mx-auto max-w-5xl">
         <Link
           href={localePath(language, "/projects")}
-          className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors duration-300 mb-10"
+          className="bp-label inline-flex items-center gap-2 text-muted hover:text-accent transition-colors duration-300 mb-10"
         >
           {copy.backToProjects}
         </Link>
 
-        {/* Hero visuel généré */}
-        <div className="relative rounded-3xl overflow-hidden border border-white/[0.08] mb-12 fade-up">
-          <ProjectVisual
-            slug={project.slug}
-            variant={project.visual}
-            hue={project.accentHue}
-            className="w-full h-56 sm:h-80"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/85 via-transparent to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10">
-            <div className="flex flex-wrap gap-2 mb-4">
-              {project.tags.map((tag) => (
-                <Tag key={tag} label={tag} />
-              ))}
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-bold text-white leading-tight text-glow">{content.title}</h1>
+        {/* Cartouche d'identification */}
+        <header className="mb-8 fade-up">
+          <div className="flex items-baseline gap-4 mb-4">
+            <span className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <span className="bp-rule flex-1" aria-hidden="true" />
+            <span className="font-mono text-xs text-faint">{project.year}</span>
           </div>
+          <h1 className="text-3xl sm:text-5xl font-semibold text-paper leading-tight tracking-tight mb-5">
+            {content.title}
+          </h1>
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <Tag key={tag} label={tag} />
+            ))}
+          </div>
+        </header>
+
+        {/* Plan du projet, avec parallax */}
+        <div className="overflow-hidden border border-line mb-12 fade-up-delay">
+          <Parallax amount={26}>
+            <ProjectVisual slug={project.slug} variant={project.visual} className="w-full h-64 sm:h-96 scale-110" />
+          </Parallax>
         </div>
 
-        <header className="max-w-3xl mb-10 fade-up-delay">
-          <p className="text-neutral-300 text-lg leading-relaxed">{content.description}</p>
-          <p className="text-sm text-white/40 mt-4">
-            {copy.role} : <span className="text-white/70">{content.role}</span>
-            <span className="mx-3 text-white/20">•</span>
-            {copy.year} : <span className="text-white/70">{project.year}</span>
+        <div className="max-w-3xl mb-14 fade-up-delay-2">
+          <p className="text-lg leading-relaxed text-paper/70">{content.description}</p>
+          <p className="font-mono text-xs text-muted mt-5">
+            {copy.role} — <span className="text-paper/70">{content.role}</span>
           </p>
-        </header>
+        </div>
 
         {/* Bandeau de faits marquants */}
         <div className="mb-16">
           <Reveal>
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-white/50 mb-6">{copy.metricsTitle}</h2>
+            <h2 className="bp-label text-muted mb-6">{copy.metricsTitle}</h2>
           </Reveal>
-          <MetricStrip metrics={content.metrics} hue={project.accentHue} />
+          <MetricStrip metrics={content.metrics} />
         </div>
 
         {/* Sections de l'étude de cas */}
@@ -94,20 +98,17 @@ export default async function ProjectDetailPage({ params }: Props) {
           {content.sections.map((section, sectionIndex) => (
             <Reveal key={section.id}>
               <section>
-                <span className="block text-[11px] font-medium tracking-[0.35em] uppercase text-white/30 mb-3">
-                  {String(sectionIndex + 1).padStart(2, "0")}
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-5">{section.heading}</h2>
-                <p className="text-neutral-300 text-lg leading-relaxed">{section.body}</p>
+                <div className="flex items-baseline gap-4 mb-4">
+                  <span className="font-mono text-xs text-accent">{String(sectionIndex + 1).padStart(2, "0")}</span>
+                  <span className="bp-rule flex-1 max-w-16" aria-hidden="true" />
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-paper mb-5 tracking-tight">{section.heading}</h2>
+                <p className="text-paper/60 text-lg leading-relaxed">{section.body}</p>
                 {section.bullets && (
                   <ul className="mt-5 space-y-2.5">
                     {section.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-3 text-neutral-400">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 rounded-full shrink-0"
-                          style={{ backgroundColor: `hsla(${project.accentHue}, 85%, 70%, 0.8)` }}
-                        />
+                      <li key={bullet} className="flex items-start gap-3 text-muted">
+                        <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 bg-accent shrink-0" />
                         {bullet}
                       </li>
                     ))}
@@ -125,7 +126,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition-all duration-300 smooth-lift"
+                className="bp-label px-5 py-3 border border-accent text-accent hover:bg-accent hover:text-ink transition-colors duration-300"
               >
                 {copy.liveDemo}
               </a>
@@ -135,7 +136,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-xl border border-white/15 hover:border-white/30 text-neutral-200 text-sm font-medium transition-all duration-300 bg-white/5 backdrop-blur-sm smooth-lift"
+                className="bp-label px-5 py-3 border border-line text-muted hover:text-paper hover:border-line-strong transition-colors duration-300"
               >
                 GitHub
               </a>

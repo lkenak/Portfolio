@@ -92,8 +92,8 @@ export default function EasingCurveEditor() {
           />
 
           {/* Poignées */}
-          <line x1={toSvgX(0)} y1={toSvgY(0)} x2={toSvgX(p1.x)} y2={toSvgY(p1.y)} stroke="rgba(140,120,255,0.5)" />
-          <line x1={toSvgX(1)} y1={toSvgY(1)} x2={toSvgX(p2.x)} y2={toSvgY(p2.y)} stroke="rgba(100,180,255,0.5)" />
+          <line x1={toSvgX(0)} y1={toSvgY(0)} x2={toSvgX(p1.x)} y2={toSvgY(p1.y)} stroke="rgba(255,106,43,0.6)" />
+          <line x1={toSvgX(1)} y1={toSvgY(1)} x2={toSvgX(p2.x)} y2={toSvgY(p2.y)} stroke="rgba(233,231,226,0.4)" />
 
           {/* Courbe */}
           <path
@@ -108,7 +108,7 @@ export default function EasingCurveEditor() {
             cx={toSvgX(p1.x)}
             cy={toSvgY(p1.y)}
             r={9}
-            fill="rgba(140,120,255,0.95)"
+            fill="#ff6a2b"
             className="cursor-grab"
             onPointerDown={(e) => {
               (e.target as Element).setPointerCapture?.(e.pointerId);
@@ -119,7 +119,7 @@ export default function EasingCurveEditor() {
             cx={toSvgX(p2.x)}
             cy={toSvgY(p2.y)}
             r={9}
-            fill="rgba(100,180,255,0.95)"
+            fill="rgba(233,231,226,0.9)"
             className="cursor-grab"
             onPointerDown={(e) => {
               (e.target as Element).setPointerCapture?.(e.pointerId);
@@ -153,7 +153,7 @@ export default function EasingCurveEditor() {
           <button
             type="button"
             onClick={() => setPlayKey((k) => k + 1)}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 px-4 py-2 text-sm font-medium text-white transition-colors duration-300"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#ff6a2b] hover:bg-[#ff8551] px-4 py-2 text-sm font-medium text-white transition-colors duration-300"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             Replay
@@ -167,7 +167,7 @@ export default function EasingCurveEditor() {
               step={0.1}
               value={duration}
               onChange={(e) => setDuration(Number(e.target.value))}
-              className="accent-indigo-400"
+              className="accent-[#ff6a2b]"
             />
           </label>
         </div>
@@ -183,7 +183,7 @@ export default function EasingCurveEditor() {
               <p className="text-[11px] uppercase tracking-widest text-white/30 mb-2">{track.label}</p>
               <div className="relative h-8 rounded-lg bg-white/[0.03] overflow-hidden">
                 <div
-                  className="absolute left-1 top-1 h-6 w-6 rounded-md bg-gradient-to-br from-[rgb(140,120,255)] to-[rgb(100,180,255)]"
+                  className="absolute left-1 top-1 h-6 w-6 rounded-md bg-gradient-to-br from-[#ff6a2b] to-[#ffb08a]"
                   style={{
                     ...track.style,
                     animationDuration: `${duration}s`,

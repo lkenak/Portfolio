@@ -30,8 +30,8 @@ const DEFAULTS: Controls = {
 };
 
 /**
- * Le moteur flow-field qui anime le fond de ce site, exposé en outil :
- * réglages en direct, seed rejouable, export PNG.
+ * Studio d'art génératif : moteur flow-field maison avec réglages en direct,
+ * seed rejouable et export PNG.
  */
 export default function FlowFieldStudio() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -153,7 +153,7 @@ export default function FlowFieldStudio() {
               step={slider.step}
               value={controls[slider.key]}
               onChange={(e) => setControls((c) => ({ ...c, [slider.key]: Number(e.target.value) }))}
-              className="w-full accent-indigo-400"
+              className="w-full accent-[#ff6a2b]"
             />
           </label>
         ))}
@@ -168,7 +168,7 @@ export default function FlowFieldStudio() {
                 onClick={() => setControls((c) => ({ ...c, palette: name }))}
                 className={`rounded-full border px-3 py-1 text-[11px] font-medium transition-colors duration-300 ${
                   controls.palette === name
-                    ? "border-indigo-400/60 bg-indigo-500/15 text-white/90"
+                    ? "border-[#ff6a2b]/60 bg-[#ff6a2b]/15 text-white/90"
                     : "border-white/10 bg-white/[0.03] text-white/45 hover:text-white/80"
                 }`}
               >
@@ -198,7 +198,7 @@ export default function FlowFieldStudio() {
           <button
             type="button"
             onClick={exportPng}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 px-3 py-2 text-xs font-medium text-white transition-colors duration-300"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#ff6a2b] hover:bg-[#ff8551] px-3 py-2 text-xs font-medium text-white transition-colors duration-300"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             PNG
@@ -208,7 +208,7 @@ export default function FlowFieldStudio() {
         <p className="text-[11px] leading-relaxed text-white/25">
           {reducedMotion
             ? "prefers-reduced-motion actif : rendu statique."
-            : "C'est le moteur qui anime le fond de ce site. Déplacez le pointeur sur le canvas pour perturber le champ."}
+            : "Déplacez le pointeur sur le canvas pour perturber le champ."}
         </p>
       </div>
 

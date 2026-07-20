@@ -6,17 +6,16 @@ export const labItems: LabItem[] = [
     year: 2026,
     tags: ["Generative", "Canvas", "Tool", "Export"],
     component: "FlowFieldStudio",
-    accentHue: 265,
     content: {
       en: {
         title: "Flow Field Studio",
         description:
-          "The particle engine that powers this site's background, exposed as a tool: live-tune noise, speed and trails, reroll seeds, react to the pointer, and export your composition as PNG.",
+          "Generative particle engine built from scratch (custom value noise + Canvas 2D): live-tune noise, speed and trails, reroll seeds, react to the pointer, and export your composition as PNG.",
       },
       fr: {
         title: "Flow Field Studio",
         description:
-          "Le moteur de particules qui anime le fond de ce site, exposé en outil : réglez bruit, vitesse et traînées en direct, rejouez des seeds, perturbez le champ au pointeur et exportez votre composition en PNG.",
+          "Moteur de particules génératif écrit from scratch (value noise maison + Canvas 2D) : réglez bruit, vitesse et traînées en direct, rejouez des seeds, perturbez le champ au pointeur et exportez votre composition en PNG.",
       },
     },
   },
@@ -25,7 +24,6 @@ export const labItems: LabItem[] = [
     year: 2026,
     tags: ["Motion", "CSS", "Tool", "Design System"],
     component: "EasingCurveEditor",
-    accentHue: 220,
     content: {
       en: {
         title: "Easing Curve Editor",
@@ -44,7 +42,6 @@ export const labItems: LabItem[] = [
     year: 2026,
     tags: ["Tool", "ASCII", "Canvas", "Animation", "Export", "Video"],
     component: "AsciiImageStudio",
-    accentHue: 250,
     content: {
       en: {
         title: "ASCII Art & Media Generator",
@@ -63,7 +60,6 @@ export const labItems: LabItem[] = [
     year: 2025,
     tags: ["Tool", "Productivity", "React", "Drag & Drop"],
     component: "KanbanBoard",
-    accentHue: 210,
     content: {
       en: {
         title: "Kanban Board",
@@ -82,7 +78,6 @@ export const labItems: LabItem[] = [
     year: 2024,
     tags: ["Tool", "Color", "Design System", "Front-End"],
     component: "ColorPaletteGenerator",
-    accentHue: 320,
     content: {
       en: {
         title: "Color Palette Generator",
@@ -100,7 +95,6 @@ export const labItems: LabItem[] = [
     year: 2024,
     tags: ["CSS", "Animation", "Experiment"],
     component: "CssAnimationPlayground",
-    accentHue: 180,
     content: {
       en: {
         title: "CSS Animation Playground",
@@ -119,7 +113,6 @@ export const labItems: LabItem[] = [
     year: 2023,
     tags: ["Typography", "Tool", "Front-End"],
     component: "TypographyTester",
-    accentHue: 45,
     content: {
       en: {
         title: "Typography Tester",
@@ -138,7 +131,6 @@ export const labItems: LabItem[] = [
     year: 2025,
     tags: ["Productivity", "Tool", "React"],
     component: "PomodoroTimer",
-    accentHue: 10,
     content: {
       en: {
         title: "Pomodoro Timer",
@@ -157,7 +149,6 @@ export const labItems: LabItem[] = [
     year: 2025,
     tags: ["Tool", "Markdown", "Front-End"],
     component: "MarkdownPreviewer",
-    accentHue: 140,
     content: {
       en: {
         title: "Markdown Previewer",

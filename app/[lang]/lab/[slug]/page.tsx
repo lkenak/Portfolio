@@ -41,20 +41,24 @@ export default async function LabDetailPage({ params }: Props) {
     <SectionWrapper>
       <Link
         href={localePath(language, "/lab")}
-        className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors duration-300 mb-10"
+        className="bp-label inline-flex items-center gap-2 text-muted hover:text-accent transition-colors duration-300 mb-10"
       >
         {copy.backToLab}
       </Link>
 
       <header className="mb-10">
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex items-baseline gap-4 mb-4">
+          <span className="font-mono text-sm text-accent">Lab</span>
+          <span className="bp-rule flex-1" aria-hidden="true" />
+          <span className="font-mono text-xs text-faint">{item.year}</span>
+        </div>
+        <h1 className="text-4xl font-semibold text-paper tracking-tight mb-3">{content.title}</h1>
+        <p className="text-muted text-lg max-w-3xl">{content.description}</p>
+        <div className="flex flex-wrap gap-2 mt-5">
           {item.tags.map((tag) => (
             <Tag key={tag} label={tag} />
           ))}
         </div>
-        <h1 className="text-4xl font-bold text-white mb-3">{content.title}</h1>
-        <p className="text-neutral-300 text-lg">{content.description}</p>
-        <span className="text-sm text-neutral-500 mt-4 block">{copy.year}: {item.year}</span>
       </header>
 
       {/* Composant interactif */}

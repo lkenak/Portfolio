@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SectionWrapper from "@/components/SectionWrapper";
 import ProjectCard from "@/components/ProjectCard";
+import Reveal from "@/components/Reveal";
 import { projects } from "@/data/projects";
 import { Language, languageAlternates, uiCopy } from "@/lib/i18n";
 
@@ -24,12 +25,15 @@ export default async function ProjectsPage({ params }: ProjectsPageProps) {
   return (
     <SectionWrapper>
       <div className="mb-12">
-        <h1 className="text-4xl font-bold text-white mb-3 fade-up">{copy.navProjects}</h1>
-        <p className="text-neutral-300 text-lg fade-up-delay">{copy.projectsIntro}</p>
+        <span className="block bp-label text-faint mb-3 fade-up">{String(projects.length).padStart(2, "0")} — {copy.navProjects}</span>
+        <h1 className="text-4xl font-semibold text-paper tracking-tight mb-3 fade-up">{copy.navProjects}</h1>
+        <p className="text-muted text-lg fade-up-delay">{copy.projectsIntro}</p>
       </div>
-      <div className="grid sm:grid-cols-2 gap-4">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} language={language} />
+      <div className="grid sm:grid-cols-2 gap-5">
+        {projects.map((project, index) => (
+          <Reveal key={project.slug} delay={(index % 2) * 0.08}>
+            <ProjectCard project={project} language={language} index={index} />
+          </Reveal>
         ))}
       </div>
     </SectionWrapper>

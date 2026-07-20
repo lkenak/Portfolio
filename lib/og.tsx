@@ -1,18 +1,32 @@
 /**
- * Carte OpenGraph commune (1200×630) — fond sombre, glow accent, marque "Hd.".
- * Utilisée par tous les opengraph-image.tsx via ImageResponse (next/og).
+ * Carte OpenGraph commune (1200×630) — style blueprint : encre, trame de
+ * plan, croix de repère, accent orange signal, marque "Hd.".
  */
 
 export const OG_SIZE = { width: 1200, height: 630 };
+
+const INK = "#0b0c10";
+const PAPER = "rgba(233,231,226,0.95)";
+const MUTED = "rgba(233,231,226,0.55)";
+const LINE = "rgba(233,231,226,0.16)";
+const ACCENT = "#ff6a2b";
 
 interface OgCardProps {
   title: string;
   subtitle?: string;
   tag?: string;
-  hue?: number;
 }
 
-export function OgCard({ title, subtitle, tag, hue = 250 }: OgCardProps) {
+function CornerMark({ position }: { position: React.CSSProperties }) {
+  return (
+    <div style={{ position: "absolute", width: 18, height: 18, display: "flex", ...position }}>
+      <div style={{ position: "absolute", left: 8, top: 0, width: 2, height: 18, background: LINE }} />
+      <div style={{ position: "absolute", left: 0, top: 8, width: 18, height: 2, background: LINE }} />
+    </div>
+  );
+}
+
+export function OgCard({ title, subtitle, tag }: OgCardProps) {
   return (
     <div
       style={{
@@ -21,45 +35,28 @@ export function OgCard({ title, subtitle, tag, hue = 250 }: OgCardProps) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-end",
-        padding: 72,
-        background: "#0a0a0f",
+        padding: 80,
+        background: INK,
+        backgroundImage: `linear-gradient(${LINE} 1px, transparent 1px), linear-gradient(90deg, ${LINE} 1px, transparent 1px)`,
+        backgroundSize: "120px 120px",
         position: "relative",
         fontFamily: "system-ui, sans-serif",
       }}
     >
-      {/* Glows d'ambiance */}
-      <div
-        style={{
-          position: "absolute",
-          top: -180,
-          right: -120,
-          width: 620,
-          height: 620,
-          borderRadius: 9999,
-          background: `radial-gradient(circle, hsla(${hue}, 80%, 60%, 0.28) 0%, transparent 65%)`,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: -220,
-          left: -100,
-          width: 560,
-          height: 560,
-          borderRadius: 9999,
-          background: "radial-gradient(circle, hsla(210, 85%, 65%, 0.18) 0%, transparent 65%)",
-        }}
-      />
+      <CornerMark position={{ top: 32, left: 32 }} />
+      <CornerMark position={{ top: 32, right: 32 }} />
+      <CornerMark position={{ bottom: 32, left: 32 }} />
+      <CornerMark position={{ bottom: 32, right: 32 }} />
 
       {/* Marque */}
       <div
         style={{
           position: "absolute",
-          top: 64,
-          left: 72,
-          fontSize: 40,
+          top: 68,
+          left: 80,
+          fontSize: 36,
           fontWeight: 700,
-          color: "#818cf8",
+          color: PAPER,
           letterSpacing: -1,
         }}
       >
@@ -69,22 +66,22 @@ export function OgCard({ title, subtitle, tag, hue = 250 }: OgCardProps) {
       {tag ? (
         <div
           style={{
-            fontSize: 22,
-            letterSpacing: 8,
-            textTransform: "uppercase",
-            color: `hsla(${hue}, 80%, 72%, 0.85)`,
-            marginBottom: 22,
+            display: "flex",
+            alignItems: "center",
+            gap: 18,
+            marginBottom: 26,
           }}
         >
-          {tag}
+          <div style={{ width: 44, height: 2, background: ACCENT }} />
+          <div style={{ fontSize: 21, letterSpacing: 8, textTransform: "uppercase", color: ACCENT }}>{tag}</div>
         </div>
       ) : null}
 
       <div
         style={{
-          fontSize: title.length > 42 ? 56 : 72,
+          fontSize: title.length > 42 ? 54 : 70,
           fontWeight: 700,
-          color: "rgba(255,255,255,0.95)",
+          color: PAPER,
           lineHeight: 1.08,
           letterSpacing: -2,
           maxWidth: 1000,
@@ -96,9 +93,9 @@ export function OgCard({ title, subtitle, tag, hue = 250 }: OgCardProps) {
       {subtitle ? (
         <div
           style={{
-            fontSize: 28,
-            color: "rgba(255,255,255,0.55)",
-            marginTop: 24,
+            fontSize: 27,
+            color: MUTED,
+            marginTop: 22,
             maxWidth: 900,
             lineHeight: 1.4,
           }}

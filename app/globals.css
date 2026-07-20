@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
-/* ── Design System: Cinematic Dark ────────────────────────────── */
+/* ── Design System : Blueprint technique ─────────────────────────
+   Encre sombre, grille de plan, un seul accent orange signal.
+   Typographie : Space Grotesk (titres/texte) + IBM Plex Mono (labels). */
+
+@theme {
+  --color-ink: #0b0c10; /* fond encre */
+  --color-ink-2: #101218; /* panneaux */
+  --color-paper: #e9e7e2; /* texte principal */
+  --color-muted: #8a8d94; /* texte secondaaire */
+  --color-faint: #55585f; /* texte tertiaire */
+  --color-line: rgba(233, 231, 226, 0.1); /* traits de construction */
+  --color-line-strong: rgba(233, 231, 226, 0.22);
+  --color-accent: #ff6a2b; /* orange signal */
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+}
 
 * {
   box-sizing: border-box;
@@ -12,103 +27,128 @@ html {
 }
 
 body {
-  background: #0a0a0f;
+  background: var(--color-ink);
   overscroll-behavior: none;
-  /* Accent colour shared by glow, divider, and text highlights */
-  --accent: 140 120 255;
-  --accent-alt: 100 180 255;
 }
 
 ::selection {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 106, 43, 0.3);
   color: #fff;
 }
 
-/* ── Utility classes ──────────────────────────────────────────── */
+/* ── Utilitaires blueprint ───────────────────────────────────── */
 
 @layer utilities {
-  .glass-panel {
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.04),
-      rgba(255, 255, 255, 0.015)
-    );
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(20px) saturate(1.2);
+  /* Grille de plan : trame fine + trame majeure */
+  .bp-grid {
+    background-image:
+      linear-gradient(rgba(233, 231, 226, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(233, 231, 226, 0.028) 1px, transparent 1px),
+      linear-gradient(rgba(233, 231, 226, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(233, 231, 226, 0.05) 1px, transparent 1px);
+    background-size:
+      24px 24px,
+      24px 24px,
+      120px 120px,
+      120px 120px;
   }
 
-  .smooth-lift {
+  /* Panneau plat : trait fin, coins droits */
+  .bp-panel {
+    background: var(--color-ink-2);
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+  }
+
+  .bp-panel-hover {
     transition:
-      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 400ms ease,
-      background-color 400ms ease;
+      border-color 300ms ease,
+      background-color 300ms ease;
   }
 
-  .smooth-lift:hover {
-    transform: translateY(-3px);
+  .bp-panel-hover:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  /* Label technique : mono, majuscules, espacé */
+  .bp-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* Trait de construction horizontal */
+  .bp-rule {
+    height: 1px;
+    background: var(--color-line);
   }
 
   .fade-up {
-    animation: fadeUp 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fadeUp 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .fade-up-delay {
-    animation: fadeUp 1100ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+    animation: fadeUp 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
   }
 
   .fade-up-delay-2 {
-    animation: fadeUp 1100ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
+    animation: fadeUp 900ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
   }
 
   .fade-up-delay-3 {
-    animation: fadeUp 1100ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both;
+    animation: fadeUp 900ms cubic-bezier(0.22, 1, 0.36, 1) 450ms both;
   }
+}
 
-  /* Horizontal rule with gradient fade */
-  .gradient-divider {
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.12) 30%,
-      rgba(255, 255, 255, 0.12) 70%,
-      transparent
-    );
-  }
+/* Coins cotés : quatre ticks d'angle qui s'accentuent au survol */
+.bp-corners {
+  position: relative;
+}
 
-  /* Accent-colored gradient divider linked to the video palette */
-  .gradient-divider-accent {
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(var(--accent), 0.25) 20%,
-      rgba(var(--accent-alt), 0.18) 50%,
-      rgba(var(--accent), 0.25) 80%,
-      transparent
-    );
-  }
+.bp-corners::before,
+.bp-corners::after,
+.bp-corners > .bp-corners-b::before,
+.bp-corners > .bp-corners-b::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: var(--color-line-strong);
+  border-style: solid;
+  transition: border-color 300ms ease;
+  pointer-events: none;
+}
 
-  /* Subtle text glow to lift headings off a video background */
-  .text-glow {
-    text-shadow:
-      0 0 30px rgba(var(--accent), 0.12),
-      0 0 60px rgba(var(--accent-alt), 0.06);
-  }
+.bp-corners::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
 
-  /* Large ambient glow positioned behind hero content */
-  .hero-ambient-glow {
-    position: absolute;
-    pointer-events: none;
-    border-radius: 50%;
-    background: radial-gradient(
-      ellipse at center,
-      rgba(var(--accent), 0.07) 0%,
-      rgba(var(--accent-alt), 0.04) 40%,
-      transparent 70%
-    );
-    filter: blur(60px);
-  }
+.bp-corners::after {
+  top: -1px;
+  right: -1px;
+  border-width: 1px 1px 0 0;
+}
+
+.bp-corners > .bp-corners-b::before {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 1px 1px;
+}
+
+.bp-corners > .bp-corners-b::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.bp-corners:hover::before,
+.bp-corners:hover::after,
+.bp-corners:hover > .bp-corners-b::before,
+.bp-corners:hover > .bp-corners-b::after {
+  border-color: var(--color-accent);
 }
 
 /* Curseur custom actif : on masque le curseur natif */
@@ -120,7 +160,7 @@ body {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -134,11 +174,5 @@ body {
   .fade-up-delay-2,
   .fade-up-delay-3 {
     animation: none;
-  }
-
-  .smooth-lift,
-  .smooth-lift:hover {
-    transform: none;
-    transition: none;
   }
 }

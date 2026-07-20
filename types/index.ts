@@ -26,8 +26,6 @@ export interface Project {
   slug: string;
   year: number;
   tags: string[];
-  /** Teinte (0-360) utilisée par le visuel génératif du projet. */
-  accentHue: number;
   visual: ProjectVisualVariant;
   liveUrl?: string;
   githubUrl?: string;
@@ -45,6 +43,5 @@ export interface LabItem {
   tags: string[];
   /** Nom du composant React monté par LabComponentRenderer. */
   component: string;
-  accentHue: number;
   content: Record<Language, LabItemContent>;
 }

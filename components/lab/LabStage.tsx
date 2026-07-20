@@ -78,15 +78,15 @@ export default function LabStage({ name, labels }: LabStageProps) {
   return (
     <div
       ref={containerRef}
-      className={`${overlayClasses} rounded-2xl glass-panel bg-[#0a0a0f] p-6 sm:p-8 ${
-        isFullscreen ? "bg-[#0a0a0f]" : ""
+      className={`${overlayClasses} bp-panel bg-ink p-6 sm:p-8 ${
+        isFullscreen ? "bg-ink" : ""
       }`}
     >
       <div className="flex justify-end mb-4">
         <button
           type="button"
           onClick={toggle}
-          className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/50 hover:text-white/85 hover:border-white/25 transition-colors duration-300"
+          className="bp-label inline-flex items-center gap-2 border border-line px-3 py-1.5 text-muted hover:text-paper hover:border-line-strong transition-colors duration-300"
         >
           {isFullscreen ? (
             <>

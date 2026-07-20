@@ -5,7 +5,6 @@ export const projects: Project[] = [
     slug: "application-sirse-grdf",
     year: 2025,
     tags: ["UI/UX", "Audit UX", "Figma", "Front-End"],
-    accentHue: 250,
     visual: "grid",
     content: {
       fr: {
@@ -90,7 +89,6 @@ export const projects: Project[] = [
     slug: "ia-generatives-images-prouesse-controverse",
     year: 2026,
     tags: ["Prototypage", "Figma", "IA Générative", "UX Research"],
-    accentHue: 285,
     visual: "nodes",
     content: {
       fr: {
@@ -175,7 +173,6 @@ export const projects: Project[] = [
     slug: "programme-leader-seine-et-marne-attractivite",
     year: 2024,
     tags: ["Communication", "Web Design"],
-    accentHue: 205,
     visual: "waves",
     content: {
       fr: {

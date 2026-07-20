@@ -22,7 +22,6 @@ export default async function Image({ params }: Props) {
         title={content?.title ?? "Lab"}
         subtitle={content?.description}
         tag="Lab"
-        hue={item?.accentHue}
       />
     ),
     size

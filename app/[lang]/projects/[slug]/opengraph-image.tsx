@@ -22,7 +22,6 @@ export default async function Image({ params }: Props) {
         title={content?.title ?? "Project"}
         subtitle={content?.description}
         tag={lang === "fr" ? "Étude de cas" : "Case study"}
-        hue={project?.accentHue}
       />
     ),
     size
