@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 import SectionWrapper from "@/components/SectionWrapper";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
-import { Language, uiCopy } from "@/lib/i18n";
-
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "A selection of UI/UX and front-end projects.",
-};
+import { Language, languageAlternates, uiCopy } from "@/lib/i18n";
 
 interface ProjectsPageProps {
   params: Promise<{ lang: Language }>;
+}
+
+export async function generateMetadata({ params }: ProjectsPageProps): Promise<Metadata> {
+  const { lang } = await params;
+  return {
+    title: uiCopy[lang].navProjects,
+    description: uiCopy[lang].projectsIntro,
+    alternates: { languages: languageAlternates("/projects") },
+  };
 }
 
 export default async function ProjectsPage({ params }: ProjectsPageProps) {

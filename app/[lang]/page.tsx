@@ -5,15 +5,22 @@ import ProjectCard from "@/components/ProjectCard";
 import LabCard from "@/components/LabCard";
 import { projects } from "@/data/projects";
 import { labItems } from "@/data/lab";
-import { Language, localePath, uiCopy } from "@/lib/i18n";
-
-export const metadata: Metadata = {
-  title: "Portfolio — UI/UX Designer",
-  description: "UI/UX Designer & Front-End Developer crafting intuitive digital experiences.",
-};
+import { Language, languageAlternates, localePath, uiCopy } from "@/lib/i18n";
 
 interface HomePageProps {
   params: Promise<{ lang: Language }>;
+}
+
+export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
+  const { lang } = await params;
+  return {
+    title: lang === "fr" ? "Portfolio — Designer UI/UX" : "Portfolio — UI/UX Designer",
+    description:
+      lang === "fr"
+        ? "Designer UI/UX & Développeur Front-End. Des expériences digitales intuitives et adaptatives."
+        : "UI/UX Designer & Front-End Developer crafting intuitive digital experiences.",
+    alternates: { languages: languageAlternates("/") },
+  };
 }
 
 export default async function HomePage({ params }: HomePageProps) {

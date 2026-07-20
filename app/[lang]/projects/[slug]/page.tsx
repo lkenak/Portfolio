@@ -8,7 +8,7 @@ import ProjectVisual from "@/components/ProjectVisual";
 import MetricStrip from "@/components/MetricStrip";
 import ProjectPagination from "@/components/ProjectPagination";
 import { projects } from "@/data/projects";
-import { Language, localePath, uiCopy } from "@/lib/i18n";
+import { Language, languageAlternates, localePath, uiCopy } from "@/lib/i18n";
 
 interface Props {
   params: Promise<{ lang: Language; slug: string }>;
@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: content.title,
     description: content.description,
+    alternates: { languages: languageAlternates(`/projects/${slug}`) },
   };
 }
 

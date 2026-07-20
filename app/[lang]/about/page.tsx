@@ -4,7 +4,7 @@ import Timeline from "@/components/about/Timeline";
 import SkillGrid from "@/components/about/SkillGrid";
 import Reveal from "@/components/Reveal";
 import { aboutContent } from "@/data/about";
-import { Language, uiCopy } from "@/lib/i18n";
+import { Language, languageAlternates, uiCopy } from "@/lib/i18n";
 
 interface AboutPageProps {
   params: Promise<{ lang: Language }>;
@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
   return {
     title: lang === "fr" ? "À propos" : "About",
     description: aboutContent[lang].intro[0],
+    alternates: { languages: languageAlternates("/about") },
   };
 }
 

@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 import SectionWrapper from "@/components/SectionWrapper";
 import LabCard from "@/components/LabCard";
 import { labItems } from "@/data/lab";
-import { Language, uiCopy } from "@/lib/i18n";
-
-export const metadata: Metadata = {
-  title: "Lab",
-  description: "Interactive experiments, mini-tools and front-end playgrounds.",
-};
+import { Language, languageAlternates, uiCopy } from "@/lib/i18n";
 
 interface LabPageProps {
   params: Promise<{ lang: Language }>;
+}
+
+export async function generateMetadata({ params }: LabPageProps): Promise<Metadata> {
+  const { lang } = await params;
+  return {
+    title: "Lab",
+    description: uiCopy[lang].labIntro,
+    alternates: { languages: languageAlternates("/lab") },
+  };
 }
 
 export default async function LabPage({ params }: LabPageProps) {

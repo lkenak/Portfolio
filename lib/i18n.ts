@@ -17,6 +17,15 @@ export function otherLanguage(language: Language): Language {
   return language === "fr" ? "en" : "fr";
 }
 
+/** Bloc alternates.languages (hreflang) pour une page donnée. */
+export function languageAlternates(path: string) {
+  return {
+    fr: localePath("fr", path),
+    en: localePath("en", path),
+    "x-default": localePath(defaultLocale, path),
+  };
+}
+
 export const uiCopy = {
   en: {
     navHome: "Home",

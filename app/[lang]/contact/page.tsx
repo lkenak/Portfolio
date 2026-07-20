@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import SectionWrapper from "@/components/SectionWrapper";
 import SpotlightCard from "@/components/SpotlightCard";
 import Reveal from "@/components/Reveal";
-import { Language, uiCopy } from "@/lib/i18n";
+import { Language, languageAlternates, uiCopy } from "@/lib/i18n";
 import { site } from "@/data/site";
 
 interface ContactPageProps {
@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: ContactPageProps): Promise<Me
   return {
     title: "Contact",
     description: uiCopy[lang].contactIntro,
+    alternates: { languages: languageAlternates("/contact") },
   };
 }
 

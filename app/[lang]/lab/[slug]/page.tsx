@@ -5,7 +5,7 @@ import SectionWrapper from "@/components/SectionWrapper";
 import Tag from "@/components/Tag";
 import LabStage from "@/components/lab/LabStage";
 import { labItems } from "@/data/lab";
-import { Language, localePath, uiCopy } from "@/lib/i18n";
+import { Language, languageAlternates, localePath, uiCopy } from "@/lib/i18n";
 
 interface Props {
   params: Promise<{ lang: Language; slug: string }>;
@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: content.title,
     description: content.description,
+    alternates: { languages: languageAlternates(`/lab/${slug}`) },
   };
 }
 
