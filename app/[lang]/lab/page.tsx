@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SectionWrapper from "@/components/SectionWrapper";
 import LabCard from "@/components/LabCard";
 import { labItems } from "@/data/lab";
-import { getLanguage, getLocalizedLabItem, uiCopy } from "@/lib/i18n";
+import { Language, getLocalizedLabItem, uiCopy } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Lab",
@@ -10,12 +10,11 @@ export const metadata: Metadata = {
 };
 
 interface LabPageProps {
-  searchParams: Promise<{ lang?: string | string[] }>;
+  params: Promise<{ lang: Language }>;
 }
 
-export default async function LabPage({ searchParams }: LabPageProps) {
-  const { lang } = await searchParams;
-  const language = getLanguage(lang);
+export default async function LabPage({ params }: LabPageProps) {
+  const { lang: language } = await params;
   const copy = uiCopy[language];
   const localizedLabItems = labItems.map((item) => getLocalizedLabItem(item, language));
 

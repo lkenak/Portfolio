@@ -1,18 +1,22 @@
 import { LabItem, Project } from "@/types";
 
-export type Language = "fr" | "en";
+export const locales = ["fr", "en"] as const;
 
-type LanguageParam = string | string[] | undefined;
+export type Language = (typeof locales)[number];
 
-export function getLanguage(language: LanguageParam): Language {
-  if (Array.isArray(language)) {
-    return language[0] === "fr" ? "fr" : "en";
-  }
-  return language === "fr" ? "fr" : "en";
+export const defaultLocale: Language = "fr";
+
+export function isLanguage(value: string): value is Language {
+  return (locales as readonly string[]).includes(value);
 }
 
-export function withLanguage(path: string, language: Language) {
-  return `${path}?lang=${language}`;
+/** Préfixe un chemin interne avec la locale : localePath("fr", "/projects") → "/fr/projects" */
+export function localePath(language: Language, path: string) {
+  return `/${language}${path === "/" ? "" : path}`;
+}
+
+export function otherLanguage(language: Language): Language {
+  return language === "fr" ? "en" : "fr";
 }
 
 export const uiCopy = {
@@ -48,6 +52,24 @@ export const uiCopy = {
     comingSoonDescription:
       "This mini-project is being built. Drop in a React component here to make it interactive.",
     footerRole: "UI/UX Designer",
+    navAbout: "About",
+    navContact: "Contact",
+    aboutTitle: "About",
+    aboutTimelineTitle: "Journey",
+    aboutSkillsTitle: "Skills & Tools",
+    contactTitle: "Let's talk",
+    contactIntro:
+      "A project, an opportunity, or just a question about my work? I'd love to hear from you.",
+    contactEmailCta: "Send me an email",
+    contactAvailability: "Currently in apprenticeship at GRDF, completing a Master's degree at CNAM Paris.",
+    prevProject: "Previous project",
+    nextProject: "Next project",
+    fullscreenEnter: "Fullscreen",
+    fullscreenExit: "Exit fullscreen",
+    notFoundTitle: "Page not found",
+    notFoundBody: "The page you're looking for doesn't exist or has moved.",
+    notFoundCta: "Back to home",
+    metricsTitle: "Key facts",
   },
   fr: {
     navHome: "Accueil",
@@ -81,6 +103,24 @@ export const uiCopy = {
     comingSoonDescription:
       "Ce mini-projet est en cours de développement. Ajoutez un composant React ici pour le rendre interactif.",
     footerRole: "Designer UI/UX",
+    navAbout: "À propos",
+    navContact: "Contact",
+    aboutTitle: "À propos",
+    aboutTimelineTitle: "Parcours",
+    aboutSkillsTitle: "Compétences & outils",
+    contactTitle: "Discutons",
+    contactIntro:
+      "Un projet, une opportunité, ou simplement une question sur mon travail ? Écrivez-moi.",
+    contactEmailCta: "M'envoyer un email",
+    contactAvailability: "Actuellement en alternance chez GRDF, en Master au CNAM Paris.",
+    prevProject: "Projet précédent",
+    nextProject: "Projet suivant",
+    fullscreenEnter: "Plein écran",
+    fullscreenExit: "Quitter le plein écran",
+    notFoundTitle: "Page introuvable",
+    notFoundBody: "La page que vous cherchez n'existe pas ou a été déplacée.",
+    notFoundCta: "Retour à l'accueil",
+    metricsTitle: "En bref",
   },
 } as const;
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Tag from "./Tag";
 import { Project } from "@/types";
-import { Language, withLanguage } from "@/lib/i18n";
+import { Language, localePath } from "@/lib/i18n";
 
 interface ProjectCardProps {
   project: Project;
@@ -11,7 +11,7 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, language }: ProjectCardProps) {
   return (
     <Link
-      href={withLanguage(`/projects/${project.slug}`, language)}
+      href={localePath(language, `/projects/${project.slug}`)}
       className="group block rounded-2xl glass-panel p-6 smooth-lift hover:border-white/15"
     >
       <div className="flex items-start justify-between gap-4 mb-3">

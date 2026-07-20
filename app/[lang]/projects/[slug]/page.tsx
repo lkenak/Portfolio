@@ -4,11 +4,10 @@ import Link from "next/link";
 import SectionWrapper from "@/components/SectionWrapper";
 import Tag from "@/components/Tag";
 import { projects } from "@/data/projects";
-import { getLanguage, getLocalizedProject, uiCopy, withLanguage } from "@/lib/i18n";
+import { Language, getLocalizedProject, localePath, uiCopy } from "@/lib/i18n";
 
 interface Props {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ lang?: string | string[] }>;
+  params: Promise<{ lang: Language; slug: string }>;
 }
 
 export async function generateStaticParams() {
@@ -16,19 +15,18 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { lang, slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
+  const localized = getLocalizedProject(project, lang);
   return {
-    title: project.title,
-    description: project.description,
+    title: localized.title,
+    description: localized.description,
   };
 }
 
-export default async function ProjectDetailPage({ params, searchParams }: Props) {
-  const { slug } = await params;
-  const { lang } = await searchParams;
-  const language = getLanguage(lang);
+export default async function ProjectDetailPage({ params }: Props) {
+  const { lang: language, slug } = await params;
   const copy = uiCopy[language];
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
@@ -38,7 +36,7 @@ export default async function ProjectDetailPage({ params, searchParams }: Props)
     <SectionWrapper>
       <div className="mx-auto max-w-5xl">
         <Link
-          href={withLanguage("/projects", language)}
+          href={localePath(language, "/projects")}
           className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors duration-300 mb-10"
         >
           {copy.backToProjects}

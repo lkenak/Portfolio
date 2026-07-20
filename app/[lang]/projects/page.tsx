@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SectionWrapper from "@/components/SectionWrapper";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
-import { getLanguage, getLocalizedProject, uiCopy } from "@/lib/i18n";
+import { Language, getLocalizedProject, uiCopy } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -10,12 +10,11 @@ export const metadata: Metadata = {
 };
 
 interface ProjectsPageProps {
-  searchParams: Promise<{ lang?: string | string[] }>;
+  params: Promise<{ lang: Language }>;
 }
 
-export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
-  const { lang } = await searchParams;
-  const language = getLanguage(lang);
+export default async function ProjectsPage({ params }: ProjectsPageProps) {
+  const { lang: language } = await params;
   const copy = uiCopy[language];
   const localizedProjects = projects.map((project) => getLocalizedProject(project, language));
 

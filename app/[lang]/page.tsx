@@ -6,7 +6,7 @@ import LabCard from "@/components/LabCard";
 import VideoBackground from "@/components/VideoBackground";
 import { projects } from "@/data/projects";
 import { labItems } from "@/data/lab";
-import { getLanguage, getLocalizedLabItem, getLocalizedProject, uiCopy, withLanguage } from "@/lib/i18n";
+import { Language, getLocalizedLabItem, getLocalizedProject, localePath, uiCopy } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Portfolio — UI/UX Designer",
@@ -14,12 +14,11 @@ export const metadata: Metadata = {
 };
 
 interface HomePageProps {
-  searchParams: Promise<{ lang?: string | string[] }>;
+  params: Promise<{ lang: Language }>;
 }
 
-export default async function HomePage({ searchParams }: HomePageProps) {
-  const { lang } = await searchParams;
-  const language = getLanguage(lang);
+export default async function HomePage({ params }: HomePageProps) {
+  const { lang: language } = await params;
   const copy = uiCopy[language];
   const featuredProjects = projects.slice(0, 2).map((project) => getLocalizedProject(project, language));
   const featuredLab = labItems.slice(0, 2).map((item) => getLocalizedLabItem(item, language));
@@ -68,7 +67,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <h2 className="text-xl sm:text-2xl font-semibold text-white/90 tracking-tight">{copy.selectedWork}</h2>
           </div>
           <Link
-            href={withLanguage("/projects", language)}
+            href={localePath(language, "/projects")}
             className="text-xs tracking-wide text-white/40 hover:text-white/70 transition-colors duration-400 uppercase"
           >
             {copy.allProjects}
@@ -90,7 +89,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <p className="text-xs text-white/35 mt-1">{copy.labSubtitle}</p>
           </div>
           <Link
-            href={withLanguage("/lab", language)}
+            href={localePath(language, "/lab")}
             className="text-xs tracking-wide text-white/40 hover:text-white/70 transition-colors duration-400 uppercase"
           >
             {copy.allExperiments}

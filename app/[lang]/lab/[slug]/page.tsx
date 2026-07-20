@@ -5,11 +5,10 @@ import SectionWrapper from "@/components/SectionWrapper";
 import Tag from "@/components/Tag";
 import LabComponentRenderer from "@/components/lab/LabComponentRenderer";
 import { labItems } from "@/data/lab";
-import { getLanguage, getLocalizedLabItem, uiCopy, withLanguage } from "@/lib/i18n";
+import { Language, getLocalizedLabItem, localePath, uiCopy } from "@/lib/i18n";
 
 interface Props {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ lang?: string | string[] }>;
+  params: Promise<{ lang: Language; slug: string }>;
 }
 
 export async function generateStaticParams() {
@@ -17,19 +16,18 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { lang, slug } = await params;
   const item = labItems.find((i) => i.slug === slug);
   if (!item) return {};
+  const localized = getLocalizedLabItem(item, lang);
   return {
-    title: item.title,
-    description: item.description,
+    title: localized.title,
+    description: localized.description,
   };
 }
 
-export default async function LabDetailPage({ params, searchParams }: Props) {
-  const { slug } = await params;
-  const { lang } = await searchParams;
-  const language = getLanguage(lang);
+export default async function LabDetailPage({ params }: Props) {
+  const { lang: language, slug } = await params;
   const copy = uiCopy[language];
   const item = labItems.find((i) => i.slug === slug);
   if (!item) notFound();
@@ -38,7 +36,7 @@ export default async function LabDetailPage({ params, searchParams }: Props) {
   return (
     <SectionWrapper>
       <Link
-        href={withLanguage("/lab", language)}
+        href={localePath(language, "/lab")}
         className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors duration-300 mb-10"
       >
         {copy.backToLab}
