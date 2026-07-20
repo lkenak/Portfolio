@@ -2,6 +2,44 @@ import { LabItem } from "@/types";
 
 export const labItems: LabItem[] = [
   {
+    slug: "flow-field-studio",
+    year: 2026,
+    tags: ["Generative", "Canvas", "Tool", "Export"],
+    component: "FlowFieldStudio",
+    accentHue: 265,
+    content: {
+      en: {
+        title: "Flow Field Studio",
+        description:
+          "The particle engine that powers this site's background, exposed as a tool: live-tune noise, speed and trails, reroll seeds, react to the pointer, and export your composition as PNG.",
+      },
+      fr: {
+        title: "Flow Field Studio",
+        description:
+          "Le moteur de particules qui anime le fond de ce site, exposé en outil : réglez bruit, vitesse et traînées en direct, rejouez des seeds, perturbez le champ au pointeur et exportez votre composition en PNG.",
+      },
+    },
+  },
+  {
+    slug: "easing-curve-editor",
+    year: 2026,
+    tags: ["Motion", "CSS", "Tool", "Design System"],
+    component: "EasingCurveEditor",
+    accentHue: 220,
+    content: {
+      en: {
+        title: "Easing Curve Editor",
+        description:
+          "Visual cubic-bezier editor with draggable handles, curated presets, live translate/scale/opacity previews, and copy-ready CSS or Motion output.",
+      },
+      fr: {
+        title: "Easing Curve Editor",
+        description:
+          "Éditeur cubic-bezier visuel avec poignées draggables, presets choisis, preview live (translation, échelle, opacité) et sortie CSS ou Motion prête à copier.",
+      },
+    },
+  },
+  {
     slug: "ascii-image-studio",
     year: 2026,
     tags: ["Tool", "ASCII", "Canvas", "Animation", "Export", "Video"],

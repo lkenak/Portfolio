@@ -7,6 +7,8 @@ import PomodoroTimer from "./PomodoroTimer";
 import MarkdownPreviewer from "./MarkdownPreviewer";
 import KanbanBoard from "./KanbanBoard";
 import AsciiImageStudio from "./AsciiImageStudio";
+import EasingCurveEditor from "./EasingCurveEditor";
+import FlowFieldStudio from "./FlowFieldStudio";
 
 const COMPONENT_MAP: Record<string, React.ComponentType> = {
   ColorPaletteGenerator,
@@ -16,6 +18,8 @@ const COMPONENT_MAP: Record<string, React.ComponentType> = {
   MarkdownPreviewer,
   KanbanBoard,
   AsciiImageStudio,
+  EasingCurveEditor,
+  FlowFieldStudio,
 };
 
 interface Props {

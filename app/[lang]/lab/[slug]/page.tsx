@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import SectionWrapper from "@/components/SectionWrapper";
 import Tag from "@/components/Tag";
-import LabComponentRenderer from "@/components/lab/LabComponentRenderer";
+import LabStage from "@/components/lab/LabStage";
 import { labItems } from "@/data/lab";
 import { Language, localePath, uiCopy } from "@/lib/i18n";
 
@@ -54,9 +54,10 @@ export default async function LabDetailPage({ params }: Props) {
       </header>
 
       {/* Composant interactif */}
-      <div className="rounded-2xl glass-panel p-6 sm:p-8">
-        <LabComponentRenderer name={item.component} />
-      </div>
+      <LabStage
+        name={item.component}
+        labels={{ enter: copy.fullscreenEnter, exit: copy.fullscreenExit }}
+      />
     </SectionWrapper>
   );
 }
