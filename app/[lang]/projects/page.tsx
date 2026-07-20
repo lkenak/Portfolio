@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SectionWrapper from "@/components/SectionWrapper";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
-import { Language, getLocalizedProject, uiCopy } from "@/lib/i18n";
+import { Language, uiCopy } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -16,7 +16,6 @@ interface ProjectsPageProps {
 export default async function ProjectsPage({ params }: ProjectsPageProps) {
   const { lang: language } = await params;
   const copy = uiCopy[language];
-  const localizedProjects = projects.map((project) => getLocalizedProject(project, language));
 
   return (
     <SectionWrapper>
@@ -25,7 +24,7 @@ export default async function ProjectsPage({ params }: ProjectsPageProps) {
         <p className="text-neutral-300 text-lg fade-up-delay">{copy.projectsIntro}</p>
       </div>
       <div className="grid sm:grid-cols-2 gap-4">
-        {localizedProjects.map((project) => (
+        {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} language={language} />
         ))}
       </div>

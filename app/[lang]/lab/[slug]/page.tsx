@@ -5,7 +5,7 @@ import SectionWrapper from "@/components/SectionWrapper";
 import Tag from "@/components/Tag";
 import LabComponentRenderer from "@/components/lab/LabComponentRenderer";
 import { labItems } from "@/data/lab";
-import { Language, getLocalizedLabItem, localePath, uiCopy } from "@/lib/i18n";
+import { Language, localePath, uiCopy } from "@/lib/i18n";
 
 interface Props {
   params: Promise<{ lang: Language; slug: string }>;
@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   const item = labItems.find((i) => i.slug === slug);
   if (!item) return {};
-  const localized = getLocalizedLabItem(item, lang);
+  const content = item.content[lang];
   return {
-    title: localized.title,
-    description: localized.description,
+    title: content.title,
+    description: content.description,
   };
 }
 
@@ -31,7 +31,7 @@ export default async function LabDetailPage({ params }: Props) {
   const copy = uiCopy[language];
   const item = labItems.find((i) => i.slug === slug);
   if (!item) notFound();
-  const localizedItem = getLocalizedLabItem(item, language);
+  const content = item.content[language];
 
   return (
     <SectionWrapper>
@@ -44,29 +44,19 @@ export default async function LabDetailPage({ params }: Props) {
 
       <header className="mb-10">
         <div className="flex flex-wrap gap-2 mb-4">
-          {localizedItem.tags.map((tag) => (
+          {item.tags.map((tag) => (
             <Tag key={tag} label={tag} />
           ))}
         </div>
-        <h1 className="text-4xl font-bold text-white mb-3">{localizedItem.title}</h1>
-        <p className="text-neutral-300 text-lg">{localizedItem.description}</p>
-        <span className="text-sm text-neutral-500 mt-4 block">{copy.year}: {localizedItem.year}</span>
+        <h1 className="text-4xl font-bold text-white mb-3">{content.title}</h1>
+        <p className="text-neutral-300 text-lg">{content.description}</p>
+        <span className="text-sm text-neutral-500 mt-4 block">{copy.year}: {item.year}</span>
       </header>
 
-      {/* Interactive component */}
-      {localizedItem.component ? (
-        <div className="rounded-2xl glass-panel p-6 sm:p-8">
-          <LabComponentRenderer name={localizedItem.component} />
-        </div>
-      ) : (
-        <div className="rounded-2xl border border-dashed border-white/20 bg-white/5 backdrop-blur-sm p-12 flex flex-col items-center justify-center text-center min-h-64">
-          <span className="text-4xl mb-4">🚧</span>
-          <p className="text-neutral-400 font-medium mb-2">{copy.comingSoon}</p>
-          <p className="text-sm text-neutral-600 max-w-sm">
-            {copy.comingSoonDescription}
-          </p>
-        </div>
-      )}
+      {/* Composant interactif */}
+      <div className="rounded-2xl glass-panel p-6 sm:p-8">
+        <LabComponentRenderer name={item.component} />
+      </div>
     </SectionWrapper>
   );
 }

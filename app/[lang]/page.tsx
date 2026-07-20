@@ -5,7 +5,7 @@ import ProjectCard from "@/components/ProjectCard";
 import LabCard from "@/components/LabCard";
 import { projects } from "@/data/projects";
 import { labItems } from "@/data/lab";
-import { Language, getLocalizedLabItem, getLocalizedProject, localePath, uiCopy } from "@/lib/i18n";
+import { Language, localePath, uiCopy } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Portfolio — UI/UX Designer",
@@ -19,8 +19,8 @@ interface HomePageProps {
 export default async function HomePage({ params }: HomePageProps) {
   const { lang: language } = await params;
   const copy = uiCopy[language];
-  const featuredProjects = projects.slice(0, 2).map((project) => getLocalizedProject(project, language));
-  const featuredLab = labItems.slice(0, 2).map((item) => getLocalizedLabItem(item, language));
+  const featuredProjects = projects.slice(0, 2);
+  const featuredLab = labItems.slice(0, 2);
 
   return (
     <>

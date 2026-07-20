@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SectionWrapper from "@/components/SectionWrapper";
 import LabCard from "@/components/LabCard";
 import { labItems } from "@/data/lab";
-import { Language, getLocalizedLabItem, uiCopy } from "@/lib/i18n";
+import { Language, uiCopy } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Lab",
@@ -16,7 +16,6 @@ interface LabPageProps {
 export default async function LabPage({ params }: LabPageProps) {
   const { lang: language } = await params;
   const copy = uiCopy[language];
-  const localizedLabItems = labItems.map((item) => getLocalizedLabItem(item, language));
 
   return (
     <SectionWrapper>
@@ -27,7 +26,7 @@ export default async function LabPage({ params }: LabPageProps) {
         </p>
       </div>
       <div className="grid sm:grid-cols-2 gap-4">
-        {localizedLabItems.map((item) => (
+        {labItems.map((item) => (
           <LabCard key={item.slug} item={item} language={language} />
         ))}
       </div>

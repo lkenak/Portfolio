@@ -3,8 +3,12 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import SectionWrapper from "@/components/SectionWrapper";
 import Tag from "@/components/Tag";
+import Reveal from "@/components/Reveal";
+import ProjectVisual from "@/components/ProjectVisual";
+import MetricStrip from "@/components/MetricStrip";
+import ProjectPagination from "@/components/ProjectPagination";
 import { projects } from "@/data/projects";
-import { Language, getLocalizedProject, localePath, uiCopy } from "@/lib/i18n";
+import { Language, localePath, uiCopy } from "@/lib/i18n";
 
 interface Props {
   params: Promise<{ lang: Language; slug: string }>;
@@ -18,19 +22,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  const localized = getLocalizedProject(project, lang);
+  const content = project.content[lang];
   return {
-    title: localized.title,
-    description: localized.description,
+    title: content.title,
+    description: content.description,
   };
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { lang: language, slug } = await params;
   const copy = uiCopy[language];
-  const project = projects.find((p) => p.slug === slug);
-  if (!project) notFound();
-  const localizedProject = getLocalizedProject(project, language);
+  const index = projects.findIndex((p) => p.slug === slug);
+  if (index === -1) notFound();
+  const project = projects[index];
+  const content = project.content[language];
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
 
   return (
     <SectionWrapper>
@@ -42,61 +49,97 @@ export default async function ProjectDetailPage({ params }: Props) {
           {copy.backToProjects}
         </Link>
 
-        <header className="max-w-3xl mx-auto mb-10">
-          <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4 leading-tight">{localizedProject.title}</h1>
-          <p className="text-neutral-300 text-lg leading-relaxed">{localizedProject.description}</p>
+        {/* Hero visuel généré */}
+        <div className="relative rounded-3xl overflow-hidden border border-white/[0.08] mb-12 fade-up">
+          <ProjectVisual
+            slug={project.slug}
+            variant={project.visual}
+            hue={project.accentHue}
+            className="w-full h-56 sm:h-80"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f]/85 via-transparent to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10">
+            <div className="flex flex-wrap gap-2 mb-4">
+              {project.tags.map((tag) => (
+                <Tag key={tag} label={tag} />
+              ))}
+            </div>
+            <h1 className="text-3xl sm:text-5xl font-bold text-white leading-tight text-glow">{content.title}</h1>
+          </div>
+        </div>
+
+        <header className="max-w-3xl mb-10 fade-up-delay">
+          <p className="text-neutral-300 text-lg leading-relaxed">{content.description}</p>
+          <p className="text-sm text-white/40 mt-4">
+            {copy.role} : <span className="text-white/70">{content.role}</span>
+            <span className="mx-3 text-white/20">•</span>
+            {copy.year} : <span className="text-white/70">{project.year}</span>
+          </p>
         </header>
 
-        <aside className="max-w-3xl mx-auto mb-14 rounded-2xl border border-indigo-400/30 bg-indigo-500/10 p-6 sm:p-8">
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-indigo-300 mb-6">{copy.projectSummary}</h2>
-          <dl className="grid sm:grid-cols-2 gap-6">
-            <div>
-              <dt className="text-xs uppercase tracking-widest text-neutral-400 mb-2">{copy.role}</dt>
-              <dd className="text-neutral-100 font-medium">{localizedProject.role}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-widest text-neutral-400 mb-2">{copy.year}</dt>
-              <dd className="text-neutral-100 font-medium">{localizedProject.year}</dd>
-            </div>
-            <div className="sm:col-span-2">
-              <dt className="text-xs uppercase tracking-widest text-neutral-400 mb-3">Tags</dt>
-              <dd className="flex flex-wrap gap-2">
-                {localizedProject.tags.map((tag) => (
-                  <Tag key={tag} label={tag} />
-                ))}
-              </dd>
-            </div>
-          </dl>
-        </aside>
+        {/* Bandeau de faits marquants */}
+        <div className="mb-16">
+          <Reveal>
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-white/50 mb-6">{copy.metricsTitle}</h2>
+          </Reveal>
+          <MetricStrip metrics={content.metrics} hue={project.accentHue} />
+        </div>
 
-        <div className="max-w-3xl mx-auto space-y-14">
-          {[
-            { label: copy.problem, content: localizedProject.problem },
-            { label: copy.process, content: localizedProject.process },
-            { label: copy.solution, content: localizedProject.solution },
-            { label: copy.impact, content: localizedProject.impact },
-          ].map(({ label, content }) => (
-            <section key={label}>
-              <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-5">{label}</h2>
-              <p className="text-neutral-300 text-lg leading-relaxed">{content}</p>
-            </section>
+        {/* Sections de l'étude de cas */}
+        <div className="max-w-3xl space-y-16">
+          {content.sections.map((section, sectionIndex) => (
+            <Reveal key={section.id}>
+              <section>
+                <span className="block text-[11px] font-medium tracking-[0.35em] uppercase text-white/30 mb-3">
+                  {String(sectionIndex + 1).padStart(2, "0")}
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-5">{section.heading}</h2>
+                <p className="text-neutral-300 text-lg leading-relaxed">{section.body}</p>
+                {section.bullets && (
+                  <ul className="mt-5 space-y-2.5">
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-3 text-neutral-400">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 rounded-full shrink-0"
+                          style={{ backgroundColor: `hsla(${project.accentHue}, 85%, 70%, 0.8)` }}
+                        />
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </Reveal>
           ))}
         </div>
 
-        {(localizedProject.liveUrl || localizedProject.githubUrl) && (
-          <div className="max-w-3xl mx-auto flex gap-4 mt-12">
-            {localizedProject.liveUrl && (
-              <a href={localizedProject.liveUrl} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition-all duration-300 smooth-lift">
+        {(project.liveUrl || project.githubUrl) && (
+          <div className="max-w-3xl flex gap-4 mt-14">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition-all duration-300 smooth-lift"
+              >
                 {copy.liveDemo}
               </a>
             )}
-            {localizedProject.githubUrl && (
-              <a href={localizedProject.githubUrl} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-xl border border-white/15 hover:border-white/30 text-neutral-200 text-sm font-medium transition-all duration-300 bg-white/5 backdrop-blur-sm smooth-lift">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-xl border border-white/15 hover:border-white/30 text-neutral-200 text-sm font-medium transition-all duration-300 bg-white/5 backdrop-blur-sm smooth-lift"
+              >
                 GitHub
               </a>
             )}
           </div>
         )}
+
+        <ProjectPagination prev={prev} next={next} language={language} />
       </div>
     </SectionWrapper>
   );
