@@ -3,7 +3,6 @@ import Link from "next/link";
 import SectionWrapper from "@/components/SectionWrapper";
 import ProjectCard from "@/components/ProjectCard";
 import LabCard from "@/components/LabCard";
-import VideoBackground from "@/components/VideoBackground";
 import { projects } from "@/data/projects";
 import { labItems } from "@/data/lab";
 import { Language, getLocalizedLabItem, getLocalizedProject, localePath, uiCopy } from "@/lib/i18n";
@@ -25,8 +24,6 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-      <VideoBackground src="/background.mp4" overlayOpacity={0.6} blur={8} />
-
       {/* ── Hero: Full-viewport immersive introduction ─────────── */}
       <section className="relative min-h-[92vh] flex items-end pb-20 sm:pb-28">
         {/* Ambient glow — colored light that ties into the video palette */}
