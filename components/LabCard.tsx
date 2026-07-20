@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Tag from "./Tag";
+import SpotlightCard from "./SpotlightCard";
 import { LabItem } from "@/types";
 import { Language, localePath } from "@/lib/i18n";
 
@@ -10,6 +11,7 @@ interface LabCardProps {
 
 export default function LabCard({ item, language }: LabCardProps) {
   return (
+    <SpotlightCard glow="100,180,255">
     <Link
       href={localePath(language, `/lab/${item.slug}`)}
       className="group block rounded-2xl glass-panel p-6 smooth-lift hover:border-white/15"
@@ -32,5 +34,6 @@ export default function LabCard({ item, language }: LabCardProps) {
         ))}
       </div>
     </Link>
+    </SpotlightCard>
   );
 }

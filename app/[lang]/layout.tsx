@@ -4,6 +4,7 @@ import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GenerativeBackground from "@/components/background/GenerativeBackground";
+import CustomCursor from "@/components/CustomCursor";
 import { Analytics } from "@vercel/analytics/next";
 import { Language, isLanguage, locales } from "@/lib/i18n";
 import { site } from "@/data/site";
@@ -57,6 +58,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
     <html lang={lang}>
       <body className="font-sans bg-[#0a0a0f] text-neutral-100 min-h-screen flex flex-col antialiased">
         <GenerativeBackground />
+        <CustomCursor />
         <Header language={lang} />
         <main className="flex-1 relative">{children}</main>
         <Footer language={lang} />

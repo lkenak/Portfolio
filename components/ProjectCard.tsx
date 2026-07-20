@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Tag from "./Tag";
+import SpotlightCard from "./SpotlightCard";
 import { Project } from "@/types";
 import { Language, localePath } from "@/lib/i18n";
 
@@ -10,6 +11,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, language }: ProjectCardProps) {
   return (
+    <SpotlightCard>
     <Link
       href={localePath(language, `/projects/${project.slug}`)}
       className="group block rounded-2xl glass-panel p-6 smooth-lift hover:border-white/15"
@@ -27,5 +29,6 @@ export default function ProjectCard({ project, language }: ProjectCardProps) {
         ))}
       </div>
     </Link>
+    </SpotlightCard>
   );
 }

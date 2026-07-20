@@ -111,6 +111,12 @@ body {
   }
 }
 
+/* Curseur custom actif : on masque le curseur natif */
+.cursor-hidden,
+.cursor-hidden * {
+  cursor: none;
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
