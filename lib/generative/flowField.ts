@@ -35,6 +35,12 @@ export interface FlowFieldHandle {
   stop(): void;
   destroy(): void;
   setPointer(x: number, y: number, active: boolean): void;
+  /**
+   * Ajuste le nombre de particules sans recréer le moteur : un drag de
+   * slider produit des centaines de changements, un `createFlowField` par
+   * cran serait ruineux.
+   */
+  setParticleCount(count: number): void;
   resize(): void;
   /** Rendu unique et statique (prefers-reduced-motion). */
   renderStaticFrame(): void;
@@ -225,6 +231,15 @@ export function createFlowField(canvas: HTMLCanvasElement, options: FlowFieldOpt
         pointer.y = y;
       }
       pointer.active = active;
+    },
+    setParticleCount(count: number) {
+      const target = Math.max(1, Math.floor(count));
+      options.particleCount = target;
+      if (target < particles.length) {
+        particles.length = target;
+      } else {
+        while (particles.length < target) particles.push(makeParticle());
+      }
     },
     resize,
     renderStaticFrame,

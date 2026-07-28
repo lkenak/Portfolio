@@ -77,7 +77,7 @@ function ControlRow({
 }) {
   return (
     <div>
-      <Label className="flex items-center gap-1.5 mb-2 text-xs text-neutral-400 uppercase tracking-wider">
+      <Label className="flex items-center gap-1.5 mb-2 text-xs text-muted uppercase tracking-wider">
         {icon} {label}
       </Label>
       {children}
@@ -98,7 +98,7 @@ function ToggleRow({
   return (
     <div className="flex items-center gap-2">
       <Switch checked={checked} onCheckedChange={onChange} />
-      <Label className="text-sm text-neutral-300 normal-case tracking-normal">
+      <Label className="text-sm text-paper/85 normal-case tracking-normal">
         {label}
       </Label>
     </div>
@@ -121,11 +121,18 @@ export default function AsciiImageStudio() {
   const videoTimerRef = useRef<number | undefined>(undefined);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  /* ── Paint callback ─────────────────────────────────────────────────── */
+  /* ── Paint callback ─────────────────────────────────────────────────────
+   * Lit l'état via getState() plutôt que via l'objet `store` : celui-ci
+   * change de référence à CHAQUE set(), donc un useCallback([store]) faisait
+   * changer `paint` d'identité en continu — et le ticker vidéo ci-dessous,
+   * qui en dépend, détruisait puis recréait son interval à chaque frame.
+   * Ici `paint` est stable à vie ; ce sont les effets qui décident du quand.
+   */
   const paint = useCallback(() => {
     const canvas = outputCanvasRef.current;
     if (!canvas) return;
 
+    const store = useAsciiStore.getState();
     let source: CanvasImageSource | null = null;
     let w = 0;
     let h = 0;
@@ -145,9 +152,9 @@ export default function AsciiImageStudio() {
       if (ctx) {
         canvas.width = 480;
         canvas.height = 240;
-        ctx.fillStyle = "#000";
+        ctx.fillStyle = "#0b0c10"; /* --color-ink */
         ctx.fillRect(0, 0, 480, 240);
-        ctx.fillStyle = "#525252";
+        ctx.fillStyle = "#7f828a"; /* --color-faint */
         ctx.font = "14px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(
@@ -171,7 +178,7 @@ export default function AsciiImageStudio() {
       colorMode: store.colorMode,
     });
     paintAsciiToCanvas(canvas, grid, store.fontSize, store.colorMode);
-  }, [store]);
+  }, []);
 
   /* ── Animation timer ────────────────────────────────────────────────── */
   useEffect(() => {
@@ -350,7 +357,7 @@ export default function AsciiImageStudio() {
   return (
     <div className="space-y-6">
       {/* ── Description ───────────────────────────────────────────────── */}
-      <p className="text-sm text-neutral-400 leading-relaxed">
+      <p className="text-sm text-muted leading-relaxed">
         Convert any image or video to ASCII art in real time. Tune the render
         style, toggle colour mode, animate the output, then export as PNG, WebP,
         GIF, or MP4.
@@ -420,12 +427,12 @@ export default function AsciiImageStudio() {
 
       {/* ── Export progress bar ────────────────────────────────────────── */}
       {store.exporting && (
-        <div className="flex items-center gap-3 text-sm text-neutral-400">
-          <Loader2 className="h-4 w-4 animate-spin text-indigo-400" />
+        <div className="flex items-center gap-3 text-sm text-muted">
+          <Loader2 className="h-4 w-4 animate-spin text-accent" />
           <span>Exporting… {Math.round(store.exportProgress)}%</span>
-          <div className="flex-1 h-1.5 rounded-full bg-neutral-800 overflow-hidden">
+          <div className="flex-1 h-1.5 rounded-full bg-ink-2 overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-200"
+              className="h-full rounded-full bg-gradient-to-r bg-accent transition-all duration-200"
               style={{ width: `${store.exportProgress}%` }}
             />
           </div>
@@ -435,7 +442,7 @@ export default function AsciiImageStudio() {
       {/* ── Main two-column layout ────────────────────────────────────── */}
       <div className="grid lg:grid-cols-[300px_1fr] gap-6">
         {/* ── Controls panel ──────────────────────────────────────────── */}
-        <aside className="space-y-5 rounded-xl border border-neutral-800 bg-neutral-950/60 p-4">
+        <aside className="space-y-5 rounded-[2px] border border-line bg-ink/60 p-4">
           {/* Columns */}
           <ControlRow
             icon={<Columns3 className="h-3.5 w-3.5" />}
@@ -494,7 +501,7 @@ export default function AsciiImageStudio() {
 
           {/* Charset preset */}
           <div>
-            <Label className="flex items-center gap-1.5 mb-2 text-xs text-neutral-400 uppercase tracking-wider">
+            <Label className="flex items-center gap-1.5 mb-2 text-xs text-muted uppercase tracking-wider">
               <Sparkles className="h-3.5 w-3.5" /> Charset preset
             </Label>
             <Select
@@ -518,7 +525,7 @@ export default function AsciiImageStudio() {
 
           {/* Custom charset */}
           <div>
-            <Label className="mb-2 block text-xs text-neutral-400 uppercase tracking-wider">
+            <Label className="mb-2 block text-xs text-muted uppercase tracking-wider">
               <span className="flex items-center gap-1.5">
                 <Palette className="h-3.5 w-3.5" /> Custom charset (left =
                 darkest)
@@ -527,7 +534,7 @@ export default function AsciiImageStudio() {
             <input
               value={store.charset}
               onChange={(e) => store.setCharset(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-neutral-700 bg-neutral-900 text-neutral-200 font-mono text-sm placeholder:text-neutral-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition-shadow"
+              className="w-full px-3 py-2 rounded-[2px] border border-line bg-ink text-paper font-mono text-sm placeholder:text-faint focus:outline-none focus:ring-2 focus:ring-accent transition-shadow"
               placeholder=" .:-=+*#%@"
             />
           </div>
@@ -555,7 +562,7 @@ export default function AsciiImageStudio() {
 
           {/* Animation controls */}
           {store.animate && store.mediaType === "image" && (
-            <div className="space-y-4 rounded-lg border border-neutral-800 bg-neutral-900/50 p-4">
+            <div className="space-y-4 rounded-[2px] border border-line bg-ink/50 p-4">
               <ControlRow
                 icon={<Timer className="h-3.5 w-3.5" />}
                 label={`FPS: ${store.fps}`}
@@ -589,16 +596,16 @@ export default function AsciiImageStudio() {
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className={`relative rounded-xl border bg-black p-2 overflow-auto max-h-[38rem] flex items-start justify-center transition-colors duration-200 ${
+          className={`relative rounded-[2px] border bg-black p-2 overflow-auto max-h-[38rem] flex items-start justify-center transition-colors duration-200 ${
             store.dragOver
-              ? "border-indigo-500 ring-2 ring-indigo-500/30"
-              : "border-neutral-800"
+              ? "border-accent ring-2 ring-accent"
+              : "border-line"
           }`}
         >
           {/* Drag overlay */}
           {store.dragOver && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-black/70 backdrop-blur-sm">
-              <div className="flex flex-col items-center gap-2 text-indigo-400">
+            <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[2px] bg-black/70 backdrop-blur-sm">
+              <div className="flex flex-col items-center gap-2 text-accent">
                 <Upload className="h-8 w-8" />
                 <span className="text-sm font-medium">Drop file to import</span>
               </div>
@@ -615,7 +622,7 @@ export default function AsciiImageStudio() {
 
       {/* ── Media type indicator ───────────────────────────────────────── */}
       {hasMedia && (
-        <div className="flex items-center gap-2 text-xs text-neutral-500">
+        <div className="flex items-center gap-2 text-xs text-faint">
           {store.mediaType === "image" ? (
             <ImageIcon className="h-3.5 w-3.5" />
           ) : (

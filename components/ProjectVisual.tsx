@@ -271,10 +271,11 @@ export default function ProjectVisual({ slug, variant, className = "" }: Project
   const rand = mulberry32(hashString(slug));
 
   return (
+    // Purement décoratif : aria-hidden seul, sans role="img" qui le
+    // contredirait en exposant une image sans nom accessible.
     <svg
       viewBox={`0 0 ${W} ${H}`}
       className={className}
-      role="img"
       aria-hidden="true"
       preserveAspectRatio="xMidYMid slice"
     >

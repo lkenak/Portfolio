@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SectionWrapper from "@/components/SectionWrapper";
 import Timeline from "@/components/about/Timeline";
 import SkillGrid from "@/components/about/SkillGrid";
+import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
 import { aboutContent } from "@/data/about";
 import { Language, languageAlternates, uiCopy } from "@/lib/i18n";
@@ -27,7 +28,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   return (
     <SectionWrapper>
       <div className="max-w-3xl mb-20">
-        <span className="block bp-label text-faint mb-3 fade-up">Profil</span>
+        <span className="block bp-label text-faint mb-3 fade-up">02 — {copy.aboutTitle}</span>
         <h1 className="text-4xl font-semibold text-paper tracking-tight mb-8 fade-up">{copy.aboutTitle}</h1>
         <div className="space-y-5">
           {content.intro.map((paragraph, index) => (
@@ -62,6 +63,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
         </Reveal>
         <SkillGrid groups={content.skillGroups} />
       </div>
+
+      <ContactCta language={language} />
     </SectionWrapper>
   );
 }

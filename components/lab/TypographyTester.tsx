@@ -47,17 +47,17 @@ color: ${color};`;
       <div className="grid sm:grid-cols-2 gap-6">
         {/* Font family */}
         <div className="space-y-2 sm:col-span-2">
-          <label className="text-sm font-medium text-neutral-300">Font family</label>
+          <label className="text-sm font-medium text-paper/85">Font family</label>
           <div className="flex flex-wrap gap-2">
             {FONTS.map((f) => (
               <button
                 key={f.value}
                 onClick={() => setFont(f.value)}
                 style={{ fontFamily: f.value }}
-                className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
+                className={`px-3 py-1.5 rounded-[2px] text-sm transition-colors ${
                   font === f.value
-                    ? "bg-indigo-500 text-white"
-                    : "bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200"
+                    ? "bg-accent text-paper"
+                    : "bg-ink-2 text-muted hover:bg-ink-2 hover:text-paper"
                 }`}
               >
                 {f.label}
@@ -68,8 +68,8 @@ color: ${color};`;
 
         {/* Font size */}
         <div className="space-y-2">
-          <label className="text-sm font-medium text-neutral-300">
-            Font size — <span className="font-mono text-indigo-400">{size}px</span>
+          <label className="text-sm font-medium text-paper/85">
+            Font size — <span className="font-mono text-accent">{size}px</span>
           </label>
           <input
             type="range"
@@ -77,14 +77,14 @@ color: ${color};`;
             max={72}
             value={size}
             onChange={(e) => setSize(Number(e.target.value))}
-            className="w-full accent-indigo-500"
+            className="w-full accent-accent"
           />
         </div>
 
         {/* Line height */}
         <div className="space-y-2">
-          <label className="text-sm font-medium text-neutral-300">
-            Line height — <span className="font-mono text-indigo-400">{lineHeight.toFixed(1)}</span>
+          <label className="text-sm font-medium text-paper/85">
+            Line height — <span className="font-mono text-accent">{lineHeight.toFixed(1)}</span>
           </label>
           <input
             type="range"
@@ -93,14 +93,14 @@ color: ${color};`;
             step={0.1}
             value={lineHeight}
             onChange={(e) => setLineHeight(parseFloat(e.target.value))}
-            className="w-full accent-indigo-500"
+            className="w-full accent-accent"
           />
         </div>
 
         {/* Letter spacing */}
         <div className="space-y-2">
-          <label className="text-sm font-medium text-neutral-300">
-            Letter spacing — <span className="font-mono text-indigo-400">{letterSpacing}px</span>
+          <label className="text-sm font-medium text-paper/85">
+            Letter spacing — <span className="font-mono text-accent">{letterSpacing}px</span>
           </label>
           <input
             type="range"
@@ -109,28 +109,28 @@ color: ${color};`;
             step={0.5}
             value={letterSpacing}
             onChange={(e) => setLetterSpacing(parseFloat(e.target.value))}
-            className="w-full accent-indigo-500"
+            className="w-full accent-accent"
           />
         </div>
 
         {/* Color */}
         <div className="space-y-2">
-          <label className="text-sm font-medium text-neutral-300">Text colour</label>
+          <label className="text-sm font-medium text-paper/85">Text colour</label>
           <div className="flex items-center gap-3">
             <input
               type="color"
               value={color}
               onChange={(e) => setColor(e.target.value)}
-              className="w-10 h-10 rounded-lg border border-neutral-700 cursor-pointer bg-transparent"
+              className="w-10 h-10 rounded-[2px] border border-line cursor-pointer bg-transparent"
             />
-            <span className="font-mono text-sm text-neutral-400">{color.toUpperCase()}</span>
+            <span className="font-mono text-sm text-muted">{color.toUpperCase()}</span>
           </div>
         </div>
 
         {/* Font weight */}
         <div className="space-y-2 sm:col-span-2">
-          <label className="text-sm font-medium text-neutral-300">
-            Font weight — <span className="font-mono text-indigo-400">{weight}</span>
+          <label className="text-sm font-medium text-paper/85">
+            Font weight — <span className="font-mono text-accent">{weight}</span>
           </label>
           <div className="flex flex-wrap gap-2">
             {WEIGHTS.map((w) => (
@@ -138,10 +138,10 @@ color: ${color};`;
                 key={w}
                 onClick={() => setWeight(w)}
                 style={{ fontWeight: w, fontFamily: font }}
-                className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
+                className={`px-3 py-1.5 rounded-[2px] text-sm transition-colors ${
                   weight === w
-                    ? "bg-indigo-500 text-white"
-                    : "bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200"
+                    ? "bg-accent text-paper"
+                    : "bg-ink-2 text-muted hover:bg-ink-2 hover:text-paper"
                 }`}
               >
                 {w}
@@ -154,10 +154,10 @@ color: ${color};`;
       {/* Preview */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-neutral-300">Preview</span>
-          <span className="text-xs text-neutral-500">Edit text below</span>
+          <span className="text-sm font-medium text-paper/85">Preview</span>
+          <span className="text-xs text-faint">Edit text below</span>
         </div>
-        <div className="rounded-xl border border-neutral-700 bg-neutral-950 p-6 min-h-32">
+        <div className="rounded-[2px] border border-line bg-ink p-6 min-h-32">
           <p
             style={{
               fontFamily: font,
@@ -175,7 +175,7 @@ color: ${color};`;
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={3}
-          className="w-full mt-3 px-4 py-3 rounded-xl bg-neutral-800 border border-neutral-700 text-neutral-300 text-sm focus:outline-none focus:border-indigo-500 resize-y"
+          className="w-full mt-3 px-4 py-3 rounded-[2px] bg-ink-2 border border-line text-paper/85 text-sm focus:outline-none focus:border-accent resize-y"
           placeholder="Type your preview text here…"
         />
       </div>
@@ -183,15 +183,15 @@ color: ${color};`;
       {/* Generated CSS */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-neutral-300">Generated CSS</span>
+          <span className="text-sm font-medium text-paper/85">Generated CSS</span>
           <button
             onClick={copyCss}
-            className="px-3 py-1.5 rounded-lg bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200 text-sm transition-colors"
+            className="px-3 py-1.5 rounded-[2px] bg-ink-2 text-muted hover:bg-ink-2 hover:text-paper text-sm transition-colors"
           >
             {copied ? "✓ Copied!" : "Copy CSS"}
           </button>
         </div>
-        <pre className="rounded-xl bg-neutral-950 border border-neutral-700 p-4 text-sm font-mono text-emerald-400 overflow-x-auto whitespace-pre-wrap">
+        <pre className="rounded-[2px] bg-ink border border-line p-4 text-sm font-mono text-paper/80 overflow-x-auto whitespace-pre-wrap">
           {css}
         </pre>
       </div>

@@ -67,7 +67,7 @@ export default function EasingCurveEditor() {
         <svg
           ref={svgRef}
           viewBox={viewBox}
-          className="w-full max-w-[340px] rounded-xl border border-white/10 bg-white/[0.02] touch-none select-none"
+          className="w-full max-w-[340px] rounded-[2px] border border-line bg-ink-2 touch-none select-none"
           onPointerMove={updateFromPointer}
           onPointerUp={() => (dragging.current = null)}
           onPointerLeave={() => (dragging.current = null)}
@@ -139,7 +139,7 @@ export default function EasingCurveEditor() {
                 setP2(preset.p2);
                 setPlayKey((k) => k + 1);
               }}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-white/45 hover:text-white/85 hover:border-white/25 transition-colors duration-300"
+              className="rounded-full border border-line bg-ink-2 px-3 py-1 text-[11px] font-medium text-faint hover:text-paper hover:border-line-strong transition-colors duration-300"
             >
               {preset.name}
             </button>
@@ -153,12 +153,12 @@ export default function EasingCurveEditor() {
           <button
             type="button"
             onClick={() => setPlayKey((k) => k + 1)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#ff6a2b] hover:bg-[#ff8551] px-4 py-2 text-sm font-medium text-white transition-colors duration-300"
+            className="inline-flex items-center gap-2 rounded-[2px] bg-accent hover:bg-accent/80 px-4 py-2 text-sm font-medium text-paper transition-colors duration-300"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             Replay
           </button>
-          <label className="flex items-center gap-3 text-xs text-white/45">
+          <label className="flex items-center gap-3 text-xs text-faint">
             {duration.toFixed(1)}s
             <input
               type="range"
@@ -167,23 +167,23 @@ export default function EasingCurveEditor() {
               step={0.1}
               value={duration}
               onChange={(e) => setDuration(Number(e.target.value))}
-              className="accent-[#ff6a2b]"
+              className="accent-accent"
             />
           </label>
         </div>
 
         {/* Pistes de démonstration */}
-        <div key={playKey} className="space-y-4 rounded-xl border border-white/10 bg-white/[0.02] p-6">
+        <div key={playKey} className="space-y-4 rounded-[2px] border border-line bg-ink-2 p-6">
           {[
             { label: "translate", style: { animationName: "easing-demo-x" } },
             { label: "scale", style: { animationName: "easing-demo-scale" } },
             { label: "opacity", style: { animationName: "easing-demo-opacity" } },
           ].map((track) => (
             <div key={track.label}>
-              <p className="text-[11px] uppercase tracking-widest text-white/30 mb-2">{track.label}</p>
-              <div className="relative h-8 rounded-lg bg-white/[0.03] overflow-hidden">
+              <p className="text-[11px] uppercase tracking-widest text-faint mb-2">{track.label}</p>
+              <div className="relative h-8 rounded-[2px] bg-ink-2 overflow-hidden">
                 <div
-                  className="absolute left-1 top-1 h-6 w-6 rounded-md bg-gradient-to-br from-[#ff6a2b] to-[#ffb08a]"
+                  className="absolute left-1 top-1 h-6 w-6 rounded-[2px] bg-gradient-to-br from-accent to-accent/40"
                   style={{
                     ...track.style,
                     animationDuration: `${duration}s`,
@@ -212,17 +212,17 @@ export default function EasingCurveEditor() {
           ).map((output) => (
             <div
               key={output.kind}
-              className="flex items-center justify-between gap-4 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"
+              className="flex items-center justify-between gap-4 rounded-[2px] border border-line bg-ink-2 px-4 py-3"
             >
               <div className="min-w-0">
-                <p className="text-[10px] uppercase tracking-widest text-white/30 mb-1">{output.label}</p>
-                <code className="text-xs sm:text-sm text-white/75 break-all">{output.value}</code>
+                <p className="text-[10px] uppercase tracking-widest text-faint mb-1">{output.label}</p>
+                <code className="text-xs sm:text-sm text-muted break-all">{output.value}</code>
               </div>
               <button
                 type="button"
                 onClick={() => copyValue(output.kind)}
                 aria-label={`Copy ${output.label}`}
-                className="shrink-0 rounded-md border border-white/10 p-2 text-white/40 hover:text-white/85 hover:border-white/25 transition-colors duration-300"
+                className="shrink-0 rounded-[2px] border border-line p-2 text-faint hover:text-paper hover:border-line-strong transition-colors duration-300"
               >
                 {copied === output.kind ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               </button>

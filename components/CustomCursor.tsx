@@ -39,6 +39,10 @@ export default function CustomCursor() {
     let hovering = false;
     let visible = false;
     let rafId: number;
+    /* Rien à réécrire tant que ni la position ni le survol n'ont changé :
+       sans ce drapeau la boucle repeignait 4 transforms + un textContent à
+       60 fps même pointeur immobile, sur toutes les pages. */
+    let dirty = true;
 
     const setVisible = (value: boolean) => {
       visible = value;
@@ -49,20 +53,27 @@ export default function CustomCursor() {
     };
 
     const onMove = (e: PointerEvent) => {
+      if (e.clientX === pos.x && e.clientY === pos.y) return;
       pos.x = e.clientX;
       pos.y = e.clientY;
+      dirty = true;
       if (!visible) setVisible(true);
     };
 
     const onOver = (e: PointerEvent) => {
       const target = e.target as Element | null;
-      hovering = !!target?.closest("a, button, [role=button], input, textarea, select, [data-cursor]");
+      const next = !!target?.closest("a, button, [role=button], input, textarea, select, [data-cursor]");
+      if (next === hovering) return;
+      hovering = next;
+      dirty = true;
     };
 
     const onLeave = () => setVisible(false);
 
     const loop = () => {
       rafId = requestAnimationFrame(loop);
+      if (!dirty) return;
+      dirty = false;
       if (hRef.current) hRef.current.style.transform = `translate3d(0, ${pos.y}px, 0)`;
       if (vRef.current) vRef.current.style.transform = `translate3d(${pos.x}px, 0, 0)`;
       if (dotRef.current) {

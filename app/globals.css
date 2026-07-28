@@ -7,10 +7,14 @@
 @theme {
   --color-ink: #0b0c10; /* fond encre */
   --color-ink-2: #101218; /* panneaux */
+  /* Rampe de texte : trois niveaux, tous ≥ 4.5:1 sur ink ET sur ink-2.
+     paper 15.8:1 · muted 7.6:1 · faint 5.1:1 — chaque cran divise le
+     contraste par ~1.5, la hiérarchie reste lisible sans descendre sous AA. */
   --color-paper: #e9e7e2; /* texte principal */
-  --color-muted: #8a8d94; /* texte secondaaire */
-  --color-faint: #55585f; /* texte tertiaire */
-  --color-line: rgba(233, 231, 226, 0.1); /* traits de construction */
+  --color-muted: #9ea1a8; /* texte secondaire */
+  --color-faint: #7f828a; /* texte tertiaire */
+  /* Traits de construction : décoratifs uniquement, jamais de texte */
+  --color-line: rgba(233, 231, 226, 0.1);
   --color-line-strong: rgba(233, 231, 226, 0.22);
   --color-accent: #ff6a2b; /* orange signal */
   --font-sans: var(--font-grotesk), system-ui, sans-serif;
@@ -34,6 +38,23 @@ body {
 ::selection {
   background-color: rgba(255, 106, 43, 0.3);
   color: #fff;
+}
+
+/* ── Focus clavier ────────────────────────────────────────────────
+   L'anneau `auto` de Chrome reprend la couleur du texte de l'élément :
+   sur une carte sombre il devenait invisible. On impose donc le trait
+   de repère orange, cohérent avec le reste du plan. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Les panneaux ont des coins droits : pas d'arrondi sur leur anneau */
+.bp-panel:focus-visible,
+.bp-corners:focus-visible {
+  outline-offset: 4px;
+  border-radius: 0;
 }
 
 /* ── Utilitaires blueprint ───────────────────────────────────── */
@@ -70,11 +91,12 @@ body {
     border-color: var(--color-line-strong);
   }
 
-  /* Label technique : mono, majuscules, espacé */
+  /* Label technique : mono, majuscules, espacé.
+     11px est le plancher lisible pour du mono capitalisé très tracké. */
   .bp-label {
     font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.22em;
+    font-size: 11px;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
   }
 
@@ -164,12 +186,6 @@ body {
 .bp-corners:hover > .bp-corners-b::before,
 .bp-corners:hover > .bp-corners-b::after {
   border-color: var(--color-accent);
-}
-
-/* Curseur custom actif : on masque le curseur natif */
-.cursor-hidden,
-.cursor-hidden * {
-  cursor: none;
 }
 
 @keyframes fadeUp {

@@ -16,7 +16,9 @@ function downloadBlob(blob: Blob, filename: string): void {
   anchor.href = url;
   anchor.download = filename;
   anchor.click();
-  URL.revokeObjectURL(url);
+  /* Révoquer dans le même tour de boucle annule le téléchargement sur
+     Firefox et Safari : on laisse au navigateur le temps de le démarrer. */
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 /* ── Static image export (PNG / WebP) ─────────────────────────────────── */

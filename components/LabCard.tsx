@@ -14,7 +14,7 @@ export default function LabCard({ item, language }: LabCardProps) {
   return (
     <Link
       href={localePath(language, `/lab/${item.slug}`)}
-      className="group block bp-panel bp-panel-hover bp-corners p-6"
+      className="group flex h-full flex-col bp-panel bp-panel-hover bp-corners p-6"
     >
       <span className="bp-corners-b" aria-hidden="true" />
       <div className="flex items-start justify-between gap-4 mb-1.5">
@@ -24,7 +24,8 @@ export default function LabCard({ item, language }: LabCardProps) {
         {content.title}
       </h3>
       <p className="text-sm text-muted mb-4 leading-relaxed">{content.description}</p>
-      <div className="flex flex-wrap gap-2">
+      {/* mt-auto : les tags se calent en bas, les rangées s'alignent */}
+      <div className="mt-auto flex flex-wrap gap-2">
         {item.tags.map((tag) => (
           <Tag key={tag} label={tag} />
         ))}

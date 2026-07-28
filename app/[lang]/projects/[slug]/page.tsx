@@ -8,6 +8,7 @@ import Parallax from "@/components/Parallax";
 import ProjectVisual from "@/components/ProjectVisual";
 import MetricStrip from "@/components/MetricStrip";
 import ProjectPagination from "@/components/ProjectPagination";
+import ContactCta from "@/components/ContactCta";
 import { projects } from "@/data/projects";
 import { Language, languageAlternates, localePath, uiCopy } from "@/lib/i18n";
 
@@ -49,15 +50,20 @@ export default async function ProjectDetailPage({ params }: Props) {
       <div className="mx-auto max-w-5xl">
         <Link
           href={localePath(language, "/projects")}
-          className="bp-label inline-flex items-center gap-2 text-muted hover:text-accent transition-colors duration-300 mb-10"
+          className="bp-label inline-flex items-center gap-2 min-h-[44px] text-muted hover:text-accent transition-colors duration-300 mb-6"
         >
           {copy.backToProjects}
         </Link>
 
         {/* Cartouche d'identification */}
         <header className="mb-8 fade-up">
+          {/* « NN / TT » : élément NN d'une collection de TT — la forme
+              réservée aux collections, distincte du « NN » des sections. */}
           <div className="flex items-baseline gap-4 mb-4">
-            <span className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <span className="font-mono text-sm text-accent">
+              {String(index + 1).padStart(2, "0")}
+              <span className="text-faint"> / {String(projects.length).padStart(2, "0")}</span>
+            </span>
             <span className="bp-rule flex-1" aria-hidden="true" />
             <span className="font-mono text-xs text-faint">{project.year}</span>
           </div>
@@ -145,6 +151,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         )}
 
         <ProjectPagination prev={prev} next={next} language={language} />
+        <ContactCta language={language} />
       </div>
     </SectionWrapper>
   );

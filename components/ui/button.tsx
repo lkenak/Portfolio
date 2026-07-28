@@ -4,21 +4,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[2px] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
   {
     variants: {
       variant: {
-        default: "bg-white text-neutral-950 hover:bg-white/90",
-        destructive: "bg-red-500/90 text-white hover:bg-red-500/80",
-        outline: "border border-neutral-700 bg-transparent text-neutral-300 hover:bg-neutral-800 hover:text-white",
-        secondary: "bg-neutral-800 text-neutral-200 hover:bg-neutral-700",
-        ghost: "text-neutral-300 hover:bg-neutral-800 hover:text-white",
-        link: "text-neutral-300 underline-offset-4 hover:underline",
+        default: "bg-paper text-ink hover:bg-paper/90",
+        // Pas de variante `destructive` : elle n'était utilisée nulle part et
+        // un rouge n'a pas de place dans une DA à un seul accent.
+        outline: "border border-line bg-transparent text-paper/85 hover:bg-ink-2 hover:text-paper",
+        secondary: "border border-line bg-ink-2 text-paper hover:border-line-strong",
+        ghost: "text-paper/85 hover:bg-ink-2 hover:text-paper",
+        link: "text-paper/85 underline-offset-4 hover:underline",
       },
       size: {
         default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-lg px-6",
+        sm: "h-8 rounded-[2px] px-3 text-xs",
+        lg: "h-10 rounded-[2px] px-6",
         icon: "h-9 w-9",
       },
     },

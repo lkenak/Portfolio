@@ -17,17 +17,17 @@ export default function ProjectCard({ project, language, index }: ProjectCardPro
   return (
     <Link
       href={localePath(language, `/projects/${project.slug}`)}
-      className="group block bp-panel bp-panel-hover bp-corners overflow-hidden"
+      className="group flex h-full flex-col bp-panel bp-panel-hover bp-corners overflow-hidden"
     >
       <span className="bp-corners-b" aria-hidden="true" />
-      <div className="relative h-40 overflow-hidden border-b border-line">
+      <div className="relative h-40 shrink-0 overflow-hidden border-b border-line">
         <ProjectVisual
           slug={project.slug}
           variant={project.visual}
           className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       </div>
-      <div className="p-6">
+      <div className="flex flex-1 flex-col p-6">
         <div className="flex items-start justify-between gap-4 mb-1.5">
           <span className="bp-label text-faint">
             {index !== undefined ? `${String(index + 1).padStart(2, "0")} /` : "→"} {project.year}
@@ -37,7 +37,8 @@ export default function ProjectCard({ project, language, index }: ProjectCardPro
           {content.title}
         </h3>
         <p className="text-sm text-muted mb-4 leading-relaxed">{content.description}</p>
-        <div className="flex flex-wrap gap-2">
+        {/* mt-auto : les tags se calent en bas, les rangées s'alignent */}
+        <div className="mt-auto flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <Tag key={tag} label={tag} />
           ))}

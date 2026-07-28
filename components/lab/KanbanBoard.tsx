@@ -18,10 +18,15 @@ interface Column {
   cards: Card[];
 }
 
+/**
+ * Un plan technique n'encode pas la hiérarchie par la teinte mais par le poids
+ * du trait : la priorité monte en intensité dans un seul hue. Reste lisible en
+ * niveaux de gris, et ne réintroduit pas un arc-en-ciel dans une DA à un accent.
+ */
 const PRIORITY_STYLES: Record<Priority, string> = {
-  low: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-  medium: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  high: "bg-red-500/20 text-red-400 border-red-500/30",
+  low: "border-line text-faint",
+  medium: "border-line-strong text-muted",
+  high: "border-accent bg-accent/10 text-accent",
 };
 
 const PRIORITY_LABELS: Record<Priority, string> = {
@@ -30,23 +35,14 @@ const PRIORITY_LABELS: Record<Priority, string> = {
   high: "High",
 };
 
-const LABEL_STYLES: Record<string, string> = {
-  Design: "bg-indigo-500/20 text-indigo-300 border-indigo-500/30",
-  Dev: "bg-blue-500/20 text-blue-300 border-blue-500/30",
-  Research: "bg-purple-500/20 text-purple-300 border-purple-500/30",
-  Docs: "bg-teal-500/20 text-teal-300 border-teal-500/30",
-  DevOps: "bg-orange-500/20 text-orange-300 border-orange-500/30",
-  UX: "bg-pink-500/20 text-pink-300 border-pink-500/30",
-  QA: "bg-yellow-500/20 text-yellow-300 border-yellow-500/30",
-};
-
-const DEFAULT_LABEL_STYLE = "bg-neutral-700/50 text-neutral-300 border-neutral-600";
+/* Les catégories sont distinguées par leur libellé, pas par sept teintes. */
+const DEFAULT_LABEL_STYLE = "bg-ink border-line text-muted";
 
 const INITIAL_COLUMNS: Column[] = [
   {
     id: "todo",
     title: "To Do",
-    color: "#6366f1",
+    color: "#7f828a",
     cards: [
       { id: "c1", title: "Design new landing page", priority: "high", label: "Design" },
       { id: "c2", title: "Write user documentation", priority: "medium", label: "Docs" },
@@ -56,7 +52,7 @@ const INITIAL_COLUMNS: Column[] = [
   {
     id: "in-progress",
     title: "In Progress",
-    color: "#f59e0b",
+    color: "#9ea1a8",
     cards: [
       { id: "c4", title: "Refactor authentication flow", priority: "high", label: "Dev" },
       { id: "c5", title: "Conduct user interviews", priority: "medium", label: "Research" },
@@ -65,7 +61,7 @@ const INITIAL_COLUMNS: Column[] = [
   {
     id: "review",
     title: "In Review",
-    color: "#8b5cf6",
+    color: "#e9e7e2",
     cards: [
       { id: "c6", title: "A/B test new onboarding", priority: "medium", label: "UX" },
     ],
@@ -73,7 +69,7 @@ const INITIAL_COLUMNS: Column[] = [
   {
     id: "done",
     title: "Done",
-    color: "#10b981",
+    color: "#ff6a2b",
     cards: [
       { id: "c7", title: "Update color system tokens", priority: "low", label: "Design" },
       { id: "c8", title: "Fix mobile navigation bug", priority: "high", label: "Dev" },
@@ -206,16 +202,16 @@ export default function KanbanBoard() {
 
   return (
     <div className="flex flex-col gap-6 w-full">
-      {/* Header stats */}
-      <div className="flex flex-wrap gap-4 text-sm">
-        <span className="px-3 py-1.5 rounded-lg bg-neutral-800 text-neutral-300">
-          📋 <span className="font-semibold text-neutral-100">{totalCards}</span> tasks total
+      {/* Relevé de charge — cartouche mono, pas d'emoji : la DA est un plan */}
+      <div className="flex flex-wrap gap-3">
+        <span className="bp-label inline-flex items-baseline gap-2 border border-line px-3 py-2 text-faint">
+          Total<span className="font-mono text-sm text-paper">{String(totalCards).padStart(2, "0")}</span>
         </span>
-        <span className="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400">
-          ✅ <span className="font-semibold">{doneCount}</span> completed
+        <span className="bp-label inline-flex items-baseline gap-2 border border-line px-3 py-2 text-faint">
+          Terminé<span className="font-mono text-sm text-paper">{String(doneCount).padStart(2, "0")}</span>
         </span>
-        <span className="px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-400">
-          🔄 <span className="font-semibold">{totalCards - doneCount}</span> in progress
+        <span className="bp-label inline-flex items-baseline gap-2 border border-accent px-3 py-2 text-accent">
+          En cours<span className="font-mono text-sm">{String(totalCards - doneCount).padStart(2, "0")}</span>
         </span>
       </div>
 
@@ -227,10 +223,10 @@ export default function KanbanBoard() {
             onDragOver={(e) => onDragOverCol(col.id, e)}
             onDragLeave={onDragLeaveCol}
             onDrop={() => onDropCol(col.id)}
-            className={`flex flex-col rounded-2xl border transition-colors min-h-[280px] ${
+            className={`flex flex-col rounded-[2px] border transition-colors min-h-[280px] ${
               dragOverColId === col.id
-                ? "border-indigo-500/60 bg-indigo-500/5"
-                : "border-neutral-800 bg-neutral-900/40"
+                ? "border-accent bg-accent/5"
+                : "border-line bg-ink/40"
             }`}
           >
             {/* Column header */}
@@ -240,9 +236,9 @@ export default function KanbanBoard() {
                   className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                   style={{ backgroundColor: col.color }}
                 />
-                <h3 className="font-semibold text-neutral-200 text-sm">{col.title}</h3>
+                <h3 className="font-semibold text-paper text-sm">{col.title}</h3>
                 <span
-                  className="text-xs font-medium px-1.5 py-0.5 rounded-md"
+                  className="text-xs font-medium px-1.5 py-0.5 rounded-[2px]"
                   style={{ backgroundColor: col.color + "22", color: col.color }}
                 >
                   {col.cards.length}
@@ -250,7 +246,7 @@ export default function KanbanBoard() {
               </div>
               <button
                 onClick={() => openAddCard(col.id)}
-                className="text-neutral-500 hover:text-neutral-200 transition-colors text-lg leading-none"
+                className="text-faint hover:text-paper transition-colors text-lg leading-none"
                 title="Add card"
               >
                 +
@@ -264,20 +260,20 @@ export default function KanbanBoard() {
                   key={card.id}
                   draggable
                   onDragStart={() => onDragStart(col.id, card.id)}
-                  className="group relative bg-neutral-800 hover:bg-neutral-750 border border-neutral-700/60 hover:border-neutral-600 rounded-xl p-3 cursor-grab active:cursor-grabbing transition-all shadow-sm hover:shadow-md"
+                  className="group relative bg-ink-2 hover:bg-ink-2 border border-line/60 hover:border-line rounded-[2px] p-3 cursor-grab active:cursor-grabbing transition-all shadow-sm hover:shadow-md"
                 >
                   {/* Edit / Delete controls */}
                   <div className="absolute top-2 right-2 hidden group-hover:flex gap-1">
                     <button
                       onClick={() => startEdit(col.id, card)}
-                      className="text-neutral-500 hover:text-indigo-400 transition-colors text-xs p-0.5"
+                      className="text-faint hover:text-accent transition-colors text-xs p-0.5"
                       title="Edit"
                     >
                       ✏️
                     </button>
                     <button
                       onClick={() => deleteCard(col.id, card.id)}
-                      className="text-neutral-500 hover:text-red-400 transition-colors text-xs p-0.5"
+                      className="text-faint hover:text-accent transition-colors text-xs p-0.5"
                       title="Delete"
                     >
                       ✕
@@ -295,10 +291,10 @@ export default function KanbanBoard() {
                         if (e.key === "Enter") commitEdit();
                         if (e.key === "Escape") setEditingCard(null);
                       }}
-                      className="w-full bg-neutral-700 text-neutral-100 text-sm rounded-md px-2 py-1 outline-none border border-indigo-500/60 mb-2"
+                      className="w-full bg-ink-2 text-paper text-sm rounded-[2px] px-2 py-1 outline-none border border-accent mb-2"
                     />
                   ) : (
-                    <p className="text-sm text-neutral-200 font-medium leading-snug mb-2 pr-12">
+                    <p className="text-sm text-paper font-medium leading-snug mb-2 pr-12">
                       {card.title}
                     </p>
                   )}
@@ -314,7 +310,7 @@ export default function KanbanBoard() {
                     </span>
                     <span
                       className={`text-xs px-2 py-0.5 rounded-full border font-medium ${
-                        LABEL_STYLES[card.label] ?? DEFAULT_LABEL_STYLE
+                        DEFAULT_LABEL_STYLE
                       }`}
                     >
                       {card.label}
@@ -325,7 +321,7 @@ export default function KanbanBoard() {
 
               {/* Add card inline form */}
               {addingTo === col.id ? (
-                <div className="bg-neutral-800 border border-indigo-500/50 rounded-xl p-3 flex flex-col gap-2">
+                <div className="bg-ink-2 border border-accent rounded-[2px] p-3 flex flex-col gap-2">
                   <input
                     autoFocus
                     placeholder="Card title…"
@@ -335,13 +331,13 @@ export default function KanbanBoard() {
                       if (e.key === "Enter") submitNewCard(col.id);
                       if (e.key === "Escape") setAddingTo(null);
                     }}
-                    className="w-full bg-neutral-700 text-neutral-100 text-sm rounded-md px-2 py-1.5 outline-none border border-neutral-600 focus:border-indigo-500/70 placeholder-neutral-500"
+                    className="w-full bg-ink-2 text-paper text-sm rounded-[2px] px-2 py-1.5 outline-none border border-line focus:border-accent placeholder-faint"
                   />
                   <div className="flex gap-2">
                     <select
                       value={form.priority}
                       onChange={(e) => setForm((f) => ({ ...f, priority: e.target.value as Priority }))}
-                      className="flex-1 bg-neutral-700 text-neutral-200 text-xs rounded-md px-2 py-1.5 outline-none border border-neutral-600"
+                      className="flex-1 bg-ink-2 text-paper text-xs rounded-[2px] px-2 py-1.5 outline-none border border-line"
                     >
                       <option value="low">Low</option>
                       <option value="medium">Medium</option>
@@ -350,7 +346,7 @@ export default function KanbanBoard() {
                     <select
                       value={form.label}
                       onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))}
-                      className="flex-1 bg-neutral-700 text-neutral-200 text-xs rounded-md px-2 py-1.5 outline-none border border-neutral-600"
+                      className="flex-1 bg-ink-2 text-paper text-xs rounded-[2px] px-2 py-1.5 outline-none border border-line"
                     >
                       {AVAILABLE_LABELS.map((l) => (
                         <option key={l} value={l}>{l}</option>
@@ -360,13 +356,13 @@ export default function KanbanBoard() {
                   <div className="flex gap-2">
                     <button
                       onClick={() => submitNewCard(col.id)}
-                      className="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+                      className="flex-1 py-1.5 rounded-[2px] text-xs font-semibold bg-accent hover:bg-accent text-paper transition-colors"
                     >
                       Add card
                     </button>
                     <button
                       onClick={() => setAddingTo(null)}
-                      className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-700 hover:bg-neutral-600 text-neutral-300 transition-colors"
+                      className="px-3 py-1.5 rounded-[2px] text-xs font-semibold bg-ink-2 hover:bg-line-strong text-paper/85 transition-colors"
                     >
                       Cancel
                     </button>
@@ -375,7 +371,7 @@ export default function KanbanBoard() {
               ) : (
                 <button
                   onClick={() => openAddCard(col.id)}
-                  className="mt-1 w-full py-2 rounded-xl border border-dashed border-neutral-700 hover:border-neutral-500 text-neutral-600 hover:text-neutral-400 text-sm transition-colors"
+                  className="mt-1 w-full py-2 rounded-[2px] border border-dashed border-line hover:border-line-strong text-faint hover:text-muted text-sm transition-colors"
                 >
                   + Add card
                 </button>
@@ -385,7 +381,7 @@ export default function KanbanBoard() {
         ))}
       </div>
 
-      <p className="text-xs text-neutral-600 text-center">
+      <p className="text-xs text-faint text-center">
         Drag &amp; drop cards between columns · Click <span className="font-mono">+</span> to add · Hover a card to edit or delete
       </p>
     </div>

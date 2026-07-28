@@ -17,7 +17,7 @@ function normalizeHex(input: string): string {
   const clean = input.trim().toLowerCase();
   const withHash = clean.startsWith("#") ? clean : `#${clean}`;
   if (/^#[0-9a-f]{6}$/.test(withHash)) return withHash;
-  return "#6366f1";
+  return "#ff6a2b";
 }
 
 function hexToHsl(hex: string): [number, number, number] {
@@ -179,13 +179,13 @@ function Swatch({ hex, label }: PaletteColor) {
     <button
       onClick={onCopy}
       title={`Copy ${hex}`}
-      className="group overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/40 text-left shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:border-white/20"
+      className="group overflow-hidden rounded-[2px] border border-line bg-ink/40 text-left shadow-black/20 transition hover:-translate-y-0.5 hover:border-line-strong"
     >
       <div className="h-24 w-full" style={{ backgroundColor: hex }} />
       <div className="space-y-1.5 p-3">
-        <p className="text-xs uppercase tracking-wider text-neutral-500">{label}</p>
-        <p className="font-mono text-sm text-neutral-100">{copied ? "Copied" : hex.toUpperCase()}</p>
-        <p className="text-[11px] text-neutral-500">Text: {textColor}</p>
+        <p className="text-xs uppercase tracking-wider text-faint">{label}</p>
+        <p className="font-mono text-sm text-paper">{copied ? "Copied" : hex.toUpperCase()}</p>
+        <p className="text-[11px] text-faint">Text: {textColor}</p>
       </div>
     </button>
   );
@@ -203,8 +203,8 @@ const RANDOM_SATURATION = 70;
 const RANDOM_LIGHTNESS = 55;
 
 export default function ColorPaletteGenerator() {
-  const [seed, setSeed] = useState("#6366f1");
-  const [draftSeed, setDraftSeed] = useState("#6366f1");
+  const [seed, setSeed] = useState("#ff6a2b");
+  const [draftSeed, setDraftSeed] = useState("#ff6a2b");
   const [mode, setMode] = useState<HarmonyMode>("analogous");
   const [spread, setSpread] = useState(26);
   const [saturationOffset, setSaturationOffset] = useState(0);
@@ -239,21 +239,21 @@ export default function ColorPaletteGenerator() {
   return (
     <div className="space-y-6">
       <div
-        className="overflow-hidden rounded-3xl border border-white/10 bg-neutral-900/40 p-6 shadow-2xl shadow-indigo-950/30"
+        className="overflow-hidden rounded-[2px] border border-line bg-ink/40 p-6"
         style={{ backgroundImage: seedForGradient }}
       >
-        <div className="rounded-2xl border border-white/20 bg-black/45 p-5 backdrop-blur-sm">
-          <p className="text-xs uppercase tracking-[0.2em] text-neutral-400">Palette Studio</p>
-          <h2 className="mt-2 text-xl font-semibold text-white">Build a design-ready color system</h2>
-          <p className="mt-1 text-sm text-neutral-300">
+        <div className="rounded-[2px] border border-line-strong bg-black/45 p-5 backdrop-blur-sm">
+          <p className="text-xs uppercase tracking-[0.2em] text-muted">Palette Studio</p>
+          <h2 className="mt-2 text-xl font-semibold text-paper">Build a design-ready color system</h2>
+          <p className="mt-1 text-sm text-paper/85">
             Inspired by modern palette tools: tune harmony, saturation and lightness, then copy swatches or CSS tokens.
           </p>
         </div>
       </div>
 
-      <div className="grid gap-4 rounded-3xl border border-white/10 bg-neutral-900/40 p-5 lg:grid-cols-2">
+      <div className="grid gap-4 rounded-[2px] border border-line bg-ink/40 p-5 lg:grid-cols-2">
         <div className="space-y-3">
-          <label className="text-sm font-medium text-neutral-200">Seed color</label>
+          <label className="text-sm font-medium text-paper">Seed color</label>
           <div className="flex flex-wrap items-center gap-3">
             <input
               type="color"
@@ -262,7 +262,7 @@ export default function ColorPaletteGenerator() {
                 setSeed(event.target.value);
                 setDraftSeed(event.target.value);
               }}
-              className="h-12 w-12 cursor-pointer rounded-lg border border-white/10 bg-transparent"
+              className="h-12 w-12 cursor-pointer rounded-[2px] border border-line bg-transparent"
             />
             <input
               type="text"
@@ -273,7 +273,7 @@ export default function ColorPaletteGenerator() {
                 setDraftSeed(normalized);
                 setSeed(normalized);
               }}
-              className="w-36 rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 font-mono text-sm text-neutral-100 focus:border-indigo-400 focus:outline-none"
+              className="w-36 rounded-[2px] border border-line bg-ink px-3 py-2 font-mono text-sm text-paper focus:border-accent focus:outline-none"
             />
             <button
               onClick={() => {
@@ -281,7 +281,7 @@ export default function ColorPaletteGenerator() {
                 setSeed(randomHex);
                 setDraftSeed(randomHex);
               }}
-              className="rounded-lg border border-white/15 px-3 py-2 text-xs font-medium text-neutral-200 transition hover:border-white/30 hover:text-white"
+              className="rounded-[2px] border border-white/15 px-3 py-2 text-xs font-medium text-paper transition hover:border-line-strong hover:text-paper"
             >
               Random
             </button>
@@ -289,11 +289,11 @@ export default function ColorPaletteGenerator() {
         </div>
 
         <div className="space-y-3">
-          <label className="text-sm font-medium text-neutral-200">Harmony mode</label>
+          <label className="text-sm font-medium text-paper">Harmony mode</label>
           <select
             value={mode}
             onChange={(event) => setMode(event.target.value as HarmonyMode)}
-            className="w-full rounded-lg border border-white/10 bg-neutral-950 px-3 py-2 text-sm text-neutral-100 focus:border-indigo-400 focus:outline-none"
+            className="w-full rounded-[2px] border border-line bg-ink px-3 py-2 text-sm text-paper focus:border-accent focus:outline-none"
           >
             {HARMONY_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -301,11 +301,11 @@ export default function ColorPaletteGenerator() {
               </option>
             ))}
           </select>
-          <p className="text-xs text-neutral-400">{seedSummary?.description}</p>
+          <p className="text-xs text-muted">{seedSummary?.description}</p>
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-neutral-300">
+          <div className="flex items-center justify-between text-xs text-paper/85">
             <span>Hue spread</span>
             <span>{spread}°</span>
           </div>
@@ -315,12 +315,12 @@ export default function ColorPaletteGenerator() {
             max={70}
             value={spread}
             onChange={(event) => setSpread(Number(event.target.value))}
-            className="w-full accent-indigo-400"
+            className="w-full accent-accent"
           />
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-neutral-300">
+          <div className="flex items-center justify-between text-xs text-paper/85">
             <span>Saturation shift</span>
             <span>{saturationOffset > 0 ? `+${saturationOffset}` : saturationOffset}</span>
           </div>
@@ -330,12 +330,12 @@ export default function ColorPaletteGenerator() {
             max={30}
             value={saturationOffset}
             onChange={(event) => setSaturationOffset(Number(event.target.value))}
-            className="w-full accent-indigo-400"
+            className="w-full accent-accent"
           />
         </div>
 
         <div className="space-y-2 lg:col-span-2">
-          <div className="flex items-center justify-between text-xs text-neutral-300">
+          <div className="flex items-center justify-between text-xs text-paper/85">
             <span>Lightness shift</span>
             <span>{lightnessOffset > 0 ? `+${lightnessOffset}` : lightnessOffset}</span>
           </div>
@@ -345,16 +345,16 @@ export default function ColorPaletteGenerator() {
             max={20}
             value={lightnessOffset}
             onChange={(event) => setLightnessOffset(Number(event.target.value))}
-            className="w-full accent-indigo-400"
+            className="w-full accent-accent"
           />
         </div>
       </div>
 
       <div className="flex items-center justify-between gap-4">
-        <p className="text-xs text-neutral-400">Click a swatch to copy HEX • Contrast-aware text hints included</p>
+        <p className="text-xs text-muted">Click a swatch to copy HEX • Contrast-aware text hints included</p>
         <button
           onClick={copyScaleAsTokens}
-          className="rounded-lg border border-white/15 px-3 py-2 text-xs font-medium text-neutral-200 transition hover:border-white/30 hover:text-white"
+          className="rounded-[2px] border border-white/15 px-3 py-2 text-xs font-medium text-paper transition hover:border-line-strong hover:text-paper"
         >
           {copiedScale ? "Tokens copied" : "Copy CSS tokens"}
         </button>

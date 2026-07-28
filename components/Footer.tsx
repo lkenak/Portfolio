@@ -14,10 +14,11 @@ export default function Footer({ language }: FooterProps) {
         <span className="bp-label text-faint">
           © {new Date().getFullYear()} {site.name} — {copy.footerRole}
         </span>
-        <div className="flex gap-8">
-          <a href={`mailto:${site.email}`} className="bp-label text-muted hover:text-accent transition-colors duration-300">Email</a>
-          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="bp-label text-muted hover:text-accent transition-colors duration-300">LinkedIn</a>
-          <a href={site.github} target="_blank" rel="noopener noreferrer" className="bp-label text-muted hover:text-accent transition-colors duration-300">GitHub</a>
+        {/* min-h-[44px] : les libellés font 11px, la cible doit rester tactile */}
+        <div className="flex gap-6 sm:gap-8">
+          <a href={`mailto:${site.email}`} className="bp-label inline-flex items-center min-h-[44px] px-1 text-muted hover:text-accent transition-colors duration-300">Email</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="bp-label inline-flex items-center min-h-[44px] px-1 text-muted hover:text-accent transition-colors duration-300">LinkedIn</a>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" className="bp-label inline-flex items-center min-h-[44px] px-1 text-muted hover:text-accent transition-colors duration-300">GitHub</a>
         </div>
       </div>
     </footer>

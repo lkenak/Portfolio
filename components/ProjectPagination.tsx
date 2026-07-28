@@ -13,7 +13,7 @@ export default function ProjectPagination({ prev, next, language }: ProjectPagin
   const copy = uiCopy[language];
 
   return (
-    <nav className="grid sm:grid-cols-2 gap-5 mt-20" aria-label={`${copy.prevProject} / ${copy.nextProject}`}>
+    <nav className="grid sm:grid-cols-2 gap-5 mt-20" aria-label={copy.projectNavLabel}>
       <Link
         href={localePath(language, `/projects/${prev.slug}`)}
         className="group bp-panel bp-panel-hover bp-corners p-6"

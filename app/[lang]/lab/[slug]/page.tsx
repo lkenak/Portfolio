@@ -41,7 +41,7 @@ export default async function LabDetailPage({ params }: Props) {
     <SectionWrapper>
       <Link
         href={localePath(language, "/lab")}
-        className="bp-label inline-flex items-center gap-2 text-muted hover:text-accent transition-colors duration-300 mb-10"
+        className="bp-label inline-flex items-center gap-2 min-h-[44px] text-muted hover:text-accent transition-colors duration-300 mb-6"
       >
         {copy.backToLab}
       </Link>

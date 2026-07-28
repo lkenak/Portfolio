@@ -1,6 +1,11 @@
 import { LabItem } from "@/types";
 
-export const labItems: LabItem[] = [
+/**
+ * Source de vérité du Lab. L'ordre d'affichage est dérivé ci-dessous, pas
+ * ici : `labItems` est trié par année décroissante à l'export, sinon la
+ * date affichée sur les cartes ressemblait à un oubli de tri.
+ */
+const items: LabItem[] = [
   {
     slug: "flow-field-studio",
     year: 2026,
@@ -163,3 +168,6 @@ export const labItems: LabItem[] = [
     },
   },
 ];
+
+/** Plus récent d'abord ; Array.sort est stable, l'ordre source départage. */
+export const labItems: LabItem[] = [...items].sort((a, b) => b.year - a.year);

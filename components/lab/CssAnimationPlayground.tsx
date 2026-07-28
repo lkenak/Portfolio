@@ -96,16 +96,16 @@ export default function CssAnimationPlayground() {
       <div className="grid sm:grid-cols-2 gap-6">
         {/* Preset */}
         <div className="space-y-2">
-          <label className="text-sm font-medium text-neutral-300">Animation preset</label>
+          <label className="text-sm font-medium text-paper/85">Animation preset</label>
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p, i) => (
               <button
                 key={p.name}
                 onClick={() => { setPresetIdx(i); replay(); }}
-                className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
+                className={`px-3 py-1.5 rounded-[2px] text-sm transition-colors ${
                   i === presetIdx
-                    ? "bg-indigo-500 text-white"
-                    : "bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200"
+                    ? "bg-accent text-paper"
+                    : "bg-ink-2 text-muted hover:bg-ink-2 hover:text-paper"
                 }`}
               >
                 {p.name}
@@ -116,8 +116,8 @@ export default function CssAnimationPlayground() {
 
         {/* Duration */}
         <div className="space-y-2">
-          <label className="text-sm font-medium text-neutral-300">
-            Duration — <span className="font-mono text-indigo-400">{duration.toFixed(1)}s</span>
+          <label className="text-sm font-medium text-paper/85">
+            Duration — <span className="font-mono text-accent">{duration.toFixed(1)}s</span>
           </label>
           <input
             type="range"
@@ -126,17 +126,17 @@ export default function CssAnimationPlayground() {
             step={0.1}
             value={duration}
             onChange={(e) => setDuration(parseFloat(e.target.value))}
-            className="w-full accent-indigo-500"
+            className="w-full accent-accent"
           />
         </div>
 
         {/* Timing function */}
         <div className="space-y-2">
-          <label className="text-sm font-medium text-neutral-300">Timing function</label>
+          <label className="text-sm font-medium text-paper/85">Timing function</label>
           <select
             value={timingFn}
             onChange={(e) => setTimingFn(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-200 text-sm focus:outline-none focus:border-indigo-500"
+            className="w-full px-3 py-2 rounded-[2px] bg-ink-2 border border-line text-paper text-sm focus:outline-none focus:border-accent"
           >
             {TIMING_FUNCTIONS.map((fn) => (
               <option key={fn} value={fn}>{fn}</option>
@@ -146,16 +146,16 @@ export default function CssAnimationPlayground() {
 
         {/* Iteration count */}
         <div className="space-y-2">
-          <label className="text-sm font-medium text-neutral-300">Iteration count</label>
+          <label className="text-sm font-medium text-paper/85">Iteration count</label>
           <div className="flex gap-2">
             {["1", "2", "3", "infinite"].map((v) => (
               <button
                 key={v}
                 onClick={() => setIterCount(v)}
-                className={`flex-1 py-2 rounded-lg text-sm transition-colors ${
+                className={`flex-1 py-2 rounded-[2px] text-sm transition-colors ${
                   iterCount === v
-                    ? "bg-indigo-500 text-white"
-                    : "bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200"
+                    ? "bg-accent text-paper"
+                    : "bg-ink-2 text-muted hover:bg-ink-2 hover:text-paper"
                 }`}
               >
                 {v}
@@ -168,26 +168,26 @@ export default function CssAnimationPlayground() {
       {/* Preview */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <span className="text-sm font-medium text-neutral-300">Preview</span>
+          <span className="text-sm font-medium text-paper/85">Preview</span>
           <div className="flex gap-2">
             <button
               onClick={() => setPlaying((p) => !p)}
-              className="px-3 py-1.5 rounded-lg bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200 text-sm transition-colors"
+              className="px-3 py-1.5 rounded-[2px] bg-ink-2 text-muted hover:bg-ink-2 hover:text-paper text-sm transition-colors"
             >
               {playing ? "⏸ Pause" : "▶ Play"}
             </button>
             <button
               onClick={replay}
-              className="px-3 py-1.5 rounded-lg bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200 text-sm transition-colors"
+              className="px-3 py-1.5 rounded-[2px] bg-ink-2 text-muted hover:bg-ink-2 hover:text-paper text-sm transition-colors"
             >
               ↺ Replay
             </button>
           </div>
         </div>
-        <div className="rounded-xl border border-neutral-700 bg-neutral-950 h-48 flex items-center justify-center">
+        <div className="rounded-[2px] border border-line bg-ink h-48 flex items-center justify-center">
           <div
             key={key}
-            className="animated-box w-16 h-16 rounded-xl bg-indigo-500 shadow-lg shadow-indigo-500/30"
+            className="animated-box w-16 h-16 rounded-[2px] bg-accent"
             style={
               playing
                 ? {
@@ -205,15 +205,15 @@ export default function CssAnimationPlayground() {
       {/* Generated CSS */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-medium text-neutral-300">Generated CSS</span>
+          <span className="text-sm font-medium text-paper/85">Generated CSS</span>
           <button
             onClick={copyCss}
-            className="px-3 py-1.5 rounded-lg bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200 text-sm transition-colors"
+            className="px-3 py-1.5 rounded-[2px] bg-ink-2 text-muted hover:bg-ink-2 hover:text-paper text-sm transition-colors"
           >
             {copied ? "✓ Copied!" : "Copy CSS"}
           </button>
         </div>
-        <pre className="rounded-xl bg-neutral-950 border border-neutral-700 p-4 text-sm font-mono text-emerald-400 overflow-x-auto whitespace-pre-wrap">
+        <pre className="rounded-[2px] bg-ink border border-line p-4 text-sm font-mono text-paper/80 overflow-x-auto whitespace-pre-wrap">
           {fullCss}
         </pre>
       </div>

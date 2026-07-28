@@ -25,7 +25,9 @@ const DEFAULTS: Controls = {
   noiseScale: 0.0022,
   speed: 1.4,
   trailAlpha: 0.05,
-  palette: "Nebula",
+  // Ember par défaut : l'orange du plan. Les autres palettes restent
+  // disponibles — ce sont les couleurs de l'œuvre, pas celles de l'interface.
+  palette: "Ember",
   seed: 7,
 };
 
@@ -89,9 +91,11 @@ export default function FlowFieldStudio() {
       field.destroy();
       fieldRef.current = null;
     };
-    // paused est géré séparément pour ne pas recréer le champ à chaque pause
+    // Seuls seed et palette imposent une recréation (elles rebâtissent les
+    // particules de zéro). paused est géré séparément pour ne pas recréer le
+    // champ à chaque pause.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [controls.particleCount, controls.seed, controls.palette]);
+  }, [controls.seed, controls.palette]);
 
   // Paramètres "chauds" : mutés sans recréer le moteur
   useEffect(() => {
@@ -101,6 +105,11 @@ export default function FlowFieldStudio() {
     options.speed = controls.speed;
     options.trailAlpha = controls.trailAlpha;
   }, [controls.noiseScale, controls.speed, controls.trailAlpha]);
+
+  // particleCount aussi : le slider va de 50 à 1200 par pas de 10
+  useEffect(() => {
+    fieldRef.current?.setParticleCount(controls.particleCount);
+  }, [controls.particleCount]);
 
   function togglePause() {
     const field = fieldRef.current;
@@ -118,7 +127,8 @@ export default function FlowFieldStudio() {
       link.href = url;
       link.download = `flow-field-seed-${controls.seed}.png`;
       link.click();
-      URL.revokeObjectURL(url);
+      // Révocation différée : sinon Firefox/Safari annulent le téléchargement
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
     });
   }
 
@@ -140,9 +150,9 @@ export default function FlowFieldStudio() {
       <div className="space-y-5">
         {sliders.map((slider) => (
           <label key={slider.key} className="block">
-            <span className="flex justify-between text-xs text-white/45 mb-1.5">
+            <span className="flex justify-between text-xs text-faint mb-1.5">
               {slider.label}
-              <span className="text-white/70 tabular-nums">
+              <span className="text-muted tabular-nums">
                 {slider.key === "noiseScale" ? controls[slider.key].toFixed(4) : controls[slider.key]}
               </span>
             </span>
@@ -153,13 +163,13 @@ export default function FlowFieldStudio() {
               step={slider.step}
               value={controls[slider.key]}
               onChange={(e) => setControls((c) => ({ ...c, [slider.key]: Number(e.target.value) }))}
-              className="w-full accent-[#ff6a2b]"
+              className="w-full accent-accent"
             />
           </label>
         ))}
 
         <label className="block">
-          <span className="block text-xs text-white/45 mb-1.5">Palette</span>
+          <span className="block text-xs text-faint mb-1.5">Palette</span>
           <div className="flex flex-wrap gap-2">
             {(Object.keys(PALETTES) as (keyof typeof PALETTES)[]).map((name) => (
               <button
@@ -168,8 +178,8 @@ export default function FlowFieldStudio() {
                 onClick={() => setControls((c) => ({ ...c, palette: name }))}
                 className={`rounded-full border px-3 py-1 text-[11px] font-medium transition-colors duration-300 ${
                   controls.palette === name
-                    ? "border-[#ff6a2b]/60 bg-[#ff6a2b]/15 text-white/90"
-                    : "border-white/10 bg-white/[0.03] text-white/45 hover:text-white/80"
+                    ? "border-accent/60 bg-accent/15 text-paper"
+                    : "border-line bg-ink-2 text-faint hover:text-paper"
                 }`}
               >
                 {name}
@@ -182,7 +192,7 @@ export default function FlowFieldStudio() {
           <button
             type="button"
             onClick={() => setControls((c) => ({ ...c, seed: Math.floor(Math.random() * 10000) }))}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-white/60 hover:text-white/90 hover:border-white/25 transition-colors duration-300"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-line bg-ink-2 px-3 py-2 text-xs font-medium text-muted hover:text-paper hover:border-line-strong transition-colors duration-300"
           >
             <Dices className="h-3.5 w-3.5" aria-hidden="true" />
             Seed {controls.seed}
@@ -191,21 +201,21 @@ export default function FlowFieldStudio() {
             type="button"
             onClick={togglePause}
             disabled={reducedMotion}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-white/60 hover:text-white/90 hover:border-white/25 transition-colors duration-300 disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-line bg-ink-2 px-3 py-2 text-xs font-medium text-muted hover:text-paper hover:border-line-strong transition-colors duration-300 disabled:opacity-40"
           >
             {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
           </button>
           <button
             type="button"
             onClick={exportPng}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#ff6a2b] hover:bg-[#ff8551] px-3 py-2 text-xs font-medium text-white transition-colors duration-300"
+            className="inline-flex items-center gap-2 rounded-[2px] bg-accent hover:bg-accent/80 px-3 py-2 text-xs font-medium text-paper transition-colors duration-300"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             PNG
           </button>
         </div>
 
-        <p className="text-[11px] leading-relaxed text-white/25">
+        <p className="text-[11px] leading-relaxed text-faint">
           {reducedMotion
             ? "prefers-reduced-motion actif : rendu statique."
             : "Déplacez le pointeur sur le canvas pour perturber le champ."}
@@ -217,7 +227,7 @@ export default function FlowFieldStudio() {
         ref={canvasRef}
         onPointerMove={onPointerMove}
         onPointerLeave={() => fieldRef.current?.setPointer(0, 0, false)}
-        className="w-full h-[420px] lg:h-[520px] rounded-xl border border-white/10 bg-[#0a0a0f] touch-none"
+        className="w-full h-[420px] lg:h-[520px] rounded-[2px] border border-line bg-[#0a0a0f] touch-none"
       />
     </div>
   );

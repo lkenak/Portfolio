@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import SectionWrapper from "@/components/SectionWrapper";
+import PageHeader from "@/components/PageHeader";
 import LabCard from "@/components/LabCard";
+import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
 import { labItems } from "@/data/lab";
 import { Language, languageAlternates, uiCopy } from "@/lib/i18n";
@@ -24,18 +26,20 @@ export default async function LabPage({ params }: LabPageProps) {
 
   return (
     <SectionWrapper>
-      <div className="mb-12">
-        <span className="block bp-label text-faint mb-3 fade-up">{String(labItems.length).padStart(2, "0")} — Lab</span>
-        <h1 className="text-4xl font-semibold text-paper tracking-tight mb-3 fade-up">{copy.navLab}</h1>
-        <p className="text-muted text-lg fade-up-delay">{copy.labIntro}</p>
-      </div>
+      <PageHeader
+        index={3}
+        title={copy.navLab}
+        intro={copy.labIntro}
+        count={{ value: labItems.length, unit: copy.experimentCount }}
+      />
       <div className="grid sm:grid-cols-2 gap-5">
         {labItems.map((item, index) => (
-          <Reveal key={item.slug} delay={(index % 2) * 0.08}>
+          <Reveal key={item.slug} delay={(index % 2) * 0.08} className="h-full">
             <LabCard item={item} language={language} />
           </Reveal>
         ))}
       </div>
+      <ContactCta language={language} />
     </SectionWrapper>
   );
 }

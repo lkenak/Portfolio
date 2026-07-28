@@ -17,9 +17,9 @@ const MODE_LABELS: Record<Mode, string> = {
 };
 
 const MODE_COLORS: Record<Mode, string> = {
-  work: "#6366f1",
-  "short-break": "#10b981",
-  "long-break": "#f59e0b",
+  work: "#ff6a2b",
+  "short-break": "#9ea1a8",
+  "long-break": "#e9e7e2",
 };
 
 function pad(n: number) {
@@ -37,7 +37,7 @@ function Ring({ progress, color }: { progress: number; color: string }) {
   const offset = circumference * (1 - progress);
   return (
     <svg width={200} height={200} className="-rotate-90">
-      <circle cx={100} cy={100} r={r} fill="none" stroke="#262626" strokeWidth={10} />
+      <circle cx={100} cy={100} r={r} fill="none" stroke="rgba(233,231,226,0.1)" strokeWidth={10} />
       <circle
         cx={100}
         cy={100}
@@ -101,13 +101,13 @@ export default function PomodoroTimer() {
   return (
     <div className="flex flex-col items-center gap-8">
       {/* Mode selector */}
-      <div className="flex gap-2 bg-neutral-900 rounded-xl p-1">
+      <div className="flex gap-2 bg-ink rounded-[2px] p-1">
         {(Object.keys(DURATIONS) as Mode[]).map((m) => (
           <button
             key={m}
             onClick={() => switchMode(m)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              mode === m ? "text-white" : "text-neutral-400 hover:text-neutral-200"
+            className={`px-4 py-2 rounded-[2px] text-sm font-medium transition-colors ${
+              mode === m ? "text-paper" : "text-muted hover:text-paper"
             }`}
             style={mode === m ? { backgroundColor: MODE_COLORS[m] } : {}}
           >
@@ -120,10 +120,10 @@ export default function PomodoroTimer() {
       <div className="relative flex items-center justify-center">
         <Ring progress={progress} color={color} />
         <div className="absolute flex flex-col items-center">
-          <span className="text-5xl font-bold font-mono text-neutral-100 tabular-nums">
+          <span className="text-5xl font-bold font-mono text-paper tabular-nums">
             {formatTime(timeLeft)}
           </span>
-          <span className="text-sm text-neutral-400 mt-1">{MODE_LABELS[mode]}</span>
+          <span className="text-sm text-muted mt-1">{MODE_LABELS[mode]}</span>
         </div>
       </div>
 
@@ -131,14 +131,14 @@ export default function PomodoroTimer() {
       <div className="flex gap-3">
         <button
           onClick={() => setRunning((r) => !r)}
-          className="px-8 py-3 rounded-xl text-white font-semibold text-sm transition-colors"
+          className="px-8 py-3 rounded-[2px] text-paper font-semibold text-sm transition-colors"
           style={{ backgroundColor: color }}
         >
           {running ? "⏸ Pause" : "▶ Start"}
         </button>
         <button
           onClick={() => reset()}
-          className="px-6 py-3 rounded-xl bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-neutral-200 font-semibold text-sm transition-colors"
+          className="px-6 py-3 rounded-[2px] bg-ink-2 text-muted hover:bg-ink-2 hover:text-paper font-semibold text-sm transition-colors"
         >
           ↺ Reset
         </button>
@@ -146,20 +146,20 @@ export default function PomodoroTimer() {
 
       {/* Session counter */}
       <div className="flex flex-col items-center gap-3">
-        <p className="text-sm text-neutral-400">
-          Sessions completed: <span className="font-bold text-neutral-200">{sessions}</span>
+        <p className="text-sm text-muted">
+          Sessions completed: <span className="font-bold text-paper">{sessions}</span>
         </p>
         <div className="flex gap-1.5">
           {Array.from({ length: Math.max(4, sessions + 1) }, (_, i) => (
             <div
               key={i}
               className="w-3 h-3 rounded-full transition-colors"
-              style={{ backgroundColor: i < sessions ? color : "#404040" }}
+              style={{ backgroundColor: i < sessions ? color : "rgba(233,231,226,0.1)" }}
             />
           ))}
         </div>
         {sessions > 0 && sessions % 4 === 0 && (
-          <p className="text-xs text-amber-400 font-medium">
+          <p className="text-xs text-accent font-medium">
             🎉 4 sessions done — time for a long break!
           </p>
         )}
