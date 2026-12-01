@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux images du quartier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Comparatif : la même caméra, deux représentations du quartier. Gauche = l'image de Google, droite = la gravure (1739 / 2026). */
+:root {
+  --paper: #ebe6da;            /* papier vergé, pour la gravure */
+  --ink: #1d1a16;
+  --ink-2: #4b463e;
+  --ink-3: #7a7468;
+  --rule: #c2bba9;
+  --panel: #f4f0e6;
+  --minium: #d23a16;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sans: "Archivo", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+#scene { position: fixed; inset: 0; display: block; touch-action: none; }
+
+.side-label { position: fixed; top: 18px; font: 500 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; pointer-events: none; z-index: 3; }
+.side-label b { display: block; font: 780 26px/1 var(--sans); font-stretch: 72%; letter-spacing: 0; margin-top: 4px; }
+#lblL { left: 20px; color: #fff; text-shadow: 0 1px 2px #0008; }
+#lblR { right: 20px; text-align: right; }
+
+/* séparation déplaçable */
+#split { position: fixed; top: 0; bottom: 0; width: 0; z-index: 4; }
+#split::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--ink); }
+#grip { position: absolute; top: 50%; left: -22px; width: 44px; height: 44px; margin-top: -22px; background: var(--paper); border: 2px solid var(--ink); cursor: ew-resize; display: grid; place-items: center; font: 500 13px var(--mono); touch-action: none; }
+#grip:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
+
+/* calque Turgot, déformé par homographie pour suivre la caméra */
+#turgot { position: fixed; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .4s; mix-blend-mode: multiply; }
+#turgotClip { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+
+.desk { position: fixed; right: 20px; bottom: 20px; width: 320px; background: var(--panel); border: 1px solid var(--ink); padding: 12px 14px; z-index: 5; font: 400 12px/1.45 var(--mono); }
+.desk h2 { margin: 0 0 8px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-2); }
+.seg { display: flex; border: 1px solid var(--ink); }
+.seg button { flex: 1; border: 0; background: none; padding: 8px 4px; font: 500 11px var(--mono); text-transform: uppercase; cursor: pointer; min-height: 34px; }
+.seg button + button { border-left: 1px solid var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.row { display: grid; grid-template-columns: 70px 1fr 40px; gap: 8px; align-items: center; margin-top: 10px; }
+.row label { font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+.row output { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+input[type=range] { width: 100%; accent-color: var(--ink); }
+.note { margin-top: 8px; color: var(--ink-3); font-size: 11px; }
+
+.keybox { position: fixed; left: 20px; bottom: 20px; width: min(380px, calc(50vw - 40px)); background: var(--panel); border: 1px solid var(--ink); padding: 12px 14px; z-index: 5; font: 400 12px/1.5 var(--mono); }
+.keybox h2 { margin: 0 0 6px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+.keybox p { margin: 0 0 8px; color: var(--ink-2); }
+.keybox form { display: flex; gap: 6px; }
+.keybox input { flex: 1; min-width: 0; border: 1px solid var(--ink); background: #fff; padding: 7px 8px; font: 400 12px var(--mono); }
+.keybox button { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); padding: 0 12px; cursor: pointer; font: 500 11px var(--mono); text-transform: uppercase; }
+.keybox .err { color: var(--minium); }
+.keybox[hidden] { display: none; }
+#attrib { position: fixed; left: 20px; bottom: 8px; font: 400 10px var(--mono); color: #fff; text-shadow: 0 1px 2px #000a; z-index: 3; max-width: 45vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#gmark { position: fixed; left: 20px; bottom: 24px; height: 18px; z-index: 3; }
+
+.pin { position: fixed; left: 0; top: 0; z-index: 2; pointer-events: none; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
+.pin span { display: grid; place-items: center; width: 22px; height: 22px; background: var(--ink); color: var(--paper); font: 500 11px var(--mono); border: 1.5px solid var(--paper); }
+.pin.passe span { background: var(--minium); color: #fff; }
+.pin i { width: 1.5px; height: 18px; background: var(--ink); }
+
+@media (max-width: 760px) {
+  .desk { left: 16px; right: 16px; width: auto; bottom: 16px; }
+  .keybox { left: 16px; right: 16px; width: auto; bottom: 230px; }
+  .side-label b { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Deux rendus du quartier des Arts-et-Métiers, séparés par un curseur"></canvas>
+<div id="turgotClip"><img id="turgot" alt="Plan de Turgot, 1739, quartier Saint-Martin-des-Champs"></div>
+<div id="pins"></div>
+
+<div class="side-label" id="lblL">L'image de Google<b>Photoréaliste · 2026</b></div>
+<div class="side-label" id="lblR">La gravure<b id="lblRb">Façon Turgot · 2026</b></div>
+
+<div id="split"><button id="grip" aria-label="Déplacer la séparation (flèches gauche/droite)">⇆</button></div>
+
+<section class="keybox" id="keybox">
+  <h2>Clé Google Maps</h2>
+  <p>Les tuiles photoréalistes demandent une clé API avec « Map Tiles API » activée (console Google Cloud). Elle reste dans ce navigateur.</p>
+  <form id="keyform"><input id="key" type="password" placeholder="AIza…" autocomplete="off" aria-label="Clé API Google"><button>Charger</button></form>
+  <p class="err" id="keyerr"></p>
+</section>
+<img id="gmark" alt="Google" hidden>
+<div id="attrib"></div>
+
+<section class="desk" aria-label="Réglages">
+  <h2>Côté gravure</h2>
+  <div class="seg" role="group" aria-label="Époque">
+    <button data-e="2026" aria-pressed="true">Gravure 2026</button>
+    <button data-e="1739" aria-pressed="false">Turgot 1739</button>
+  </div>
+  <div class="row"><label for="hatch">Hachures</label><input id="hatch" type="range" min="3" max="9" step="0.5" value="5"><output id="hatchV">5</output></div>
+  <div class="row"><label for="turgotA">Planche</label><input id="turgotA" type="range" min="0" max="100" value="85"><output id="turgotV">85 %</output></div>
+  <h2 style="margin-top:12px">Quartier</h2>
+  <div class="row"><label for="detail">Détail</label><input id="detail" type="range" min="1" max="12" step="1" value="4" style="direction: rtl"><output id="detailV">4 m</output></div>
+  <div class="row"><label for="hors">Hors quartier</label><input id="hors" type="range" min="0" max="100" value="75"><output id="horsV">75 %</output></div>
+  <div class="note" id="conso"></div>
+  <div class="note" id="note">Glisser la séparation pour comparer. La planche de Turgot est calée sur des repères ; sa vue cavalière ne se superpose qu'approximativement.</div>
+</section>
+
+<script src="data/quartier.js"></script>
+<script src="data/points.js"></script>
+<script src="assets/turgot-calage.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "3d-tiles-renderer": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.3/build/index.js",
+  "3d-tiles-renderer/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.3/build/index.plugins.js"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { MapControls } from 'three/addons/controls/MapControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { TilesRenderer } from '3d-tiles-renderer';
+import { GoogleCloudAuthPlugin, ReorientationPlugin, GLTFExtensionsPlugin, LoadRegionPlugin, SphereRegion } from '3d-tiles-renderer/plugins';
+
+const Q = window.QUARTIER, POINTS = window.POINTS;
+const [LAT0, LON0] = Q.origin;
+const KX = 111320 * Math.cos(LAT0 * Math.PI / 180), KY = 110540;
+const ll = (lat, lon) => [(lon - LON0) * KX, (lat - LAT0) * KY];
+const toV = ([x, y], h = 0) => new THREE.Vector3(x, h, -y);     // x est, -z nord, comme la carte principale
+const $ = id => document.getElementById(id);
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+// ── rendu partagé : une caméra, deux scènes, découpées par la séparation
+const renderer = new THREE.WebGLRenderer({ canvas: $('scene'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -6000, 6000);
+const controls = new MapControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minPolarAngle = 0.25; controls.maxPolarAngle = 1.25;
+controls.minZoom = 0.6; controls.maxZoom = 12;
+controls.screenSpacePanning = false;
+const centre = new THREE.Vector3(60, 0, -40);
+camera.position.copy(centre).add(new THREE.Vector3(1, 1.15, 1).normalize().multiplyScalar(2000));
+controls.target.copy(centre);
+camera.zoom = 1.0;
+function resize() {
+  const w = innerWidth, h = innerHeight, half = 380, a = w / h;
+  Object.assign(camera, a > 1 ? { left: -half * a, right: half * a, top: half, bottom: -half } : { left: -half, right: half, top: half / a, bottom: -half / a });
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+addEventListener('resize', resize); resize();
+
+// ═══ masque du quartier : 1 dedans, 0 dehors, bord adouci — partagé par les deux côtés ═══
+const BND = Q.boundary[0] || [];
+const MB = { minX: -900, maxX: 1100, minY: -800, maxY: 900 };              // emprise en mètres (x est, y nord)
+const maskTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d'), W = MB.maxX - MB.minX, H = MB.maxY - MB.minY;
+  g.fillStyle = '#000'; g.fillRect(0, 0, 512, 512);
+  g.filter = 'blur(6px)'; g.fillStyle = '#fff'; g.beginPath();
+  BND.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo']((x - MB.minX) / W * 512, (MB.maxY - y) / H * 512));
+  g.closePath(); g.fill();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace;
+  return t;
+})();
+const outside = { value: 0.75 };                                             // force de l'assombrissement hors quartier
+const MASK_GLSL = `
+  uniform sampler2D uMask; uniform float uOut; varying vec3 vMW;
+  float inQ() { vec2 uv = vec2((vMW.x - ${MB.minX.toFixed(1)}) / ${(MB.maxX - MB.minX).toFixed(1)}, (-vMW.z - ${MB.minY.toFixed(1)}) / ${(MB.maxY - MB.minY).toFixed(1)});
+    return (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) ? 0.0 : texture2D(uMask, uv).r; }`;
+// branche le masque sur un matériau three standard : position monde → hors quartier = désaturé et dans l'ombre
+function shadeOutside(mat) {
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.uMask = { value: maskTex }; sh.uniforms.uOut = outside;
+    sh.vertexShader = 'varying vec3 vMW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vMW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = MASK_GLSL + '\n' + sh.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>
+      float lum = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(lum) * 0.32, (1.0 - inQ()) * uOut);`);
+  };
+  mat.customProgramCacheKey = () => 'horsQuartier';
+  mat.needsUpdate = true;
+}
+
+// ═══ GAUCHE : Google Photorealistic 3D Tiles ═══
+const gScene = new THREE.Scene();
+gScene.background = new THREE.Color(0xc9d3dc);
+gScene.add(new THREE.AmbientLight(0xffffff, 3));
+let tiles = null, groundFixed = false;
+const context = { mask: null, detail: null };
+const detail = { value: 4 };          // erreur géométrique visée dans le quartier, en mètres (petit = détaillé)
+const QC = new THREE.Vector3(85, 0, -40);   // centre du quartier, repère carte
+// conteneur : le plugin oriente tiles.group lui-même, on ne touche donc qu'au parent
+const gRoot = new THREE.Group();
+gScene.add(gRoot);
+function startGoogle(key) {
+  if (tiles) { gRoot.remove(tiles.group); tiles.dispose(); }
+  gRoot.position.set(0, 0, 0);
+  $('keyerr').textContent = '';
+  tiles = new TilesRenderer();
+  tiles.registerPlugin(new GoogleCloudAuthPlugin({ apiToken: key, autoRefreshToken: true }));
+  const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+  tiles.registerPlugin(new GLTFExtensionsPlugin({ dracoLoader: draco }));
+  // pas de TilesFadePlugin : il remplace onBeforeCompile des matériaux et annule l'assombrissement hors quartier
+  // origine du repère = centre de la carte, hauteur ellipsoïdale approximative du sol parisien (~80 m), corrigée ensuite par lancer de rayon
+  tiles.registerPlugin(new ReorientationPlugin({ lat: LAT0 * Math.PI / 180, lon: LON0 * Math.PI / 180, height: 80 }));
+  // le repère « objet » des tuiles a +Z au nord et +X à l'ouest ; la carte a -Z au nord et +X à l'est : demi-tour autour de Y
+  gRoot.rotation.y = Math.PI;
+  // chargement ciblé : rien au-delà de ~1,1 km (masque), détail forcé dans le quartier, grossier autour
+  const regions = new LoadRegionPlugin();
+  tiles.registerPlugin(regions);
+  context.mask = new SphereRegion({ mask: true, sphere: new THREE.Sphere(new THREE.Vector3(), 1100) });
+  context.detail = new SphereRegion({ errorTarget: detail.value, sphere: new THREE.Sphere(new THREE.Vector3(), 600) });
+  regions.addRegion(context.mask); regions.addRegion(context.detail);
+  tiles.addEventListener('load-model', ({ scene }) => scene.traverse(o => { if (o.isMesh) shadeOutside(o.material); }));
+  tiles.setCamera(camera);
+  tiles.setResolutionFromRenderer(camera, renderer);
+  // une tuile isolée qui échoue (réseau) n'est pas une clé refusée : on ne signale que si rien n'a jamais chargé
+  tiles.addEventListener('load-error', e => {
+    if (tiles.stats.loaded > 0) return;
+    $('keyerr').textContent = 'Échec du chargement : clé refusée, API non activée, facturation absente ou quota. ' + (e.error?.message || '');
+    $('keybox').hidden = false;
+  });
+  gRoot.add(tiles.group);
+  window.__tiles = tiles;   // débogage
+  groundFixed = false;
+}
+// cale le sol des tuiles sur y = 0 dès qu'il y a de la géométrie sous le centre
+const ray = new THREE.Raycaster();
+function fixGround() {
+  if (!tiles || groundFixed) return;
+  ray.set(new THREE.Vector3(0, 2000, 0), new THREE.Vector3(0, -1, 0));
+  // seules les tuiles fines comptent : une tuile grossière du globe peut se trouver à des kilomètres du vrai sol
+  const hit = ray.intersectObject(tiles.group, true).find(h => h.object.isMesh && Math.abs(h.point.y) < 300);
+  if (hit && tiles.stats.visible > 20) { gRoot.position.y -= hit.point.y; groundFixed = true; }
+}
+$('keyform').onsubmit = e => {
+  e.preventDefault();
+  const k = $('key').value.trim();
+  if (!k) return;
+  store.set('gmapsKey', k);
+  startGoogle(k);
+};
+if (store.get('gmapsKey')) { $('key').value = store.get('gmapsKey'); startGoogle(store.get('gmapsKey')); }
+
+// ═══ DROITE : la maquette en gravure ═══
+const eScene = new THREE.Scene();
+const PAPER = new THREE.Color('#ebe6da'), INK = new THREE.Color('#1d1a16');
+eScene.background = PAPER;
+const hatch = { value: 5 };
+const LIGHT = new THREE.Vector3(-0.55, 0.75, 0.35).normalize();   // lumière de gravure : haut-gauche, comme chez Turgot
+const engrave = (tone = 0) => new THREE.ShaderMaterial({
+  uniforms: { uPaper: { value: PAPER }, uInk: { value: INK }, uL: { value: LIGHT }, uSp: hatch, uTone: { value: tone }, uMask: { value: maskTex }, uOut: outside },
+  vertexShader: `varying vec3 vN; varying vec3 vMW; void main() { vN = normalize(mat3(modelMatrix) * normal); vMW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vMW, 1.0); }`,
+  fragmentShader: `
+    uniform vec3 uPaper, uInk, uL; uniform float uSp, uTone; varying vec3 vN;
+    ${MASK_GLSL}
+    float lines(vec2 p, float w) { return 1.0 - smoothstep(w - 0.6, w + 0.6, abs(mod(p.x, uSp) - uSp * 0.5)); }
+    void main() {
+      float shade = 1.0 - max(dot(normalize(vN), uL), 0.0) + uTone;      // 0 = pleine lumière, 1 = ombre
+      vec2 f = gl_FragCoord.xy;
+      float ink = 0.0;
+      if (shade > 0.30) ink = max(ink, lines(vec2(f.x + f.y, 0.0) * 0.7071, 0.55));
+      if (shade > 0.62) ink = max(ink, lines(vec2(f.x - f.y, 0.0) * 0.7071, 0.6));
+      if (shade > 0.86) ink = max(ink, lines(vec2(f.y, 0.0), 0.7));
+      ink *= 1.0 - (1.0 - inQ()) * uOut * 0.8;                 // hors quartier : gravure à peine esquissée
+      gl_FragColor = vec4(mix(uPaper, uInk, ink * 0.92), 1.0);
+      #include <colorspace_fragment>
+    }`,
+  polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+});
+const geos = [];
+for (const [h, rings] of Q.buildings) {
+  if (rings[0].length < 3) continue;
+  const sh = new THREE.Shape(rings[0].map(([x, y]) => new THREE.Vector2(x, y)));
+  for (const r of rings.slice(1)) if (r.length > 2) sh.holes.push(new THREE.Path(r.map(([x, y]) => new THREE.Vector2(x, y))));
+  geos.push(new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2));
+}
+const bati = mergeGeometries(geos);
+eScene.add(new THREE.Mesh(bati, engrave()));
+const edgeMat = new THREE.LineBasicMaterial({ color: INK, transparent: true });
+edgeMat.onBeforeCompile = sh => {
+  sh.uniforms.uMask = { value: maskTex }; sh.uniforms.uOut = outside;
+  sh.vertexShader = 'varying vec3 vMW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vMW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+  sh.fragmentShader = MASK_GLSL + '\n' + sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n gl_FragColor.a *= 1.0 - (1.0 - inQ()) * uOut * 0.8;');
+};
+eScene.add(new THREE.LineSegments(new THREE.EdgesGeometry(bati, 25), edgeMat));
+// sol : papier nu ; jardins en hachure serrée, comme les parterres gravés
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: PAPER }));
+ground.position.y = -0.3;
+eScene.add(ground);
+for (const ring of Q.parks) {
+  if (ring.length < 3) continue;
+  const g = new THREE.ShapeGeometry(new THREE.Shape(ring.map(([x, y]) => new THREE.Vector2(x, y)))).rotateX(-Math.PI / 2).translate(0, 0.1, 0);
+  eScene.add(new THREE.Mesh(g, engrave(0.75)));
+}
+// limite du quartier, en pointillé d'encre
+const B = Q.boundary[0] || [];
+const bl = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(B.map(p => toV(p, 0.5))), new THREE.LineDashedMaterial({ color: INK, dashSize: 8, gapSize: 5 }));
+bl.computeLineDistances();
+eScene.add(bl);
+
+// ═══ Turgot 1739 : la planche, déformée par une homographie calée sur des repères ═══
+let calage = null, epoch = '2026';
+async function loadTurgot() {
+  calage = window.TURGOT_CALAGE || null;
+  if (!calage) { $('note').textContent = 'Planche de Turgot non disponible (assets/turgot-calage.json).'; return; }
+  calage.pts = calage.points.filter(p => p.sur !== false).map(p => ({ px: p.px, v: toV(ll(p.lat, p.lon), p.h || 0) }));
+  $('turgot').src = 'assets/' + calage.image;
+}
+loadTurgot();
+// homographie 2D par moindres carrés (DLT normalisée), image → écran
+function homography(src, dst) {
+  const A = [], b = [];
+  src.forEach(([x, y], i) => {
+    const [u, v] = dst[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+  });
+  // équations normales AᵀA h = Aᵀb, résolues par Gauss
+  const n = 8, M = Array.from({ length: n }, (_, i) => Array.from({ length: n + 1 }, (_, j) => j < n ? A.reduce((s, r) => s + r[i] * r[j], 0) : A.reduce((s, r, k) => s + r[i] * b[k], 0)));
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  const h = M.map((r, i) => r[n] / r[i]);
+  return [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1];
+}
+const tmp = new THREE.Vector3();
+function screenOf(v) { tmp.copy(v).project(camera); return [(tmp.x + 1) / 2 * innerWidth, (1 - tmp.y) / 2 * innerHeight]; }
+function placeTurgot() {
+  const img = $('turgot');
+  if (epoch !== '1739' || !calage || !img.naturalWidth) { img.style.opacity = 0; return; }
+  const [a, b, c, d, e, f, g, h] = homography(calage.pts.map(p => p.px), calage.pts.map(p => screenOf(p.v)));
+  // matrix3d en colonnes : (x, y) → ((a x + b y + c) / w, (d x + e y + f) / w), w = g x + h y + 1
+  img.style.transform = `matrix3d(${a},${d},0,${g}, ${b},${e},0,${h}, 0,0,1,0, ${c},${f},0,1)`;
+  img.style.opacity = $('turgotA').value / 100;
+}
+
+// ═══ marqueurs ═══
+const pins = POINTS.map((p, i) => {
+  const el = document.createElement('div');
+  el.className = 'pin ' + p.statut;
+  el.innerHTML = `<span>${String(i + 1).padStart(2, '0')}</span><i></i>`;
+  $('pins').appendChild(el);
+  return { el, v: toV(ll(p.lat, p.lon), 2) };
+});
+
+// ═══ séparation ═══
+let split = 0.5;
+const setSplit = s => { split = Math.min(0.97, Math.max(0.03, s)); $('split').style.left = split * 100 + '%'; $('turgotClip').style.clipPath = `inset(0 0 0 ${split * 100}%)`; };
+setSplit(0.5);
+$('grip').addEventListener('pointerdown', e => {
+  e.preventDefault(); controls.enabled = false;
+  const move = ev => setSplit(ev.clientX / innerWidth);
+  const up = () => { controls.enabled = true; removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+});
+$('grip').addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') setSplit(split - 0.05);
+  if (e.key === 'ArrowRight') setSplit(split + 0.05);
+});
+
+// ═══ réglages ═══
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.seg button').forEach(o => o.setAttribute('aria-pressed', o === b));
+  epoch = b.dataset.e;
+  // 1739 : la caméra rejoint le point de vue de Turgot, depuis le nord-ouest vers le sud-est
+  const dir = epoch === '1739' ? new THREE.Vector3(-1, 1.25, -1) : new THREE.Vector3(1, 1.15, 1);
+  turnTo(dir.normalize());
+  $('lblRb').textContent = epoch === '1739' ? 'Plan de Turgot · 1739' : 'Façon Turgot · 2026';
+});
+$('hatch').oninput = e => { hatch.value = +e.target.value; $('hatchV').textContent = e.target.value; };
+$('turgotA').oninput = e => { $('turgotV').textContent = e.target.value + ' %'; };
+$('detail').oninput = e => { detail.value = +e.target.value; $('detailV').textContent = e.target.value + ' m'; };
+$('hors').oninput = e => { outside.value = e.target.value / 100; $('horsV').textContent = e.target.value + ' %'; };
+
+// consommation : seule la requête racine (root.json) est facturée ; elle ouvre une session de 3 h où les tuiles sont gratuites.
+// Compteur local à ce navigateur (le vrai total est dans la console Google Cloud).
+const month = new Date().toISOString().slice(0, 7);
+let conso = { month, roots: 0, tiles: 0 };
+try { const c = JSON.parse(store.get('gmapsConso')); if (c?.month === month) conso = c; } catch {}
+const showConso = () => { $('conso').textContent = `Google · ${conso.roots} requête(s) facturable(s) ce mois depuis ce navigateur (1 000 gratuites) · ${conso.tiles} tuiles téléchargées (non facturées).`; };
+showConso();
+new PerformanceObserver(list => {
+  for (const e of list.getEntries()) {
+    if (!e.name.includes('tile.googleapis.com')) continue;
+    if (e.name.includes('/3dtiles/root.json')) conso.roots++; else conso.tiles++;
+  }
+  store.set('gmapsConso', JSON.stringify(conso)); showConso();
+}).observe({ type: 'resource', buffered: true });
+
+// ═══ rotation douce de la caméra autour de la cible ═══
+let turn = null;
+function turnTo(dir) {
+  const from = camera.position.clone().sub(controls.target), r = from.length(), t0 = performance.now();
+  const to = dir.clone().multiplyScalar(r);
+  turn = now => {
+    const t = Math.min(1, (now - t0) / 1200), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const v = from.clone().lerp(to, e).setLength(r);
+    camera.position.copy(controls.target).add(v);
+    camera.lookAt(controls.target);
+    if (t >= 1) turn = null;
+  };
+}
+
+// ═══ boucle ═══
+renderer.setAnimationLoop(now => {
+  if (turn) turn(now);
+  controls.update();
+  camera.updateMatrixWorld();
+  const w = innerWidth, h = innerHeight, x = Math.round(split * w);
+  renderer.setScissorTest(true);
+  if (tiles) {
+    tiles.setResolutionFromRenderer(camera, renderer);
+    tiles.errorTarget = 40;                                   // hors quartier : le plus grossier acceptable
+    gRoot.updateMatrixWorld(true);
+    const local = tiles.group.worldToLocal(QC.clone());
+    context.mask.sphere.center.copy(local); context.detail.sphere.center.copy(local);
+    context.detail.errorTarget = detail.value;
+    tiles.update();
+    fixGround();
+    if (tiles.stats.loaded > 0 && !$('keybox').hidden) $('keybox').hidden = true;
+    const att = tiles.getAttributions?.() || [];
+    const text = att.filter(a => a.type === 'string').map(a => a.value).join(' · ');
+    if ($('attrib').textContent !== text) $('attrib').textContent = text;
+    const logo = att.find(a => a.type === 'image');
+    if (logo && $('gmark').hidden) { $('gmark').src = logo.value; $('gmark').hidden = false; }
+  }
+  renderer.setViewport(0, 0, w, h);
+  renderer.setScissor(0, 0, x, h); renderer.render(gScene, camera);
+  renderer.setScissor(x, 0, w - x, h); renderer.render(eScene, camera);
+  renderer.setScissorTest(false);
+  placeTurgot();
+  for (const p of pins) { const [sx, sy] = screenOf(p.v); p.el.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -100%)`; }
+});
+window.__ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directions mobiles</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#e6e5e1; --panel:#f2f1ee; --ink:#141414; --ink2:#4a4a48; --ink3:#6f6f6c; --rule:#b9b8b3; --mi:#d23a16;
+  --mono:"IBM Plex Mono",monospace; --sans:"Archivo",system-ui,sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:#d9d8d3; color:var(--ink); font-family:var(--sans); padding:32px 24px 80px; }
+header.top { max-width:1200px; margin:0 auto 28px; }
+header.top h1 { margin:0; font-weight:780; font-stretch:72%; font-size:44px; text-transform:uppercase; line-height:.95; }
+header.top p { font-size:15px; color:var(--ink2); max-width:720px; line-height:1.5; }
+section.dir { max-width:1200px; margin:0 auto 56px; border-top:2px solid var(--ink); padding-top:16px; }
+.dir h2 { margin:0; font-weight:780; font-stretch:74%; font-size:32px; text-transform:uppercase; }
+.dir h2 b { color:var(--mi); font-weight:780; }
+.dir .pitch { font-size:15px; line-height:1.5; color:var(--ink2); max-width:780px; margin:6px 0 16px; }
+.row { display:flex; flex-wrap:wrap; gap:22px; align-items:flex-start; }
+figure { margin:0; }
+figcaption { font:500 10.5px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--ink3); margin-top:8px; max-width:260px; }
+.land + figcaption { max-width:420px; }
+.pros { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; font-size:14px; line-height:1.5; max-width:900px; }
+.pros h3 { font:500 11px var(--mono); text-transform:uppercase; letter-spacing:.07em; margin:0 0 4px; }
+.pros ul { margin:0; padding-left:18px; }
+
+/* téléphones (échelle 2/3 : 390×844 → 260×563) */
+.ph { position:relative; width:260px; height:563px; border:7px solid #111; border-radius:30px; overflow:hidden; background:var(--paper); }
+.land { width:563px; height:260px; }
+.bg { position:absolute; inset:0; background-size:cover; background-position:center; }
+.k { font:500 7px var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--ink3); }
+.t { font-weight:780; font-stretch:72%; text-transform:uppercase; line-height:.94; }
+.mono { font:500 8px var(--mono); letter-spacing:.06em; text-transform:uppercase; }
+.btn { display:flex; align-items:center; justify-content:center; background:var(--ink); color:var(--paper); font:500 9px var(--mono); text-transform:uppercase; letter-spacing:.06em; height:37px; }
+.btn.ghost { background:none; color:var(--ink); border:1px solid var(--ink); }
+.prog { position:absolute; top:12px; left:10px; right:10px; display:flex; gap:3px; z-index:2; }
+.prog i { flex:1; height:2px; background:#ffffff55; } .prog i.on { background:#fff; } .prog i.cur { background:var(--mi); }
+.tap { position:absolute; top:40px; bottom:150px; width:33%; border:1px dashed #ffffff66; display:flex; align-items:center; justify-content:center; font:500 7px var(--mono); color:#ffffffaa; text-transform:uppercase; }
+.dim { position:absolute; inset:0; background:#0006; }
+.grab { width:30px; height:3px; background:var(--rule); margin:6px auto 8px; border-radius:2px; }
+.pin { position:absolute; width:16px; height:16px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--ink); border:1.5px solid #fff; }
+.pin.r { background:var(--mi); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="k" style="font-size:10px">Ce qui dure, ce qui passe · maquettes mobiles · 2026-12-01</div>
+  <h1>Trois directions<br>pour le téléphone</h1>
+  <p>Issues d'une recherche (NYT, Washington Post, Esri StoryMaps, Mapbox Storytelling, Bloomberg Connects, Apple Maps) et d'un audit indépendant de la version actuelle. Maquettes statiques, à l'échelle 2/3, avec vos vraies photos. Chacune marche en portrait et en paysage. Quelle que soit la direction, on retire du site public les notes « à écrire par le groupe » et « maquette sonore », et le bouton retour du téléphone ferme la photo au lieu de quitter le site.</p>
+</header>
+
+<!-- ═══════════ A ═══════════ -->
+<section class="dir">
+  <h2><b>A.</b> Le récit : une photo par écran</h2>
+  <p class="pitch">Comme des stories : la photo <em>est</em> l'écran, la carte devient le trajet entre deux photos. On touche à droite pour avancer, à gauche pour revenir. « Notre regard » = retourner la photo : le verso, papier, avec votre texte en grand. Un bouton « Plan » ouvre la carte libre.</p>
+  <div class="row">
+    <figure><div class="ph">
+      <div class="bg" style="background-image:url(carte-portrait.jpg);filter:brightness(.8)"></div>
+      <div style="position:absolute;left:14px;right:14px;top:22px">
+        <div class="t" style="font-size:34px;background:var(--paper);display:inline-block;padding:6px 8px 2px">Ce qui dure,<br><span style="color:var(--mi)">ce qui passe</span></div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:var(--paper);padding:14px 14px 22px">
+        <p style="margin:0 0 12px;font-size:11.5px;line-height:1.4">Que raconte le quartier des Arts-et-Métiers aujourd'hui ? Sept photos, une marche, un matin de novembre.</p>
+        <div class="btn">Commencer · 7 photos</div>
+        <div class="mono" style="text-align:center;margin-top:8px;color:var(--ink3)">ou explorer le plan</div>
+      </div>
+    </div><figcaption>1 · Accueil : le titre et une seule action</figcaption></figure>
+
+    <figure><div class="ph" style="background:#0b0b0b">
+      <div class="bg" style="background-image:url(../photos/barricade.jpg);background-position:40% center"></div>
+      <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i></div>
+      <div class="tap" style="left:0">← précédente</div><div class="tap" style="right:0">suivante →</div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:var(--paper);padding:12px 14px 16px">
+        <div class="k">05 / 07 · rue du Vertbois · 10 h 45</div>
+        <div class="t" style="font-size:34px;margin:4px 0 6px">Barricade</div>
+        <p style="margin:0 0 10px;font-size:11px;line-height:1.4">Façade du CNAM, fenêtres murées. Tags : « Que fait la police ? »</p>
+        <div style="display:flex;gap:6px"><div class="btn" style="flex:1">Notre regard</div><div class="btn ghost" style="width:60px">Plan</div></div>
+      </div>
+    </div><figcaption>2 · La photo plein écran, progression en haut</figcaption></figure>
+
+    <figure><div class="ph" style="background:var(--paper)">
+      <div class="prog"><i class="on" style="background:#1414144d"></i><i class="on" style="background:#1414144d"></i><i class="on" style="background:#1414144d"></i><i class="on" style="background:#1414144d"></i><i class="cur"></i><i style="background:#14141422"></i><i style="background:#14141422"></i></div>
+      <div style="position:absolute;left:18px;right:18px;top:44px">
+        <div class="k" style="color:var(--mi)">Notre regard · 05</div>
+        <p style="font-size:19px;line-height:1.3;font-stretch:105%;margin:12px 0 0">On barricade d'abord ce qui a de la valeur. Ici, c'est un lieu où l'on apprend. Les fenêtres murées regardent la rue sans la voir…</p>
+        <p style="font-size:9px;color:var(--ink3);margin-top:14px;line-height:1.4">(texte d'exemple : à écrire par le groupe)</p>
+      </div>
+      <div style="position:absolute;left:14px;right:14px;bottom:18px;display:flex;gap:6px"><div class="btn ghost" style="flex:1">↺ La photo</div><div class="btn" style="flex:1">Suivante →</div></div>
+    </div><figcaption>3 · Le verso : votre regard, sans cadre ni boîte</figcaption></figure>
+
+    <figure><div class="ph" style="background:#0b0b0b">
+      <div class="bg" style="background-image:url(carte-lieu.jpg);filter:saturate(1.1)"></div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div class="t" style="font-size:150px;color:#fff;opacity:.92;text-shadow:0 4px 30px #0008">06</div></div>
+      <div class="mono" style="position:absolute;left:0;right:0;bottom:30px;text-align:center;color:#fff">Vers Vert-bois · 40 m</div>
+    </div><figcaption>4 · Entre deux photos : 2 s de vol au-dessus du quartier</figcaption></figure>
+  </div>
+  <div class="row" style="margin-top:22px">
+    <figure><div class="ph land" style="background:#0b0b0b">
+      <div class="bg" style="background-image:url(../photos/barricade.jpg);right:38%"></div>
+      <div style="position:absolute;top:0;bottom:0;right:0;width:38%;background:var(--paper);padding:14px 14px 12px;display:flex;flex-direction:column">
+        <div style="display:flex;gap:2px;margin-bottom:10px"><i style="flex:1;height:2px;background:var(--ink)"></i><i style="flex:1;height:2px;background:var(--ink)"></i><i style="flex:1;height:2px;background:var(--ink)"></i><i style="flex:1;height:2px;background:var(--ink)"></i><i style="flex:1;height:2px;background:var(--mi)"></i><i style="flex:1;height:2px;background:var(--rule)"></i><i style="flex:1;height:2px;background:var(--rule)"></i></div>
+        <div class="k">05 / 07 · 10 h 45</div>
+        <div class="t" style="font-size:28px;margin:3px 0 5px">Barricade</div>
+        <p style="margin:0;font-size:10px;line-height:1.4">Façade du CNAM, fenêtres murées. Tags : « Que fait la police ? »</p>
+        <div style="margin-top:auto;display:flex;gap:5px"><div class="btn" style="flex:1;height:32px">Notre regard</div><div class="btn ghost" style="width:46px;height:32px">Plan</div></div>
+      </div>
+    </div><figcaption>Paysage · photo à gauche en grand, texte à droite, mêmes gestes</figcaption></figure>
+  </div>
+  <div class="pros"><div><h3>Pour</h3><ul><li>Compris en 2 s par n'importe qui (geste des stories)</li><li>La photo et votre regard deviennent le cœur, la carte le liant</li><li>Identité portée par la typographie, plus de boîtes</li></ul></div>
+  <div><h3>Contre</h3><ul><li>L'exploration libre de la carte passe au second plan (bouton Plan)</li><li>Le plus gros chantier des trois</li></ul></div></div>
+</section>
+
+<!-- ═══════════ B ═══════════ -->
+<section class="dir">
+  <h2><b>B.</b> La feuille : la carte d'abord, comme Apple Maps</h2>
+  <p class="pitch">La carte reste la page. Une feuille monte par-dessus en trois crans : un bandeau (n°, titre, suivant), mi-hauteur (photo + légende, la carte passe en noir et blanc au-dessus), plein écran (votre regard). En paysage, la feuille devient une colonne à droite.</p>
+  <div class="row">
+    <figure><div class="ph">
+      <div class="bg" style="background-image:url(carte-portrait.jpg)"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--ink);padding:0 14px 20px">
+        <div class="grab"></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="flex:1"><div class="k">Visite · 01 / 07</div><div class="t" style="font-size:22px;margin-top:2px">Rue boisée</div></div>
+          <div class="btn" style="width:44px">→</div>
+        </div>
+      </div>
+    </div><figcaption>1 · Cran bas : la carte entière, le prochain lieu sous le pouce</figcaption></figure>
+
+    <figure><div class="ph">
+      <div class="bg" style="background-image:url(carte-lieu.jpg);filter:grayscale(1) brightness(.9);bottom:52%"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:56%;background:var(--panel);border-top:1px solid var(--ink)">
+        <div class="grab"></div>
+        <div style="height:132px;background:url(../photos/vert-bois.jpg) center/cover"></div>
+        <div style="padding:10px 14px">
+          <div class="k">06 / 07 · Saint-Martin × Vertbois</div>
+          <div class="t" style="font-size:26px;margin:3px 0 4px">Vert-bois</div>
+          <p style="margin:0;font-size:10.5px;line-height:1.4">Tour de l'enceinte du prieuré (vers 1140) et fontaine du Vertbois (1712).</p>
+        </div>
+      </div>
+    </div><figcaption>2 · Cran milieu : photo + légende, la carte s'éteint au-dessus</figcaption></figure>
+
+    <figure><div class="ph" style="background:var(--panel)">
+      <div class="grab" style="margin-top:12px"></div>
+      <div style="height:190px;background:url(../photos/vert-bois.jpg) center/cover;margin-top:4px"></div>
+      <div style="padding:12px 16px">
+        <div class="t" style="font-size:26px">Vert-bois</div>
+        <div class="k" style="color:var(--mi);margin-top:12px">Notre regard</div>
+        <p style="font-size:14px;line-height:1.4;margin:6px 0 0">Huit siècles de pierre, et la fontaine continue de couler pour personne…</p>
+        <p style="font-size:9px;color:var(--ink3)">(texte d'exemple)</p>
+      </div>
+    </div><figcaption>3 · Cran haut : tout le texte, glisser vers le bas pour revenir</figcaption></figure>
+  </div>
+  <div class="row" style="margin-top:22px">
+    <figure><div class="ph land">
+      <div class="bg" style="background-image:url(carte-paysage.jpg);right:40%;background-position:20% center"></div>
+      <div style="position:absolute;top:0;bottom:0;right:0;width:40%;background:var(--panel);border-left:1px solid var(--ink);overflow:hidden">
+        <div style="height:110px;background:url(../photos/vert-bois.jpg) center/cover"></div>
+        <div style="padding:8px 12px"><div class="k">06 / 07</div><div class="t" style="font-size:22px;margin:2px 0 4px">Vert-bois</div>
+        <p style="margin:0;font-size:9.5px;line-height:1.35">Tour de l'enceinte du prieuré (vers 1140)…</p>
+        <div style="display:flex;gap:5px;margin-top:8px"><div class="btn" style="flex:1;height:30px">Notre regard</div><div class="btn ghost" style="width:40px;height:30px">→</div></div></div>
+      </div>
+    </div><figcaption>Paysage · carte à gauche, colonne à droite qui défile</figcaption></figure>
+  </div>
+  <div class="pros"><div><h3>Pour</h3><ul><li>Pattern connu de tous (Plans, Google Maps)</li><li>La carte 3D reste visible, l'exploration libre est naturelle</li></ul></div>
+  <div><h3>Contre</h3><ul><li>Le glissé de la feuille et celui de la carte se disputent le doigt</li><li>La photo n'a que la moitié de l'écran au cran milieu</li><li>Délicat à rendre fluide sur iPhone</li></ul></div></div>
+</section>
+
+<!-- ═══════════ C ═══════════ -->
+<section class="dir">
+  <h2><b>C.</b> Le rail : sept cartes sous la carte</h2>
+  <p class="pitch">Carte en haut, rail de 7 vignettes en bas qu'on fait défiler du pouce ; la caméra vole au lieu de la vignette centrée. Toucher une vignette ouvre la photo en plein écran, puis le regard. En paysage, le rail devient vertical à droite.</p>
+  <div class="row">
+    <figure><div class="ph">
+      <div class="bg" style="background-image:url(carte-lieu.jpg);bottom:30%"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:31%;background:var(--paper);border-top:1px solid var(--ink);padding:10px 0 0 14px;overflow:hidden">
+        <div class="k" style="margin-bottom:6px">7 photos · glisser</div>
+        <div style="display:flex;gap:8px">
+          <div style="flex:0 0 190px;background:var(--panel);border:1px solid var(--ink)"><div style="height:74px;background:url(../photos/rue-boisee.jpg) center/cover"></div><div style="padding:5px 7px"><div class="k">01</div><div class="t" style="font-size:16px">Rue boisée</div></div></div>
+          <div style="flex:0 0 190px;background:var(--panel);border:1px solid var(--rule)"><div style="height:74px;background:url(../photos/coworking.jpg) center/cover"></div><div style="padding:5px 7px"><div class="k">02</div><div class="t" style="font-size:16px">Coworking</div></div></div>
+        </div>
+      </div>
+    </div><figcaption>1 · Carte + rail : la vignette centrée pilote la caméra</figcaption></figure>
+    <figure><div class="ph" style="background:#0b0b0b">
+      <div class="bg" style="background-image:url(../photos/rue-boisee.jpg);bottom:38%;background-position:center"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:38%;background:var(--paper);padding:12px 14px">
+        <div class="k">01 / 07 · Bd de Sébastopol · 8 h 57</div><div class="t" style="font-size:28px;margin:4px 0 6px">Rue boisée</div>
+        <p style="margin:0 0 10px;font-size:10.5px;line-height:1.4">Vitrines murées de panneaux de bois, sous une façade haussmannienne.</p>
+        <div class="btn">Notre regard</div>
+      </div>
+    </div><figcaption>2 · Photo ouverte depuis le rail</figcaption></figure>
+  </div>
+  <div class="row" style="margin-top:22px">
+    <figure><div class="ph land">
+      <div class="bg" style="background-image:url(carte-paysage.jpg);right:30%;background-position:20% center"></div>
+      <div style="position:absolute;top:0;bottom:0;right:0;width:30%;background:var(--paper);border-left:1px solid var(--ink);padding:8px;display:flex;flex-direction:column;gap:6px">
+        <div style="background:var(--panel);border:1px solid var(--ink)"><div style="height:62px;background:url(../photos/rue-boisee.jpg) center/cover"></div><div style="padding:4px 6px" class="t">01 Rue boisée</div></div>
+        <div style="background:var(--panel);border:1px solid var(--rule)"><div style="height:62px;background:url(../photos/coworking.jpg) center/cover"></div><div style="padding:4px 6px" class="t">02 Coworking</div></div>
+        <div style="background:var(--panel);border:1px solid var(--rule);height:40px;background:url(../photos/arret-de-bus.jpg) center/cover"></div>
+      </div>
+    </div><figcaption>Paysage · rail vertical à droite</figcaption></figure>
+  </div>
+  <div class="pros"><div><h3>Pour</h3><ul><li>On voit d'un coup que c'est une collection de 7 photos</li><li>La carte et les photos coexistent</li></ul></div>
+  <div><h3>Contre</h3><ul><li>Motif très répandu, peu d'identité</li><li>Petites vignettes : les photos sont vues en réduction d'abord</li></ul></div></div>
+</section>
+</body>
+</html>

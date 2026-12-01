@@ -1,0 +1,117 @@
+{
+ "image": "turgot-arts-metiers.jpg",
+ "w": 2000,
+ "h": 1593,
+ "source": "https://commons.wikimedia.org/wiki/File:Turgot_map_Paris_KU_10.jpg",
+ "sources": [
+  "https://commons.wikimedia.org/wiki/File:Turgot_map_Paris_KU_09.jpg",
+  "https://commons.wikimedia.org/wiki/File:Turgot_map_Paris_KU_10.jpg",
+  "https://commons.wikimedia.org/wiki/File:Turgot_map_Paris_KU_13.jpg",
+  "https://commons.wikimedia.org/wiki/File:Turgot_map_Paris_KU_14.jpg"
+ ],
+ "licence": "Domaine public (gravure 1739, Bretez/Lucas ; numérisation Kyoto University Library, PD sur Wikimedia Commons)",
+ "note": "Mosaïque des planches 9, 10, 13, 14 (jointure au bord de cadre, sans recalage fin) ; vue cavalière regardant vers le SE, nord vers la gauche/bas-gauche. Coordonnées lat/lon OSM actuelles.",
+ "points": [
+  {
+   "nom": "Porte Saint-Martin (arc, pied)",
+   "px": [
+    446,
+    1295
+   ],
+   "lat": 48.8691459,
+   "lon": 2.3556515,
+   "sur": true
+  },
+  {
+   "nom": "Clocher de Saint-Martin-des-Champs (pied, flanc sud)",
+   "px": [
+    1105,
+    815
+   ],
+   "lat": 48.86587,
+   "lon": 2.35487,
+   "sur": true
+  },
+  {
+   "nom": "Façade ouest de Saint-Nicolas-des-Champs (rue Saint-Martin)",
+   "px": [
+    1338,
+    893
+   ],
+   "lat": 48.86549,
+   "lon": 2.3537,
+   "sur": true
+  },
+  {
+   "nom": "Carrefour rue Saint-Martin × rue Greneta",
+   "px": [
+    1440,
+    958
+   ],
+   "lat": 48.8654656,
+   "lon": 2.3532176,
+   "sur": true
+  },
+  {
+   "nom": "Façade de Sainte-Élisabeth (Filles de Sainte-Élisabeth), rue du Temple",
+   "px": [
+    252,
+    445
+   ],
+   "lat": 48.8661,
+   "lon": 2.36088,
+   "sur": true
+  },
+  {
+   "nom": "Carrefour rue du Temple × rue Chapon",
+   "px": [
+    1257,
+    231
+   ],
+   "lat": 48.862866,
+   "lon": 2.3578642,
+   "sur": true
+  },
+  {
+   "nom": "Carrefour rue du Temple × rue de Montmorency (ex-Courtauvilain)",
+   "px": [
+    1425,
+    184
+   ],
+   "lat": 48.862391,
+   "lon": 2.3574301,
+   "sur": true
+  },
+  {
+   "nom": "Carrefour rue du Temple × rue Michel-le-Comte",
+   "px": [
+    1570,
+    152
+   ],
+   "lat": 48.8618954,
+   "lon": 2.3569134,
+   "sur": true
+  },
+  {
+   "nom": "Tour d'angle NO du prieuré / fontaine du Vertbois (rue Saint-Martin × rue du Vertbois)",
+   "px": [
+    837,
+    1103
+   ],
+   "lat": 48.8676334,
+   "lon": 2.3549944,
+   "sur": false
+  },
+  {
+   "nom": "Grosse tour du Temple (détruite 1808 ; position actuelle estimée, square du Temple / mairie du 3e)",
+   "px": [
+    412,
+    138
+   ],
+   "lat": 48.8644,
+   "lon": 2.3618,
+   "sur": false
+  }
+ ],
+ "precision": "Ajustement affine sur les 8 points sûrs : résidus ≤ 25 px sauf clocher Saint-Martin (~55 px, effet de hauteur de la vue cavalière). ~2 px/m."
+}

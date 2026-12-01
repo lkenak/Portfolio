@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "if [ -n \"$GMAPS_KEY\" ]; then echo \"window.GMAPS_KEY='$GMAPS_KEY';\" > config.js; fi",
+  "outputDirectory": "."
+}
