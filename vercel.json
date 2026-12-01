@@ -1,6 +1,6 @@
 {
   "framework": null,
   "installCommand": "",
-  "buildCommand": "if [ -n \"$GMAPS_KEY\" ]; then echo \"window.GMAPS_KEY='$GMAPS_KEY';\" > config.js; fi",
+  "buildCommand": "printf \"window.GMAPS_KEY='%s';\\n\" \"$GMAPS_KEY\" > config.js && echo \"config.js : cle ${GMAPS_KEY:+presente}${GMAPS_KEY:-ABSENTE}\" | sed 's/AIza.*/presente/'",
   "outputDirectory": "."
 }
