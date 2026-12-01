@@ -1,14 +1,24 @@
 // Mise en scène « Photo + fiche », en trois temps :
 //   1. la carte (en couleur) s'éteint en noir et blanc, puis la photo apparaît seule ;
 //   2. la légende factuelle arrive juste après ;
-//   3. « Notre regard » reste caché jusqu'au clic du visiteur.
+//   3. « Notre regard » est écrit au dos du tirage : au clic, la photo se retourne (carte 3D).
 
 let root = null, styled = false, timer = 0;
 
 const CSS = `
 .ph { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; background: color-mix(in srgb, var(--paper) 78%, transparent); }
 .ph-view { position: relative; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 72px 24px 96px 40px; }
-.ph-frame { position: relative; max-width: 100%; max-height: 100%; min-height: 0; display: flex; background: var(--panel); padding: 10px; box-shadow: 0 1px 0 var(--rule); }
+.ph-frame { position: relative; max-width: 100%; max-height: 100%; min-height: 0; display: flex; perspective: 1800px; }
+.ph-card { position: relative; display: flex; max-width: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, .75, .25, 1); }
+.ph-front { position: relative; display: flex; background: var(--panel); padding: 10px; box-shadow: 0 1px 0 var(--rule); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ph-back { position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 24px 60px #0005; cursor: pointer; pointer-events: none; }
+.ph.flip .ph-card { transform: rotateY(180deg); }
+.ph.flip .ph-front { pointer-events: none; }
+.ph.flip .ph-back { pointer-events: auto; }
+.ph-back .v-txt { font-size: clamp(16px, 1.5vw, 21px); }
+.ph-ear { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; }
+.ph-ear::before { content: ""; position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; background: linear-gradient(to top left, #f2f0ea 50%, transparent 50%); filter: drop-shadow(-2px -2px 3px #0006); transition: width .25s, height .25s; }
+.ph-ear:hover::before, .ph-ear:focus-visible::before { width: 40px; height: 40px; }
 .ph-frame img { display: block; max-width: 100%; max-height: calc(100vh - 200px); object-fit: contain; }
 .ph-empty { width: min(560px, 100%); aspect-ratio: 1; display: grid; place-items: center; text-align: center; font: 400 12px/1.6 var(--mono); color: var(--ink-3);
   background: repeating-linear-gradient(-45deg, transparent 0 11px, var(--rule) 11px 12px); }
@@ -38,7 +48,7 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
 @media (max-width: 760px) {
   .ph { display: block; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); }
   .ph-view { display: block; padding: 0; background: #0b0b0b; }
-  .ph-frame { padding: 0; box-shadow: none; background: #0b0b0b; justify-content: center; }
+  .ph-frame { justify-content: center; } .ph-front { padding: 0; box-shadow: none; background: #0b0b0b; }
   .ph-frame img { width: 100%; max-height: 64dvh; }
   .ph-empty { width: 100%; }
   .ph-side { display: block; padding: 0 0 calc(96px + env(safe-area-inset-bottom)); }
@@ -61,7 +71,7 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
 @media (max-height: 500px) and (orientation: landscape) {
   .ph { grid-template-columns: minmax(0, 1fr) min(420px, 45vw); background: var(--paper); }
   .ph-view { padding: 0; background: #0b0b0b; height: 100dvh; }
-  .ph-frame { padding: 0; box-shadow: none; background: #0b0b0b; height: 100%; width: 100%; align-items: center; justify-content: center; }
+  .ph-frame { height: 100%; width: 100%; align-items: center; justify-content: center; } .ph-front { padding: 0; box-shadow: none; background: #0b0b0b; }
   .ph-frame img { max-height: 100dvh; }
   .ph-side { display: block; height: 100dvh; padding: 64px 12px calc(76px + env(safe-area-inset-bottom)); }
   .ph-side .fiche, .ph-side .son { width: 100%; }
@@ -69,13 +79,15 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
   .ph-close { position: fixed; top: 8px; right: 12px; width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ph .ph-frame, .ph .ph-empty, .ph .ph-side > *, #carte { transition: none; }
+  .ph .ph-frame, .ph .ph-empty, .ph .ph-side > *, #carte, .ph-card { transition: none; }
 }`;
 
 let hinted = false;
-function frame(p, src) {
+function frame(p, src, verso) {
   const view = root.querySelector('.ph-view');
-  view.innerHTML = `<div class="ph-frame"><img alt="${p.nom} — ${p.legende || ''}">${hinted ? '' : '<span class="ph-hint">← glisser · toucher pour agrandir →</span>'}</div>`;
+  view.innerHTML = `<div class="ph-frame"><div class="ph-card">
+    <div class="ph-front"><img alt="${p.nom} — ${p.legende || ''}">${hinted ? '' : '<span class="ph-hint">← glisser · toucher pour agrandir →</span>'}${verso ? '<button class="ph-ear" aria-label="Retourner la photo : notre regard" title="Retourner la photo"></button>' : ''}</div>
+    ${verso ? `<div class="ph-back dos" aria-hidden="true">${verso}</div>` : ''}</div></div>`;
   if (!hinted) { hinted = true; setTimeout(() => view.querySelector('.ph-hint')?.classList.add('off'), 3200); }
   const img = view.querySelector('img');
   img.onclick = () => zoom(img.src, p.nom);
@@ -120,12 +132,23 @@ export default {
     const p = ctx.POINTS[i];
     const side = root.querySelector('.ph-side');
     side.innerHTML = ctx.cartelHTML(p, i, ctx.POINTS.length);
-    const btn = side.querySelector('.f-regard-btn'), reg = side.querySelector('.f-regard');
-    if (btn) btn.onclick = () => { const open = reg.hidden; reg.hidden = !open; btn.setAttribute('aria-expanded', open); };
+    const btn = side.querySelector('.f-regard-btn');
     side.querySelector('.f-carte').onclick = () => ctx.close(false);   // la caméra est déjà sur le lieu
     ctx.son?.attach(side, p);
     root.scrollTop = 0;
-    frame(p, ctx.photoSrc(p));
+    root.classList.remove('flip');
+    frame(p, ctx.photoSrc(p), btn ? ctx.versoHTML(p, i, ctx.POINTS.length) : '');
+    // retourner le tirage : bouton de la fiche, coin corné de la photo, ou clic sur le dos
+    const turn = on => {
+      root.classList.toggle('flip', on);
+      btn?.setAttribute('aria-pressed', on);
+      root.querySelector('.ph-back')?.setAttribute('aria-hidden', !on);
+    };
+    if (btn) {
+      btn.onclick = () => turn(!root.classList.contains('flip'));
+      root.querySelector('.ph-ear').onclick = e => { e.stopPropagation(); turn(true); };
+      root.querySelector('.ph-back').onclick = () => turn(false);
+    }
     // enchaînement : la carte passe en noir et blanc (CSS), puis la photo, puis la légende
     clearTimeout(timer);
     root.classList.remove('t1', 't2');

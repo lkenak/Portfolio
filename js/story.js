@@ -1,6 +1,6 @@
 // Téléphone (direction A, choisie le 2026-12-01) : le récit, une photo par écran, comme des stories.
 //   recto : photo + n°, titre, légende ; toucher à droite / à gauche (ou glisser) = suivante / précédente
-//   verso : « Notre regard », le texte du groupe en grand, sans cadre
+//   verso : la photo se retourne (carte 3D) et « Notre regard » est écrit au dos du tirage ; toucher le dos = la retourner
 //   entre deux photos : la carte reprend l'écran, la caméra vole au lieu suivant, un grand numéro s'affiche
 //   × ou « Plan » : retour à la carte libre (le bouton retour du téléphone fait pareil)
 // Portrait : photo en haut, bandeau papier en bas. Paysage : photo carrée à gauche sur toute la hauteur, texte à droite.
@@ -10,7 +10,18 @@ const CSS = `
 .st { position: fixed; inset: 0; z-index: 7; display: flex; flex-direction: column; background: #0b0b0b; transition: opacity .35s ease; }
 .st[hidden] { display: none; }
 .st.out { opacity: 0; pointer-events: none; }
-.st-photo { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.st-photo { position: relative; flex: 1; min-height: 0; overflow: hidden; perspective: 1600px; }
+.st-card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.3, .75, .25, 1); }
+.st-front, .st-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.st-back { transform: rotateY(180deg); box-shadow: 0 18px 50px #000c; pointer-events: none; cursor: pointer; }
+.st-back .dos-in { padding-top: calc(34px + env(safe-area-inset-top)); }
+.st.verso .st-card { transform: rotateY(180deg) scale(.93); }
+.st.verso .st-front { pointer-events: none; }
+.st.verso .st-back { pointer-events: auto; }
+.st-ear { position: absolute; left: 0; bottom: 0; z-index: 1; width: 52px; height: 52px; border: 0; padding: 0; cursor: pointer; background: none; }
+.st-ear::before { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 34px; background: linear-gradient(to top right, #f2f0ea 50%, transparent 50%); filter: drop-shadow(2px -2px 3px #0008); transition: width .25s, height .25s; }
+.st-ear:active::before { width: 40px; height: 40px; }
+.st-leg-v { display: none; }
 .st-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .4s ease; }
 .st-photo img.load { opacity: 0; }
 .st-tap { position: absolute; top: 0; bottom: 0; width: 34%; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -31,16 +42,6 @@ const CSS = `
 .st-acts .pri { flex: 1; background: var(--ink); color: var(--paper); }
 .st-acts .sec { min-width: 84px; }
 .st-verso .st-k { color: var(--minium); }
-.st-verso .st-txt { margin-top: 14px; font-size: 22px; line-height: 1.34; font-stretch: 104%; }
-.st-verso .st-txt.todo { font: 400 13px/1.5 var(--mono); color: var(--ink-3); border: 1px dashed var(--rule); padding: 10px; }
-.st-verso .st-acts { margin-top: auto; padding-top: 18px; }
-.st-legende-sm { margin-top: 18px !important; font-size: 13px !important; color: var(--ink-3); }
-/* verso, portrait : la page entière devient papier */
-.st.verso { background: var(--paper); }
-.st.verso .st-photo { display: none; }
-.st.verso .st-band { flex: 1; padding-top: calc(48px + env(safe-area-inset-top)); overflow-y: auto; }
-.st.verso .st-prog i { background: #14141426; } .st.verso .st-prog i.vu { background: var(--ink); } .st.verso .st-prog i.cur { background: var(--minium); }
-.st.verso .st-x { color: var(--ink); text-shadow: none; }
 /* fin de la marche */
 .st.fin { background: var(--paper); }
 .st.fin .st-photo { display: none; }
@@ -72,13 +73,12 @@ const CSS = `
   .st-prog { left: calc(min(100dvh, 58vw) + 18px); right: 60px; top: 14px; }
   .st-prog i { background: #14141426; } .st-prog i.vu { background: var(--ink); } .st-prog i.cur { background: var(--minium); }
   .st-x { color: var(--ink); text-shadow: none; top: 0; }
-  .st.verso .st-photo { display: block; }
-  .st.verso .st-band { padding-top: 30px; }
-  .st-verso .st-txt { font-size: 19px; }
+  .st-back .dos-in { padding-top: clamp(18px, 4vmin, 34px); }
+  .st-leg-v { display: block; color: var(--ink-3); }
   .st.fin .st-photo { display: none; }
   .st.fin .st-prog { left: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .st, .st-photo img, .st-vol { transition: none; } .st-vol b { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .st, .st-photo img, .st-vol, .st-card { transition: none; } .st-vol b { animation: none; } }
 `;
 
 const pad = n => String(n).padStart(2, '0');
@@ -92,17 +92,21 @@ export function createStory(ctx) {
   el.innerHTML = `
     <div class="st-prog" aria-hidden="true">${'<i></i>'.repeat(N)}</div>
     <button class="st-x" aria-label="Fermer, voir le plan">×</button>
-    <div class="st-photo">
-      <img alt="">
-      <button class="st-tap st-prev" aria-label="Photo précédente"></button>
-      <button class="st-tap st-next" aria-label="Photo suivante"></button>
-      <button class="st-full" aria-label="Voir la photo entière">⤢</button>
-    </div>
+    <div class="st-photo"><div class="st-card">
+      <div class="st-front">
+        <img alt="">
+        <button class="st-tap st-prev" aria-label="Photo précédente"></button>
+        <button class="st-tap st-next" aria-label="Photo suivante"></button>
+        <button class="st-full" aria-label="Voir la photo entière">⤢</button>
+        <button class="st-ear" aria-label="Retourner la photo : notre regard"></button>
+      </div>
+      <div class="st-back dos" aria-hidden="true"></div>
+    </div></div>
     <div class="st-band"></div>`;
   const vol = document.createElement('div');
   vol.className = 'st-vol'; vol.hidden = true; vol.setAttribute('aria-live', 'polite');
   document.body.append(vol, el);
-  const $ = s => el.querySelector(s), img = $('.st-photo img'), band = $('.st-band');
+  const $ = s => el.querySelector(s), img = $('.st-photo img'), band = $('.st-band'), back = $('.st-back'), ear = $('.st-ear');
 
   let i = -1, face = 'recto', busy = false, pushed = false, hinted = false, token = 0;
   const isOpen = () => !el.hidden;
@@ -124,18 +128,20 @@ export function createStory(ctx) {
     const p = POINTS[i];
     const meta = `${pad(i + 1)} / ${pad(N)} · ${esc(p.lieu)}${p.heure ? ' · ' + esc(p.heure) : ''}`;
     const regardOk = !!p.regard || ctx.brouillon;
+    ear.hidden = !regardOk;
+    back.setAttribute('aria-hidden', face !== 'verso');
+    if (back.dataset.i != i) { back.innerHTML = regardOk ? ctx.versoHTML(p, i, N) : ''; back.dataset.i = i; back.scrollTop = 0; }
     if (face === 'verso') {
-      band.innerHTML = `<div class="st-verso" style="display:flex;flex-direction:column;flex:1">
-        <div class="st-k">Notre regard · ${pad(i + 1)} ${esc(p.nom)}</div>
-        ${p.regard ? `<p class="st-txt">${esc(p.regard)}</p>` : `<p class="st-txt todo">Brouillon (visible seulement en local) : notre interprétation de cette image, à écrire dans data/points.js → regard.</p>`}
-        <p class="st-legende-sm">${esc(p.legende)}</p>
-        <div class="st-acts"><button class="sec" data-a="recto">↺ La photo</button><button class="pri" data-a="next">${i + 1 < N ? 'Suivante →' : 'Terminer'}</button></div></div>`;
+      band.innerHTML = `<div class="st-k" style="color:var(--minium)">Notre regard · ${pad(i + 1)} / ${pad(N)}</div>
+        <h2>${esc(p.nom)}</h2>
+        <p class="st-leg-v">${esc(p.legende)}</p>
+        <div class="st-acts"><button class="sec" data-a="recto">↺ La photo</button><button class="pri" data-a="next">${i + 1 < N ? 'Suivante →' : 'Terminer'}</button></div>`;
       return;
     }
     band.innerHTML = `<div class="st-k">${meta}</div>
       <h2>${esc(p.nom)}</h2>
       <p>${esc(p.legende)}</p>
-      <div class="st-acts">${regardOk ? '<button class="pri" data-a="verso">Notre regard</button>' : `<button class="pri" data-a="next">${i + 1 < N ? 'Suivante →' : 'Terminer'}</button>`}<button class="sec" data-a="plan">Plan</button></div>`;
+      <div class="st-acts">${regardOk ? '<button class="pri" data-a="verso">↻ Notre regard</button>' : `<button class="pri" data-a="next">${i + 1 < N ? 'Suivante →' : 'Terminer'}</button>`}<button class="sec" data-a="plan">Plan</button></div>`;
   }
   function photo() {
     const p = POINTS[i];
@@ -158,6 +164,7 @@ export function createStory(ctx) {
     push();
     band.scrollTop = 0;
   }
+  function flip(f) { face = f; render(); }   // recto ⇄ verso : la carte tourne, la photo ne se recharge pas
   function push() { if (!pushed) { history.pushState({ story: 1 }, ''); pushed = true; } }
   // vol jusqu'au lieu k, la carte en plein écran, puis la photo
   async function flyTo(k) {
@@ -181,7 +188,7 @@ export function createStory(ctx) {
   function prev() {
     if (busy) return;
     if (face === 'fin') return show(N - 1);
-    if (face === 'verso') return show(i);
+    if (face === 'verso') return flip('recto');
     if (i > 0) { ctx.flyToPoint(i - 1, 0); show(i - 1); }
   }
   function hide() {   // vers le plan ; la caméra est déjà sur le lieu
@@ -195,6 +202,8 @@ export function createStory(ctx) {
   $('.st-next').onclick = next;
   $('.st-prev').onclick = prev;
   $('.st-x').onclick = close;
+  ear.onclick = () => flip('verso');
+  back.onclick = () => { if (face === 'verso') flip('recto'); };
   $('.st-full').onclick = () => {
     const z = document.createElement('div'); z.className = 'st-zoom'; z.setAttribute('role', 'dialog');
     z.innerHTML = `<img alt="${esc(POINTS[i].nom)}" src="${img.src}"><span>Toucher pour revenir</span>`;
@@ -202,8 +211,8 @@ export function createStory(ctx) {
   };
   band.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a;
-    if (a === 'verso') show(i, 'verso');
-    else if (a === 'recto') show(i);
+    if (a === 'verso') flip('verso');
+    else if (a === 'recto') flip('recto');
     else if (a === 'next') next();
     else if (a === 'plan') close();
     else if (a === 'debut') { ctx.flyToPoint(0, 0); show(0); }

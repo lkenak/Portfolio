@@ -146,6 +146,18 @@ select#mise { width: 100%; min-height: 30px; font: 500 11px var(--mono); text-tr
 }
 .fiche .f-regard-txt { margin: 10px 0 0; font-size: 15px; line-height: 1.55; font-style: italic; color: var(--ink-2); }
 .fiche .f-todo { font: 400 11px/1.5 var(--mono); font-style: normal; color: var(--ink-3); border: 1px dashed var(--rule); padding: 6px 8px; }
+.fiche .f-regard-btn span { font-size: 15px; transition: transform .5s; }
+.fiche .f-regard-btn[aria-pressed="true"] span { transform: rotate(180deg); }
+/* dos du tirage (« Notre regard ») : papier photo clair même en thème sombre, comme un vrai tirage */
+.dos { background: #f2f0ea; color: #1b1b1a; overflow-y: auto; overscroll-behavior: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120'%3E%3Ctext x='0' y='40' transform='rotate(-24 150 60)' font-family='monospace' font-size='9' letter-spacing='2' fill='%231b1b1a' fill-opacity='.05'%3EARTS ET MÉTIERS · TIRAGE ARGENTIQUE · %3C/text%3E%3C/svg%3E");
+  box-shadow: inset 0 0 0 1px #1b1b1a14, inset 0 0 40px #8a7a5a14; }
+.dos-in { min-height: 100%; display: flex; flex-direction: column; padding: clamp(18px, 4vmin, 34px); box-sizing: border-box; }
+.dos .v-stamp { align-self: flex-start; margin: 0; padding: 5px 8px; border: 1.5px solid var(--minium); color: var(--minium); font: 500 10.5px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-2.5deg); opacity: .85; }
+.dos .v-k { margin: auto 0 8px; padding-top: 18px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #6d6c68; }
+.dos .v-txt { margin: 0; font-size: clamp(16px, 2.3vmin + 8px, 22px); line-height: 1.4; font-stretch: 96%; text-wrap: pretty; }
+.dos .v-todo { font: 400 13px/1.5 var(--mono); color: #6d6c68; border: 1px dashed #1b1b1a40; padding: 10px; }
+.dos .v-sig { margin: auto 0 0; padding-top: 14px; font: 400 11px/1.4 var(--mono); color: #6d6c68; }
 
 /* ── ancien cartel d'inventaire (non utilisé depuis le 2026-12-01) ── */
 .cartel { background: var(--panel); color: var(--ink); border: 1px solid var(--ink); width: 340px; max-width: 100%; padding: 14px 16px 12px; font-family: var(--sans); }
@@ -322,9 +334,6 @@ const photoSrc = p => p.photo || `photos/${p.id}.jpg`;
 
 function cartelHTML(p, i, n) {
   const num = `${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
-  const regard = p.regard
-    ? `<p class="f-regard-txt">${esc(p.regard)}</p>`
-    : `<p class="f-regard-txt f-todo">À écrire par le groupe : notre interprétation de cette image.</p>`;
   return `
   <article class="fiche" aria-label="${esc(p.nom)}">
     <p class="f-num">${num}</p>
@@ -332,12 +341,26 @@ function cartelHTML(p, i, n) {
     <p class="f-legende">${esc(p.legende)}</p>
     <p class="f-meta">${esc(p.lieu)} · ${DATE}${p.heure ? ', ' + esc(p.heure) : ''}</p>
     <button class="f-carte">Voir le lieu sur la carte <span aria-hidden="true">↗</span></button>
-    ${p.regard || window.BROUILLON ? `<button class="f-regard-btn" aria-expanded="false" aria-controls="f-regard-${i}">Notre regard <i aria-hidden="true"></i></button>
-    <div class="f-regard" id="f-regard-${i}" hidden>${regard}</div>` : ''}
+    ${p.regard || window.BROUILLON ? `<button class="f-regard-btn" aria-pressed="false">Notre regard <span aria-hidden="true">↻</span></button>` : ''}
   </article>`;
 }
 
-return { photoSrc, cartelHTML };
+// Dos du tirage : « Notre regard », écrit au verso de la photo comme au dos d'un vrai tirage (tampon, texte, signature).
+// Partagé par la fiche PC (modes/photo.js) et le récit téléphone (story.js) ; styles .dos dans dev.html.
+function versoHTML(p, i, n) {
+  const pad = k => String(k).padStart(2, '0');
+  const txt = p.regard
+    ? `<p class="v-txt">${esc(p.regard)}</p>`
+    : `<p class="v-txt v-todo">Brouillon : notre interprétation de cette image, à écrire dans data/points.js → regard.</p>`;
+  return `<div class="dos-in">
+    <p class="v-stamp">N° ${pad(i + 1)} / ${pad(n)}<br>6.11.2026${p.heure ? ' · ' + esc(p.heure) : ''}</p>
+    <p class="v-k">Notre regard</p>
+    ${txt}
+    <p class="v-sig">— ${esc(p.nom)}, ${esc(p.lieu)}</p>
+  </div>`;
+}
+
+return { photoSrc, cartelHTML, versoHTML };
 
 })();
 // ── js/modes/photo.js
@@ -345,14 +368,24 @@ const __modes_photo = await (async () => {
 // Mise en scène « Photo + fiche », en trois temps :
 //   1. la carte (en couleur) s'éteint en noir et blanc, puis la photo apparaît seule ;
 //   2. la légende factuelle arrive juste après ;
-//   3. « Notre regard » reste caché jusqu'au clic du visiteur.
+//   3. « Notre regard » est écrit au dos du tirage : au clic, la photo se retourne (carte 3D).
 
 let root = null, styled = false, timer = 0;
 
 const CSS = `
 .ph { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; background: color-mix(in srgb, var(--paper) 78%, transparent); }
 .ph-view { position: relative; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 72px 24px 96px 40px; }
-.ph-frame { position: relative; max-width: 100%; max-height: 100%; min-height: 0; display: flex; background: var(--panel); padding: 10px; box-shadow: 0 1px 0 var(--rule); }
+.ph-frame { position: relative; max-width: 100%; max-height: 100%; min-height: 0; display: flex; perspective: 1800px; }
+.ph-card { position: relative; display: flex; max-width: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, .75, .25, 1); }
+.ph-front { position: relative; display: flex; background: var(--panel); padding: 10px; box-shadow: 0 1px 0 var(--rule); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ph-back { position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 24px 60px #0005; cursor: pointer; pointer-events: none; }
+.ph.flip .ph-card { transform: rotateY(180deg); }
+.ph.flip .ph-front { pointer-events: none; }
+.ph.flip .ph-back { pointer-events: auto; }
+.ph-back .v-txt { font-size: clamp(16px, 1.5vw, 21px); }
+.ph-ear { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; }
+.ph-ear::before { content: ""; position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; background: linear-gradient(to top left, #f2f0ea 50%, transparent 50%); filter: drop-shadow(-2px -2px 3px #0006); transition: width .25s, height .25s; }
+.ph-ear:hover::before, .ph-ear:focus-visible::before { width: 40px; height: 40px; }
 .ph-frame img { display: block; max-width: 100%; max-height: calc(100vh - 200px); object-fit: contain; }
 .ph-empty { width: min(560px, 100%); aspect-ratio: 1; display: grid; place-items: center; text-align: center; font: 400 12px/1.6 var(--mono); color: var(--ink-3);
   background: repeating-linear-gradient(-45deg, transparent 0 11px, var(--rule) 11px 12px); }
@@ -382,7 +415,7 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
 @media (max-width: 760px) {
   .ph { display: block; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); }
   .ph-view { display: block; padding: 0; background: #0b0b0b; }
-  .ph-frame { padding: 0; box-shadow: none; background: #0b0b0b; justify-content: center; }
+  .ph-frame { justify-content: center; } .ph-front { padding: 0; box-shadow: none; background: #0b0b0b; }
   .ph-frame img { width: 100%; max-height: 64dvh; }
   .ph-empty { width: 100%; }
   .ph-side { display: block; padding: 0 0 calc(96px + env(safe-area-inset-bottom)); }
@@ -405,7 +438,7 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
 @media (max-height: 500px) and (orientation: landscape) {
   .ph { grid-template-columns: minmax(0, 1fr) min(420px, 45vw); background: var(--paper); }
   .ph-view { padding: 0; background: #0b0b0b; height: 100dvh; }
-  .ph-frame { padding: 0; box-shadow: none; background: #0b0b0b; height: 100%; width: 100%; align-items: center; justify-content: center; }
+  .ph-frame { height: 100%; width: 100%; align-items: center; justify-content: center; } .ph-front { padding: 0; box-shadow: none; background: #0b0b0b; }
   .ph-frame img { max-height: 100dvh; }
   .ph-side { display: block; height: 100dvh; padding: 64px 12px calc(76px + env(safe-area-inset-bottom)); }
   .ph-side .fiche, .ph-side .son { width: 100%; }
@@ -413,13 +446,15 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
   .ph-close { position: fixed; top: 8px; right: 12px; width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ph .ph-frame, .ph .ph-empty, .ph .ph-side > *, #carte { transition: none; }
+  .ph .ph-frame, .ph .ph-empty, .ph .ph-side > *, #carte, .ph-card { transition: none; }
 }`;
 
 let hinted = false;
-function frame(p, src) {
+function frame(p, src, verso) {
   const view = root.querySelector('.ph-view');
-  view.innerHTML = `<div class="ph-frame"><img alt="${p.nom} — ${p.legende || ''}">${hinted ? '' : '<span class="ph-hint">← glisser · toucher pour agrandir →</span>'}</div>`;
+  view.innerHTML = `<div class="ph-frame"><div class="ph-card">
+    <div class="ph-front"><img alt="${p.nom} — ${p.legende || ''}">${hinted ? '' : '<span class="ph-hint">← glisser · toucher pour agrandir →</span>'}${verso ? '<button class="ph-ear" aria-label="Retourner la photo : notre regard" title="Retourner la photo"></button>' : ''}</div>
+    ${verso ? `<div class="ph-back dos" aria-hidden="true">${verso}</div>` : ''}</div></div>`;
   if (!hinted) { hinted = true; setTimeout(() => view.querySelector('.ph-hint')?.classList.add('off'), 3200); }
   const img = view.querySelector('img');
   img.onclick = () => zoom(img.src, p.nom);
@@ -464,12 +499,23 @@ return {
     const p = ctx.POINTS[i];
     const side = root.querySelector('.ph-side');
     side.innerHTML = ctx.cartelHTML(p, i, ctx.POINTS.length);
-    const btn = side.querySelector('.f-regard-btn'), reg = side.querySelector('.f-regard');
-    if (btn) btn.onclick = () => { const open = reg.hidden; reg.hidden = !open; btn.setAttribute('aria-expanded', open); };
+    const btn = side.querySelector('.f-regard-btn');
     side.querySelector('.f-carte').onclick = () => ctx.close(false);   // la caméra est déjà sur le lieu
     ctx.son?.attach(side, p);
     root.scrollTop = 0;
-    frame(p, ctx.photoSrc(p));
+    root.classList.remove('flip');
+    frame(p, ctx.photoSrc(p), btn ? ctx.versoHTML(p, i, ctx.POINTS.length) : '');
+    // retourner le tirage : bouton de la fiche, coin corné de la photo, ou clic sur le dos
+    const turn = on => {
+      root.classList.toggle('flip', on);
+      btn?.setAttribute('aria-pressed', on);
+      root.querySelector('.ph-back')?.setAttribute('aria-hidden', !on);
+    };
+    if (btn) {
+      btn.onclick = () => turn(!root.classList.contains('flip'));
+      root.querySelector('.ph-ear').onclick = e => { e.stopPropagation(); turn(true); };
+      root.querySelector('.ph-back').onclick = () => turn(false);
+    }
     // enchaînement : la carte passe en noir et blanc (CSS), puis la photo, puis la légende
     clearTimeout(timer);
     root.classList.remove('t1', 't2');
@@ -649,7 +695,7 @@ return { createSon };
 const __story = await (async () => {
 // Téléphone (direction A, choisie le 2026-12-01) : le récit, une photo par écran, comme des stories.
 //   recto : photo + n°, titre, légende ; toucher à droite / à gauche (ou glisser) = suivante / précédente
-//   verso : « Notre regard », le texte du groupe en grand, sans cadre
+//   verso : la photo se retourne (carte 3D) et « Notre regard » est écrit au dos du tirage ; toucher le dos = la retourner
 //   entre deux photos : la carte reprend l'écran, la caméra vole au lieu suivant, un grand numéro s'affiche
 //   × ou « Plan » : retour à la carte libre (le bouton retour du téléphone fait pareil)
 // Portrait : photo en haut, bandeau papier en bas. Paysage : photo carrée à gauche sur toute la hauteur, texte à droite.
@@ -659,7 +705,18 @@ const CSS = `
 .st { position: fixed; inset: 0; z-index: 7; display: flex; flex-direction: column; background: #0b0b0b; transition: opacity .35s ease; }
 .st[hidden] { display: none; }
 .st.out { opacity: 0; pointer-events: none; }
-.st-photo { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.st-photo { position: relative; flex: 1; min-height: 0; overflow: hidden; perspective: 1600px; }
+.st-card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.3, .75, .25, 1); }
+.st-front, .st-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.st-back { transform: rotateY(180deg); box-shadow: 0 18px 50px #000c; pointer-events: none; cursor: pointer; }
+.st-back .dos-in { padding-top: calc(34px + env(safe-area-inset-top)); }
+.st.verso .st-card { transform: rotateY(180deg) scale(.93); }
+.st.verso .st-front { pointer-events: none; }
+.st.verso .st-back { pointer-events: auto; }
+.st-ear { position: absolute; left: 0; bottom: 0; z-index: 1; width: 52px; height: 52px; border: 0; padding: 0; cursor: pointer; background: none; }
+.st-ear::before { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 34px; background: linear-gradient(to top right, #f2f0ea 50%, transparent 50%); filter: drop-shadow(2px -2px 3px #0008); transition: width .25s, height .25s; }
+.st-ear:active::before { width: 40px; height: 40px; }
+.st-leg-v { display: none; }
 .st-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .4s ease; }
 .st-photo img.load { opacity: 0; }
 .st-tap { position: absolute; top: 0; bottom: 0; width: 34%; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -680,16 +737,6 @@ const CSS = `
 .st-acts .pri { flex: 1; background: var(--ink); color: var(--paper); }
 .st-acts .sec { min-width: 84px; }
 .st-verso .st-k { color: var(--minium); }
-.st-verso .st-txt { margin-top: 14px; font-size: 22px; line-height: 1.34; font-stretch: 104%; }
-.st-verso .st-txt.todo { font: 400 13px/1.5 var(--mono); color: var(--ink-3); border: 1px dashed var(--rule); padding: 10px; }
-.st-verso .st-acts { margin-top: auto; padding-top: 18px; }
-.st-legende-sm { margin-top: 18px !important; font-size: 13px !important; color: var(--ink-3); }
-/* verso, portrait : la page entière devient papier */
-.st.verso { background: var(--paper); }
-.st.verso .st-photo { display: none; }
-.st.verso .st-band { flex: 1; padding-top: calc(48px + env(safe-area-inset-top)); overflow-y: auto; }
-.st.verso .st-prog i { background: #14141426; } .st.verso .st-prog i.vu { background: var(--ink); } .st.verso .st-prog i.cur { background: var(--minium); }
-.st.verso .st-x { color: var(--ink); text-shadow: none; }
 /* fin de la marche */
 .st.fin { background: var(--paper); }
 .st.fin .st-photo { display: none; }
@@ -721,13 +768,12 @@ const CSS = `
   .st-prog { left: calc(min(100dvh, 58vw) + 18px); right: 60px; top: 14px; }
   .st-prog i { background: #14141426; } .st-prog i.vu { background: var(--ink); } .st-prog i.cur { background: var(--minium); }
   .st-x { color: var(--ink); text-shadow: none; top: 0; }
-  .st.verso .st-photo { display: block; }
-  .st.verso .st-band { padding-top: 30px; }
-  .st-verso .st-txt { font-size: 19px; }
+  .st-back .dos-in { padding-top: clamp(18px, 4vmin, 34px); }
+  .st-leg-v { display: block; color: var(--ink-3); }
   .st.fin .st-photo { display: none; }
   .st.fin .st-prog { left: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .st, .st-photo img, .st-vol { transition: none; } .st-vol b { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .st, .st-photo img, .st-vol, .st-card { transition: none; } .st-vol b { animation: none; } }
 `;
 
 const pad = n => String(n).padStart(2, '0');
@@ -741,17 +787,21 @@ function createStory(ctx) {
   el.innerHTML = `
     <div class="st-prog" aria-hidden="true">${'<i></i>'.repeat(N)}</div>
     <button class="st-x" aria-label="Fermer, voir le plan">×</button>
-    <div class="st-photo">
-      <img alt="">
-      <button class="st-tap st-prev" aria-label="Photo précédente"></button>
-      <button class="st-tap st-next" aria-label="Photo suivante"></button>
-      <button class="st-full" aria-label="Voir la photo entière">⤢</button>
-    </div>
+    <div class="st-photo"><div class="st-card">
+      <div class="st-front">
+        <img alt="">
+        <button class="st-tap st-prev" aria-label="Photo précédente"></button>
+        <button class="st-tap st-next" aria-label="Photo suivante"></button>
+        <button class="st-full" aria-label="Voir la photo entière">⤢</button>
+        <button class="st-ear" aria-label="Retourner la photo : notre regard"></button>
+      </div>
+      <div class="st-back dos" aria-hidden="true"></div>
+    </div></div>
     <div class="st-band"></div>`;
   const vol = document.createElement('div');
   vol.className = 'st-vol'; vol.hidden = true; vol.setAttribute('aria-live', 'polite');
   document.body.append(vol, el);
-  const $ = s => el.querySelector(s), img = $('.st-photo img'), band = $('.st-band');
+  const $ = s => el.querySelector(s), img = $('.st-photo img'), band = $('.st-band'), back = $('.st-back'), ear = $('.st-ear');
 
   let i = -1, face = 'recto', busy = false, pushed = false, hinted = false, token = 0;
   const isOpen = () => !el.hidden;
@@ -773,18 +823,20 @@ function createStory(ctx) {
     const p = POINTS[i];
     const meta = `${pad(i + 1)} / ${pad(N)} · ${esc(p.lieu)}${p.heure ? ' · ' + esc(p.heure) : ''}`;
     const regardOk = !!p.regard || ctx.brouillon;
+    ear.hidden = !regardOk;
+    back.setAttribute('aria-hidden', face !== 'verso');
+    if (back.dataset.i != i) { back.innerHTML = regardOk ? ctx.versoHTML(p, i, N) : ''; back.dataset.i = i; back.scrollTop = 0; }
     if (face === 'verso') {
-      band.innerHTML = `<div class="st-verso" style="display:flex;flex-direction:column;flex:1">
-        <div class="st-k">Notre regard · ${pad(i + 1)} ${esc(p.nom)}</div>
-        ${p.regard ? `<p class="st-txt">${esc(p.regard)}</p>` : `<p class="st-txt todo">Brouillon (visible seulement en local) : notre interprétation de cette image, à écrire dans data/points.js → regard.</p>`}
-        <p class="st-legende-sm">${esc(p.legende)}</p>
-        <div class="st-acts"><button class="sec" data-a="recto">↺ La photo</button><button class="pri" data-a="next">${i + 1 < N ? 'Suivante →' : 'Terminer'}</button></div></div>`;
+      band.innerHTML = `<div class="st-k" style="color:var(--minium)">Notre regard · ${pad(i + 1)} / ${pad(N)}</div>
+        <h2>${esc(p.nom)}</h2>
+        <p class="st-leg-v">${esc(p.legende)}</p>
+        <div class="st-acts"><button class="sec" data-a="recto">↺ La photo</button><button class="pri" data-a="next">${i + 1 < N ? 'Suivante →' : 'Terminer'}</button></div>`;
       return;
     }
     band.innerHTML = `<div class="st-k">${meta}</div>
       <h2>${esc(p.nom)}</h2>
       <p>${esc(p.legende)}</p>
-      <div class="st-acts">${regardOk ? '<button class="pri" data-a="verso">Notre regard</button>' : `<button class="pri" data-a="next">${i + 1 < N ? 'Suivante →' : 'Terminer'}</button>`}<button class="sec" data-a="plan">Plan</button></div>`;
+      <div class="st-acts">${regardOk ? '<button class="pri" data-a="verso">↻ Notre regard</button>' : `<button class="pri" data-a="next">${i + 1 < N ? 'Suivante →' : 'Terminer'}</button>`}<button class="sec" data-a="plan">Plan</button></div>`;
   }
   function photo() {
     const p = POINTS[i];
@@ -807,6 +859,7 @@ function createStory(ctx) {
     push();
     band.scrollTop = 0;
   }
+  function flip(f) { face = f; render(); }   // recto ⇄ verso : la carte tourne, la photo ne se recharge pas
   function push() { if (!pushed) { history.pushState({ story: 1 }, ''); pushed = true; } }
   // vol jusqu'au lieu k, la carte en plein écran, puis la photo
   async function flyTo(k) {
@@ -830,7 +883,7 @@ function createStory(ctx) {
   function prev() {
     if (busy) return;
     if (face === 'fin') return show(N - 1);
-    if (face === 'verso') return show(i);
+    if (face === 'verso') return flip('recto');
     if (i > 0) { ctx.flyToPoint(i - 1, 0); show(i - 1); }
   }
   function hide() {   // vers le plan ; la caméra est déjà sur le lieu
@@ -844,6 +897,8 @@ function createStory(ctx) {
   $('.st-next').onclick = next;
   $('.st-prev').onclick = prev;
   $('.st-x').onclick = close;
+  ear.onclick = () => flip('verso');
+  back.onclick = () => { if (face === 'verso') flip('recto'); };
   $('.st-full').onclick = () => {
     const z = document.createElement('div'); z.className = 'st-zoom'; z.setAttribute('role', 'dialog');
     z.innerHTML = `<img alt="${esc(POINTS[i].nom)}" src="${img.src}"><span>Toucher pour revenir</span>`;
@@ -851,8 +906,8 @@ function createStory(ctx) {
   };
   band.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a;
-    if (a === 'verso') show(i, 'verso');
-    else if (a === 'recto') show(i);
+    if (a === 'verso') flip('verso');
+    else if (a === 'recto') flip('recto');
     else if (a === 'next') next();
     else if (a === 'plan') close();
     else if (a === 'debut') { ctx.flyToPoint(0, 0); show(0); }
@@ -883,7 +938,7 @@ function createStory(ctx) {
 return { createStory };
 
 })();
-const { cartelHTML, photoSrc } = __cartel;
+const { cartelHTML, versoHTML, photoSrc } = __cartel;
 const photo = __modes_photo;
 const { createConso } = __conso;
 const { createSon } = __son;
@@ -1201,7 +1256,7 @@ $('sonBtn').onclick = () => setSon($('sonBtn').getAttribute('aria-pressed') !== 
 // ── contexte partagé avec la mise en scène
 const ctx = {
   POINTS, reduced, css, phone, stage: $('stage'), close, open, step, get current() { return current; },
-  cartelHTML, photoSrc, son: createSon(),
+  cartelHTML, versoHTML, photoSrc, son: createSon(),
   // pendant la visite, la caméra est déjà sur le lieu ; sinon on y descend
   flyTo: i => tour.active ? Promise.resolve() : flyTo(AT(POINTS[i], map?.heading ?? HOME.heading), 1500),
 };
@@ -1213,7 +1268,7 @@ window.__ctx = ctx; window.__tour = tour;
 const brouillon = location.protocol === 'file:' || /brouillon/.test(location.search);
 window.BROUILLON = brouillon;
 const story = createStory({
-  POINTS, photoSrc, reduced, brouillon,
+  POINTS, photoSrc, versoHTML, reduced, brouillon,
   setCurrent(k) { current = k; paintMarkers(); },
   flyToPoint(k, ms) {
     const from = POINTS[k - 1];

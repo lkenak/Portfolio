@@ -2,7 +2,7 @@
 // Pourquoi : la Map Tiles API refuse les tuiles 3D aux comptes facturés en Europe (règles EEA du 8 juillet 2025).
 // L'ancienne carte three.js + 3D Tiles (google.js, marqueurs.js, visite.js, streetview.js) reste dans js/ pour l'historique,
 // mais n'est plus chargée. Le passage par la Maps JavaScript API est l'alternative indiquée par Google.
-import { cartelHTML, photoSrc } from './cartel.js';
+import { cartelHTML, versoHTML, photoSrc } from './cartel.js';
 import photo from './modes/photo.js';
 import { createConso } from './conso.js';
 import { createSon } from './son.js';
@@ -316,7 +316,7 @@ $('sonBtn').onclick = () => setSon($('sonBtn').getAttribute('aria-pressed') !== 
 // ── contexte partagé avec la mise en scène
 const ctx = {
   POINTS, reduced, css, phone, stage: $('stage'), close, open, step, get current() { return current; },
-  cartelHTML, photoSrc, son: createSon(),
+  cartelHTML, versoHTML, photoSrc, son: createSon(),
   // pendant la visite, la caméra est déjà sur le lieu ; sinon on y descend
   flyTo: i => tour.active ? Promise.resolve() : flyTo(AT(POINTS[i], map?.heading ?? HOME.heading), 1500),
 };
@@ -328,7 +328,7 @@ window.__ctx = ctx; window.__tour = tour;
 const brouillon = location.protocol === 'file:' || /brouillon/.test(location.search);
 window.BROUILLON = brouillon;
 const story = createStory({
-  POINTS, photoSrc, reduced, brouillon,
+  POINTS, photoSrc, versoHTML, reduced, brouillon,
   setCurrent(k) { current = k; paintMarkers(); },
   flyToPoint(k, ms) {
     const from = POINTS[k - 1];
