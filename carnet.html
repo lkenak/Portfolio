@@ -53,6 +53,7 @@ p { text-wrap: pretty; }
 .mots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2vw; margin-top: 1vh; }
 .mot { border-top: 2px solid var(--ink); padding-top: 14px; display: grid; gap: 10px; align-content: start; }
 .mot b { font-weight: 800; font-stretch: 72%; font-size: clamp(28px, 3.2vw, 56px); line-height: .95; text-transform: uppercase; }
+.mot.moved b { color: var(--ink-2); }
 .mot.out b { text-decoration: line-through; text-decoration-color: var(--minium); text-decoration-thickness: 3px; color: var(--ink-3); }
 .mot small { font: 400 12px var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; }
 .question { margin: 0; max-width: 32ch; font-size: clamp(22px, 2.4vw, 40px); line-height: 1.2; font-stretch: 90%; }
@@ -194,9 +195,9 @@ p { text-wrap: pretty; }
   <p class="k">Le point de départ</p>
   <p class="question">« Entre ce qui dure et ce qui passe, que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? »</p>
   <div class="mots">
-    <div class="mot out"><small>Texture</small><b>Alumi&shy;nium</b><span class="tampon passe">Passe</span></div>
+    <div class="mot moved"><small>Texture</small><b>Alumi&shy;nium</b><span class="tampons"><span class="tampon passe">Écran : passe</span><span class="tampon dure">Textes : dure</span></span></div>
     <div class="mot"><small>Mot</small><b>Contraste</b><span class="tampon dure">Dure</span></div>
-    <div class="mot out"><small>Image</small><b>Friche</b><span class="tampon passe">Passe</span></div>
+    <div class="mot moved"><small>Image</small><b>Friche</b><span class="tampons"><span class="tampon passe">Écran : passe</span><span class="tampon dure">Textes : dure</span></span></div>
     <div class="mot"><small>Contrainte</small><b>Les repré&shy;sentations</b><span class="tampon dure">Dure</span></div>
   </div>
 </section>
@@ -210,13 +211,14 @@ p { text-wrap: pretty; }
       <li>La visite en Street View <i>26 oct.</i></li>
       <li>Les images générées par IA <i>6 nov.</i></li>
       <li>La lecture à deux voix <i>6 nov.</i></li>
-      <li>Aluminium et friche <i>1er déc.</i></li>
+      <li>Aluminium et friche à l'écran <i>1er déc.</i></li>
       <li>Le cartel d'inventaire <i>1er déc.</i></li>
       <li>La première version mobile <i>1er déc.</i></li>
       <li>Le son des lieux <i>3 déc.</i></li>
     </ul></div>
     <div class="col dure"><h2>Ce qui a duré</h2><ul>
       <li>La question</li>
+      <li>Aluminium et friche, dans nos textes</li>
       <li>Le contraste du noir et blanc</li>
       <li>Noir pour ce qui dure, minium pour ce qui passe</li>
       <li>La vraie ville en 3D</li>
@@ -297,10 +299,10 @@ p { text-wrap: pretty; }
   <div class="txt">
     <div class="date"><i>1er déc.</i> Décision du groupe</div>
     <h2>Le recentrage</h2>
-    <p>On garde la question, et le contraste du noir et blanc. Friche et aluminium sont abandonnés. Le ton visé : entre réflexion, art et création. Pas démonstratif.</p>
+    <p>On garde la question, et le contraste du noir et blanc. Aluminium et friche quittent l'écran, mais pas le projet : ils reviennent dans nos textes, « comme l'aluminium froissé », « comme dans la friche ». Le ton visé : entre réflexion, art et création. Pas démonstratif.</p>
     <span class="tampon dure">Dure</span>
   </div>
-  <div class="barres" aria-hidden="true"><s>Aluminium</s><s>Friche</s><span>Contraste</span><span style="color:var(--minium)">La question</span></div>
+  <div class="barres" aria-hidden="true"><s>Alu à l'écran</s><s>Friche à l'écran</s><span style="color:var(--ink-2)">→ dans nos mots</span><span>Contraste</span><span style="color:var(--minium)">La question</span></div>
 </section>
 
 <section class="s e" aria-label="1er décembre : le fait, puis le regard">
