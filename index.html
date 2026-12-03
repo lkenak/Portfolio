@@ -1215,7 +1215,12 @@ addEventListener('resize', () => {
 });
 
 setCount();
-startMap().then(() => { window.__ready = true; });
+startMap().then(() => {
+  window.__ready = true;
+  // lien direct vers une photo : ?photo=vert-bois (accroche de la soutenance)
+  const k = POINTS.findIndex(p => p.id === new URLSearchParams(location.search).get('photo'));
+  if (k >= 0) phone ? story.resume(k) : open(k);
+});
 </script>
 </body>
 </html>
