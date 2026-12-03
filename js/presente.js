@@ -1,5 +1,6 @@
 // Écran « Présenter » (soutenance, PC sur vidéoprojecteur) : QR code géant + adresse du site, à faire scanner par l'amphi.
 // Ouverture : bouton du pupitre, touche Q, ou l'adresse dimitrijevic.fr/#qr. Fermeture : ×, Échap, Q.
+// → / Espace / Entrée : enchaîne sur carnet.html?soutenance (la version courte du carnet).
 // QR généré une fois (segno, correction M) pour https://dimitrijevic.fr : aucun réseau ni bibliothèque au moment de projeter.
 // Pas d'import local (contrainte de tools/bundle.py).
 
@@ -65,7 +66,11 @@ export function createPresente() {
   addEventListener('keydown', e => {
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
     const q = e.key === 'q' || e.key === 'Q';
-    if (!el.hidden) { if (e.key !== 'Tab') e.stopImmediatePropagation(); if (q || e.key === 'Escape') close(); }
+    if (!el.hidden) {
+      if (e.key !== 'Tab') e.stopImmediatePropagation();
+      if (q || e.key === 'Escape') close();
+      else if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); location.href = 'carnet.html?soutenance'; }   // la suite de la soutenance
+    }
     else if (q) open();
   }, true);
   addEventListener('hashchange', () => location.hash === '#qr' ? open() : close());

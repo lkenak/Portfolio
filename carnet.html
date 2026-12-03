@@ -122,6 +122,19 @@ p { text-wrap: pretty; }
 .liens a.pri { background: var(--ink); color: var(--paper); }
 .liens a:hover { border-color: var(--minium); }
 
+/* bilan : deux colonnes, la thèse appliquée au projet */
+.bil { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; }
+.bil h2 { font-size: clamp(30px, 3.6vw, 64px); margin-bottom: 2.4vh; padding-bottom: 1.4vh; border-bottom: 3px solid currentColor; }
+.bil .passe h2 { color: var(--minium); }
+.bil ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.1vh; font-size: clamp(16px, 1.55vw, 28px); line-height: 1.2; }
+.bil .passe li { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--minium); text-decoration-thickness: 2px; }
+.bil .dure li { font-weight: 600; }
+.bil i { font: normal 400 .62em var(--mono); color: var(--ink-3); margin-left: 8px; display: inline-block; text-decoration: none; }
+/* version soutenance (?soutenance) : seulement les écrans marqués data-court */
+.only-court { display: none !important; }
+.court .only-court { display: inline-flex !important; }
+.court .s:not([data-court]) { display: none; }
+
 /* apparition douce à l'entrée de chaque écran */
 .s > * { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
 .js .s:not(.in) > * { opacity: 0; transform: translateY(16px); }
@@ -138,7 +151,7 @@ p { text-wrap: pretty; }
   .s { min-height: 0; padding: 64px 18px 56px; gap: 22px; }
   .cover { min-height: 100dvh; padding-top: 72px; }
   .cover .hint { display: none; }
-  .e, .pr-grid, .ia-cols { grid-template-columns: 1fr; gap: 22px; }
+  .e, .pr-grid, .ia-cols, .bil { grid-template-columns: 1fr; gap: 22px; }
   .e figure { order: 2; }
   .mots, .regles, .chiffres { grid-template-columns: 1fr 1fr; gap: 18px; }
   .lecons li { grid-template-columns: 1fr; gap: 4px; }
@@ -158,16 +171,16 @@ p { text-wrap: pretty; }
 
 <main>
 
-<section class="s cover" aria-label="Couverture">
+<section data-court class="s cover" aria-label="Couverture">
   <p class="k">Carnet de route · Atelier créatif · CNAM · M2 Infocom</p>
   <h1>Ce qui a duré,<br><span>ce qui est passé</span></h1>
   <p class="lede">Six semaines, une marche, beaucoup de pistes laissées en route. Notre projet, raconté avec sa propre question.</p>
   <div class="who"><span>Hugo</span><span>Antoine</span><span>Alban</span><span>Sofiane</span></div>
   <p class="k">23 octobre → 3 décembre 2026</p>
-  <p class="hint">→ ou espace pour avancer · Échap pour revenir à la carte</p>
+  <p class="hint" data-court-k="Version soutenance · → pour avancer">→ ou espace pour avancer · Échap pour revenir à la carte</p>
 </section>
 
-<section class="s" aria-label="Le point de départ">
+<section data-court class="s" aria-label="Le point de départ">
   <p class="k">Le point de départ</p>
   <p class="question">« Entre ce qui dure et ce qui passe, que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? »</p>
   <div class="mots">
@@ -175,6 +188,32 @@ p { text-wrap: pretty; }
     <div class="mot"><small>Mot</small><b>Contraste</b><span class="tampon dure">Dure</span></div>
     <div class="mot out"><small>Image</small><b>Friche</b><span class="tampon passe">Passe</span></div>
     <div class="mot"><small>Contrainte</small><b>Les repré&shy;sentations</b><span class="tampon dure">Dure</span></div>
+  </div>
+</section>
+
+<section data-court class="s bilan" aria-label="Le bilan en un écran">
+  <p class="k">Six semaines en un écran</p>
+  <div class="bil">
+    <div class="col passe"><h2>Ce qui est passé</h2><ul>
+      <li>La maquette en aluminium <i>23 oct.</i></li>
+      <li>La gravure de Turgot <i>23 oct.</i></li>
+      <li>La visite en Street View <i>26 oct.</i></li>
+      <li>Les images générées par IA <i>6 nov.</i></li>
+      <li>La lecture à deux voix <i>6 nov.</i></li>
+      <li>Aluminium et friche <i>1er déc.</i></li>
+      <li>Le cartel d'inventaire <i>1er déc.</i></li>
+      <li>La première version mobile <i>1er déc.</i></li>
+      <li>Le son des lieux <i>3 déc.</i></li>
+    </ul></div>
+    <div class="col dure"><h2>Ce qui a duré</h2><ul>
+      <li>La question</li>
+      <li>Le contraste du noir et blanc</li>
+      <li>Noir pour ce qui dure, minium pour ce qui passe</li>
+      <li>La vraie ville en 3D</li>
+      <li>La marche du 6 novembre : 11 photos</li>
+      <li>Le fait d'abord, notre regard au dos</li>
+      <li>Le récit sur téléphone</li>
+    </ul></div>
   </div>
 </section>
 
@@ -233,7 +272,7 @@ p { text-wrap: pretty; }
   <div class="barres" aria-hidden="true"><s>Curseurs</s><s>Modes</s><s>Son</s></div>
 </section>
 
-<section class="s e" aria-label="6 novembre : la marche">
+<section data-court class="s e" aria-label="6 novembre : la marche">
   <div class="txt">
     <div class="date"><i>6 nov.</i> Sur le terrain</div>
     <h2>La marche</h2>
@@ -295,7 +334,7 @@ p { text-wrap: pretty; }
   <figure><img src="carnet/qr.jpg" alt="Écran de présentation avec le titre, l'adresse dimitrijevic.fr et un grand QR code" loading="lazy"><figcaption>dimitrijevic.fr</figcaption></figure>
 </section>
 
-<section class="s" aria-label="La part de l'IA">
+<section data-court class="s" aria-label="La part de l'IA">
   <p class="k">La part de l'IA</p>
   <h2>La réflexion est à nous. <span class="m">Le code, à l'IA.</span></h2>
   <div class="ia-cols">
@@ -313,7 +352,7 @@ p { text-wrap: pretty; }
       <li>la mise en ligne</li>
     </ul></div>
   </div>
-  <p class="ia-note">Les prompts qui suivent sont les nôtres, reformulés après coup pour montrer ce qui rend une consigne efficace.</p>
+  <p class="ia-note" data-court-k="Le prompt qui suit est le nôtre, reformulé après coup pour montrer ce qui rend une consigne efficace. Les autres sont dans le carnet complet.">Les prompts qui suivent sont les nôtres, reformulés après coup pour montrer ce qui rend une consigne efficace.</p>
 </section>
 
 <section class="s p" aria-label="Prompt : trier les photos">
@@ -342,8 +381,8 @@ p { text-wrap: pretty; }
   </div>
 </section>
 
-<section class="s p" aria-label="Prompt : la version mobile">
-  <p class="k">Prompt 3 / 6 · Repartir de zéro sur mobile</p>
+<section data-court class="s p" aria-label="Prompt : la version mobile">
+  <p class="k" data-court-k="Un exemple de prompt · Repartir de zéro sur mobile">Prompt 3 / 6 · Repartir de zéro sur mobile</p>
   <div class="pr-grid">
     <p class="brut">« Je suis vraiment pas fan, regarde ce qui se fait dans le domaine […] auto critique avec un agent spécialisé en UI mobile […] je veux quelque chose d'utilisable peu importe l'orientation du téléphone »</p>
     <div class="opt"><button class="copy">Copier</button><b>Constat</b> : la version mobile actuelle ne nous convient pas. Ne code rien pour l'instant.
@@ -402,7 +441,7 @@ p { text-wrap: pretty; }
   </div>
 </section>
 
-<section class="s" aria-label="Ce qu'on a appris">
+<section data-court class="s" aria-label="Ce qu'on a appris">
   <p class="k">Ce qu'on a appris</p>
   <ol class="lecons">
     <li><div><b>Enlever plutôt qu'ajouter</b><span>La frise compte plus de « passe » que de « dure ». Le projet s'est construit par soustraction.</span></div></li>
@@ -412,7 +451,7 @@ p { text-wrap: pretty; }
   </ol>
 </section>
 
-<section class="s" aria-label="Fin">
+<section data-court class="s" aria-label="Fin">
   <p class="k">En chiffres</p>
   <div class="chiffres">
     <div><b>6</b><span>semaines</span></div>
@@ -421,14 +460,20 @@ p { text-wrap: pretty; }
     <div><b>1</b><span>question</span></div>
   </div>
   <p class="k">Hugo · Antoine · Alban · Sofiane — Atelier créatif, M2 Infocom, CNAM, 2026</p>
-  <div class="liens"><a class="pri" href="./">Voir la carte</a><a href="./#qr">Écran QR code</a></div>
+  <div class="liens"><a class="pri" href="./">Voir la carte</a><a href="./#qr">Écran QR code</a><a class="only-court" href="carnet.html">Lire le carnet complet</a></div>
 </section>
 
 </main>
 
 <script>
 document.documentElement.classList.add('js');
-const S = [...document.querySelectorAll('.s')], N = S.length;
+// ?soutenance : version courte pour les 5 minutes en amphi (8 écrans) ; sans paramètre : le carnet complet, pour les lecteurs
+const court = new URLSearchParams(location.search).has('soutenance');
+if (court) {
+  document.documentElement.classList.add('court');
+  document.querySelectorAll('[data-court-k]').forEach(e => e.textContent = e.dataset.courtK);
+}
+const S = [...document.querySelectorAll(court ? '.s[data-court]' : '.s')], N = S.length;
 const dots = document.querySelector('.dots'), num = document.getElementById('num');
 dots.innerHTML = '<i></i>'.repeat(N);
 let cur = 0;
@@ -449,7 +494,7 @@ addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); go(cur + 1); }
-  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); go(cur - 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); if (court && cur === 0) location.href = './#qr'; else go(cur - 1); }
   else if (k === 'Home') { e.preventDefault(); go(0); }
   else if (k === 'End') { e.preventDefault(); go(N - 1); }
   else if (k === 'Escape') location.href = './';
