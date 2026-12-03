@@ -77,6 +77,13 @@ p { text-wrap: pretty; }
 .prog { position: fixed; top: 18px; right: 18px; z-index: 5; display: flex; align-items: center; gap: 10px; font: 500 11px var(--mono); color: var(--ink-3); }
 .prog a { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); text-decoration: none; letter-spacing: .06em; text-transform: uppercase; }
 .prog a:hover { border-color: var(--minium); color: var(--minium); }
+.mode { display: flex; border: 1px solid var(--ink); background: var(--paper); }
+.mode button { height: 34px; padding: 0 12px; border: 0; background: none; color: var(--ink); cursor: pointer; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
+.mode button + button { border-left: 1px solid var(--ink); }
+.mode button small { font-size: 10px; opacity: .55; }
+.mode button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.mode button:not([aria-checked="true"]):hover { color: var(--minium); }
+.mode button:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
 .dots { display: flex; gap: 4px; }
 .dots i { width: 14px; height: 3px; background: var(--rule); }
 .dots i.vu { background: var(--ink); } .dots i.cur { background: var(--minium); }
@@ -131,8 +138,6 @@ p { text-wrap: pretty; }
 .bil .dure li { font-weight: 600; }
 .bil i { font: normal 400 .62em var(--mono); color: var(--ink-3); margin-left: 8px; display: inline-block; text-decoration: none; }
 /* version soutenance (?soutenance) : seulement les écrans marqués data-court */
-.only-court { display: none !important; }
-.court .only-court { display: inline-flex !important; }
 .court .s:not([data-court]) { display: none; }
 
 /* apparition douce à l'entrée de chaque écran */
@@ -155,7 +160,8 @@ p { text-wrap: pretty; }
   .e figure { order: 2; }
   .mots, .regles, .chiffres { grid-template-columns: 1fr 1fr; gap: 18px; }
   .lecons li { grid-template-columns: 1fr; gap: 4px; }
-  .dots { display: none; }
+  .dots, #num { display: none; }
+  .mode button { padding: 0 9px; }
   .prog { top: calc(10px + env(safe-area-inset-top)); right: 10px; }
   .p { padding-top: 64px; }
 }
@@ -164,6 +170,10 @@ p { text-wrap: pretty; }
 <body>
 
 <nav class="prog" aria-label="Navigation">
+  <div class="mode" role="radiogroup" aria-label="Version du carnet (touche M)">
+    <button role="radio" data-m="court" aria-checked="false" title="Version courte, pour les 5 minutes de soutenance">Soutenance <small></small></button>
+    <button role="radio" data-m="complet" aria-checked="false" title="Le carnet en entier, pour le lire après coup">Complet <small></small></button>
+  </div>
   <div class="dots" aria-hidden="true"></div>
   <span id="num" aria-live="polite"></span>
   <a href="./" title="Retour à la carte (Échap)">← Carte</a>
@@ -460,35 +470,52 @@ p { text-wrap: pretty; }
     <div><b>1</b><span>question</span></div>
   </div>
   <p class="k">Hugo · Antoine · Alban · Sofiane — Atelier créatif, M2 Infocom, CNAM, 2026</p>
-  <div class="liens"><a class="pri" href="./">Voir la carte</a><a href="./#qr">Écran QR code</a><a class="only-court" href="carnet.html">Lire le carnet complet</a></div>
+  <div class="liens"><a class="pri" href="./">Voir la carte</a><a href="./#qr">Écran QR code</a></div>
 </section>
 
 </main>
 
 <script>
 document.documentElement.classList.add('js');
-// ?soutenance : version courte pour les 5 minutes en amphi (8 écrans) ; sans paramètre : le carnet complet, pour les lecteurs
-const court = new URLSearchParams(location.search).has('soutenance');
-if (court) {
-  document.documentElement.classList.add('court');
-  document.querySelectorAll('[data-court-k]').forEach(e => e.textContent = e.dataset.courtK);
-}
-const S = [...document.querySelectorAll(court ? '.s[data-court]' : '.s')], N = S.length;
+// Deux versions, au choix en haut à droite (ou touche M) :
+//   Soutenance : 8 écrans (sections data-court), pour les 5 minutes en amphi ; on y arrive depuis l'écran QR (#qr) avec →
+//   Complet : tout le carnet, pour les profs qui lisent après coup (par défaut)
+const ALL = [...document.querySelectorAll('.s')];
 const dots = document.querySelector('.dots'), num = document.getElementById('num');
-dots.innerHTML = '<i></i>'.repeat(N);
-let cur = 0;
 const pad = n => String(n).padStart(2, '0');
+let court = new URLSearchParams(location.search).has('soutenance'), S = [], N = 0, cur = 0;
+document.querySelector('[data-m="court"] small').textContent = ALL.filter(x => x.hasAttribute('data-court')).length;
+document.querySelector('[data-m="complet"] small').textContent = ALL.length;
 function mark(i) {
   cur = i;
   num.textContent = `${pad(i + 1)} / ${pad(N)}`;
   dots.querySelectorAll('i').forEach((d, k) => d.className = k < i ? 'vu' : k === i ? 'cur' : '');
 }
+function setMode(c, keep) {
+  const here = keep ? S[cur] : null;
+  court = c;
+  document.documentElement.classList.toggle('court', c);
+  document.querySelectorAll('[data-court-k]').forEach(e => {
+    e.dataset.fullK ??= e.textContent;
+    e.textContent = c ? e.dataset.courtK : e.dataset.fullK;
+  });
+  document.querySelectorAll('.mode button').forEach(b => b.setAttribute('aria-checked', (b.dataset.m === 'court') === c));
+  S = ALL.filter(x => !c || x.hasAttribute('data-court')); N = S.length;
+  dots.innerHTML = '<i></i>'.repeat(N);
+  history.replaceState(null, '', c ? '?soutenance' : location.pathname);
+  // rester sur le même écran s'il existe dans les deux versions, sinon le plus proche avant lui
+  let i = 0;
+  if (here) { const pos = ALL.indexOf(here); S.forEach((x, k) => { if (ALL.indexOf(x) <= pos) i = k; }); }
+  if (keep) { S[i].scrollIntoView({ behavior: 'auto' }); S[i].classList.add('in'); }
+  mark(i);
+}
+document.querySelectorAll('.mode button').forEach(b => b.onclick = () => { setMode(b.dataset.m === 'court', true); b.blur(); });
 // l'écran le plus visible devient l'écran courant ; il apparaît en fondu
 const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); if (e.intersectionRatio > .5) mark(S.indexOf(e.target)); }
+  if (e.isIntersecting) { e.target.classList.add('in'); const k = S.indexOf(e.target); if (e.intersectionRatio > .5 && k >= 0) mark(k); }
 }), { threshold: [.15, .55] });
-S.forEach(s => io.observe(s));
-mark(0);
+ALL.forEach(x => io.observe(x));
+setMode(court, false);
 const go = i => S[Math.max(0, Math.min(N - 1, i))].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -497,6 +524,7 @@ addEventListener('keydown', e => {
   else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); if (court && cur === 0) location.href = './#qr'; else go(cur - 1); }
   else if (k === 'Home') { e.preventDefault(); go(0); }
   else if (k === 'End') { e.preventDefault(); go(N - 1); }
+  else if (k === 'm' || k === 'M') setMode(!court, true);
   else if (k === 'Escape') location.href = './';
 });
 // copier un prompt
