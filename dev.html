@@ -80,6 +80,10 @@ input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; margin:
 .visite-btn span { font-size: 10px; letter-spacing: .04em; opacity: .7; text-transform: none; }
 .visite-btn:hover { background: var(--minium); border-color: var(--minium); }
 .visite-btn:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
+.pres-btn { display: flex; justify-content: space-between; align-items: baseline; width: 100%; margin-bottom: 8px; border: 1px solid var(--ink); background: none; color: var(--ink); padding: 9px 12px; cursor: pointer; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.pres-btn span { font-size: 10px; letter-spacing: .04em; opacity: .6; text-transform: none; }
+.pres-btn:hover { border-color: var(--minium); color: var(--minium); }
+.pres-btn:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
 .note:empty { display: none; }
 /* pupitre repliable : l'en-tête reste seul, le reste se replie */
 .desk-toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; margin: -4px 0 8px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; cursor: pointer; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-2); }
@@ -266,6 +270,7 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
   <button class="desk-toggle" id="deskToggle" aria-expanded="true" aria-controls="deskBody">Pupitre <i aria-hidden="true"></i></button>
   <div class="desk-body" id="deskBody">
   <button class="visite-btn" id="visite">Visite guidée <span>11 photos, par les rues</span></button>
+  <button class="pres-btn" id="presente">Présenter · QR code <span>touche Q</span></button>
   <form class="keyrow" id="keyRow" hidden><input id="gkey" type="password" placeholder="Clé Google Maps (AIza…)" autocomplete="off" aria-label="Clé API Google Maps"><button>OK</button></form>
   <div class="note warn" id="fondNote"></div>
   <details class="conso"><summary>Consommation API</summary><div id="conso"></div></details>

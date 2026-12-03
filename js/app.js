@@ -6,6 +6,7 @@ import { cartelHTML, versoHTML, photoSrc } from './cartel.js';
 import photo from './modes/photo.js';
 import { createConso } from './conso.js';
 import { createStory } from './story.js';
+import { createPresente } from './presente.js';
 
 const POINTS = window.POINTS;
 const MODES = [photo];
@@ -253,6 +254,8 @@ const tour = {
   },
 };
 $('visite').onclick = () => tour.start();
+const presente = createPresente();
+$('presente').onclick = () => presente.open();
 
 addEventListener('keydown', e => {
   if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
