@@ -265,6 +265,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (e.key === 'Escape') document.body.dataset.open ? close() : goHome();
+  if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) location.href = 'carnet.html';
   if (e.key === 'ArrowRight') open(current + 1);
   if (e.key === 'ArrowLeft') open(current < 0 ? POINTS.length - 1 : current - 1);
 });

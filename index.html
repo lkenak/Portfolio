@@ -80,7 +80,7 @@ input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; margin:
 .visite-btn span { font-size: 10px; letter-spacing: .04em; opacity: .7; text-transform: none; }
 .visite-btn:hover { background: var(--minium); border-color: var(--minium); }
 .visite-btn:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
-.pres-btn { display: flex; justify-content: space-between; align-items: baseline; width: 100%; margin-bottom: 8px; border: 1px solid var(--ink); background: none; color: var(--ink); padding: 9px 12px; cursor: pointer; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.pres-btn { text-decoration: none; box-sizing: border-box; display: flex; justify-content: space-between; align-items: baseline; width: 100%; margin-bottom: 8px; border: 1px solid var(--ink); background: none; color: var(--ink); padding: 9px 12px; cursor: pointer; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 .pres-btn span { font-size: 10px; letter-spacing: .04em; opacity: .6; text-transform: none; }
 .pres-btn:hover { border-color: var(--minium); color: var(--minium); }
 .pres-btn:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
@@ -271,6 +271,7 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
   <div class="desk-body" id="deskBody">
   <button class="visite-btn" id="visite">Visite guidée <span>11 photos, par les rues</span></button>
   <button class="pres-btn" id="presente">Présenter · QR code <span>touche Q</span></button>
+  <a class="pres-btn" href="carnet.html">Carnet de route <span>touche C</span></a>
   <form class="keyrow" id="keyRow" hidden><input id="gkey" type="password" placeholder="Clé Google Maps (AIza…)" autocomplete="off" aria-label="Clé API Google Maps"><button>OK</button></form>
   <div class="note warn" id="fondNote"></div>
   <details class="conso"><summary>Consommation API</summary><div id="conso"></div></details>
@@ -582,6 +583,7 @@ const CSS = `
 .st.fin .st-photo { display: none; }
 .st.fin .st-band { flex: 1; justify-content: center; }
 .st.fin .st-band h2 { font-size: 48px; }
+.st-carnet { margin-top: 18px; min-height: 44px; display: flex; align-items: center; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); text-underline-offset: 4px; }
 .st.fin .st-x { color: var(--ink); text-shadow: none; }
 .st.fin .st-prog i { background: var(--ink); }
 /* vol entre deux photos : grand numéro sur la carte */
@@ -657,7 +659,8 @@ function createStory(ctx) {
       band.innerHTML = `<div class="st-k">Fin de la marche · ${N} photos</div>
         <h2>Et vous, qu'avez-vous vu&nbsp;?</h2>
         <p>Ce qui dure, ce qui passe : le quartier change pendant qu'on le regarde. Explorez le plan, ou refaites la marche.</p>
-        <div class="st-acts"><button class="pri" data-a="plan">Explorer le plan</button><button class="sec" data-a="debut">Revoir</button></div>`;
+        <div class="st-acts"><button class="pri" data-a="plan">Explorer le plan</button><button class="sec" data-a="debut">Revoir</button></div>
+        <a class="st-carnet" href="carnet.html">Lire notre carnet de route →</a>`;
       return;
     }
     const p = POINTS[i];
@@ -1125,6 +1128,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (e.key === 'Escape') document.body.dataset.open ? close() : goHome();
+  if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) location.href = 'carnet.html';
   if (e.key === 'ArrowRight') open(current + 1);
   if (e.key === 'ArrowLeft') open(current < 0 ? POINTS.length - 1 : current - 1);
 });

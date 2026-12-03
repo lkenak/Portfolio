@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet de route — Ce qui dure, ce qui passe</title>
+<meta name="description" content="Carnet de route du projet « Ce qui dure, ce qui passe » : nos pistes, celles qu'on a gardées, celles qu'on a laissées, et la part de l'IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  Carnet de route (2026-12-03) : la démarche du groupe, racontée avec la question du projet.
+  PC (soutenance) : une étape par écran, → / Espace / ↓ pour avancer, ← / ↑ pour revenir, Échap = retour à la carte.
+  Téléphone : une page qui défile. Images dans carnet/ (captures des versions successives).
+-->
+<style>
+:root {
+  --paper: #e6e5e1; --ink: #141414; --ink-2: #4a4a48; --ink-3: #6f6f6c; --rule: #b9b8b3; --panel: #f2f1ee;
+  --minium: #d23a16; --minium-soft: #d23a1622;
+  --mono: "IBM Plex Mono", ui-monospace, monospace; --sans: "Archivo", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #131313; --ink: #ecebe7; --ink-2: #b4b3ae; --ink-3: #8c8b87; --rule: #3a3a38; --panel: #1b1b1a; --minium: #ff5a33; --minium-soft: #ff5a3326; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #131313; --ink: #ecebe7; --ink-2: #b4b3ae; --ink-3: #8c8b87; --rule: #3a3a38; --panel: #1b1b1a; --minium: #ff5a33; --minium-soft: #ff5a3326; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.k { margin: 0; font: 500 12px/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+h1, h2 { margin: 0; font-weight: 800; font-stretch: 70%; text-transform: uppercase; line-height: .9; text-wrap: balance; }
+h1 { font-size: clamp(52px, 9vw, 150px); }
+h1 span, h2 span.m { color: var(--minium); }
+h2 { font-size: clamp(36px, 5vw, 84px); }
+p { text-wrap: pretty; }
+
+/* une section = un écran sur PC */
+.s { min-height: 100vh; min-height: 100dvh; padding: 9vh 7vw; display: grid; align-content: center; gap: 3.5vh; border-top: 1px solid var(--rule); position: relative; }
+.s:first-of-type { border-top: 0; }
+
+/* couverture */
+.cover .lede { max-width: 34ch; margin: 0; font-size: clamp(18px, 1.8vw, 30px); line-height: 1.32; color: var(--ink-2); }
+.cover .who { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 1vh; font: 500 clamp(14px, 1.3vw, 20px) var(--mono); letter-spacing: .04em; }
+.cover .hint { position: absolute; left: 7vw; bottom: 5vh; font: 400 12px var(--mono); color: var(--ink-3); }
+
+/* tampons, comme au dos des tirages */
+.tampon { display: inline-block; justify-self: start; padding: 5px 10px 4px; border: 2px solid currentColor; font: 500 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; transform: rotate(-3deg); }
+.tampon.dure { color: var(--ink); } .tampon.passe { color: var(--minium); }
+.tampons { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+
+/* point de départ : les quatre mots */
+.mots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2vw; margin-top: 1vh; }
+.mot { border-top: 2px solid var(--ink); padding-top: 14px; display: grid; gap: 10px; align-content: start; }
+.mot b { font-weight: 800; font-stretch: 72%; font-size: clamp(28px, 3.2vw, 56px); line-height: .95; text-transform: uppercase; }
+.mot.out b { text-decoration: line-through; text-decoration-color: var(--minium); text-decoration-thickness: 3px; color: var(--ink-3); }
+.mot small { font: 400 12px var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; }
+.question { margin: 0; max-width: 32ch; font-size: clamp(22px, 2.4vw, 40px); line-height: 1.2; font-stretch: 90%; }
+
+/* étapes de la frise */
+.e { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 5vw; align-items: center; }
+.e .txt { display: grid; gap: 2.4vh; align-content: center; }
+.date { font: 500 clamp(14px, 1.2vw, 18px) var(--mono); letter-spacing: .06em; color: var(--ink-3); display: flex; gap: 14px; align-items: baseline; }
+.date i { font-style: normal; color: var(--ink); }
+.e p { margin: 0; max-width: 46ch; font-size: clamp(16px, 1.35vw, 22px); line-height: 1.45; color: var(--ink-2); }
+.e .reste { font: 400 clamp(12px, 1vw, 15px)/1.5 var(--mono); color: var(--ink); border-left: 3px solid var(--minium); padding-left: 12px; max-width: 52ch; }
+.e .reste b { font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.e figure { margin: 0; display: grid; gap: 8px; }
+.e figure img { width: 100%; max-height: 70vh; object-fit: contain; object-position: left center; background: var(--panel); box-shadow: 0 1px 0 var(--rule), 0 24px 60px #0001; }
+.e figcaption { font: 400 11px/1.4 var(--mono); color: var(--ink-3); }
+.big { font-weight: 800; font-stretch: 66%; font-size: clamp(90px, 16vw, 300px); line-height: .82; color: var(--ink); }
+.big small { display: block; font: 500 clamp(12px, 1.1vw, 16px)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-top: 2vh; }
+.barres { display: grid; gap: 1vh; font-weight: 800; font-stretch: 70%; font-size: clamp(40px, 6vw, 110px); line-height: .9; text-transform: uppercase; }
+.barres s { color: var(--ink-3); text-decoration-color: var(--minium); text-decoration-thickness: 5px; }
+
+/* frise miniature, en haut à droite sur PC */
+.prog { position: fixed; top: 18px; right: 18px; z-index: 5; display: flex; align-items: center; gap: 10px; font: 500 11px var(--mono); color: var(--ink-3); }
+.prog a { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); text-decoration: none; letter-spacing: .06em; text-transform: uppercase; }
+.prog a:hover { border-color: var(--minium); color: var(--minium); }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 14px; height: 3px; background: var(--rule); }
+.dots i.vu { background: var(--ink); } .dots i.cur { background: var(--minium); }
+
+/* la part de l'IA */
+.ia-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; }
+.ia-cols div { border-top: 2px solid var(--ink); padding-top: 14px; }
+.ia-cols div.machine { border-top-color: var(--rule); }
+.ia-cols h3 { margin: 0 0 12px; font: 500 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.ia-cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: clamp(16px, 1.35vw, 22px); line-height: 1.35; }
+.ia-cols li::before { content: "— "; color: var(--ink-3); }
+.ia-note { margin: 0; max-width: 60ch; font: 400 clamp(12px, 1vw, 15px)/1.5 var(--mono); color: var(--ink-3); }
+
+/* prompts */
+.p { padding-top: 11vh; }
+.pr-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4vw; align-items: start; }
+.brut { margin: 0; font: 400 clamp(13px, 1.15vw, 20px)/1.55 var(--mono); color: var(--ink-3); border-left: 2px solid var(--rule); padding-left: 14px; }
+.brut::before { content: "Ce qu'on a écrit"; display: block; margin-bottom: 8px; font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.opt { position: relative; margin: 0; padding: 26px 28px 24px; background: var(--panel); border: 1px solid var(--ink); font: 400 clamp(13px, 1.12vw, 20px)/1.6 var(--mono); color: var(--ink); white-space: pre-wrap; }
+.opt::before { content: "Prompt optimisé"; position: absolute; top: -10px; left: 16px; padding: 0 8px; background: var(--paper); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--minium); }
+.opt b { font-weight: 500; color: var(--minium); }
+.copy { position: absolute; top: -13px; right: 14px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink-2); font: 500 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; cursor: pointer; }
+.copy:hover { border-color: var(--ink); color: var(--ink); }
+.regles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2vw; }
+.regles div { border-top: 2px solid var(--minium); padding-top: 12px; display: grid; gap: 8px; align-content: start; }
+.regles b { font-weight: 800; font-stretch: 72%; font-size: clamp(24px, 2.4vw, 40px); text-transform: uppercase; line-height: 1; }
+.regles span { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.4; color: var(--ink-2); }
+
+/* leçons */
+.lecons { margin: 0; padding: 0; list-style: none; display: grid; gap: 3.2vh; counter-reset: l; }
+.lecons li { display: grid; grid-template-columns: 4.5vw 1fr; gap: 2vw; align-items: baseline; counter-increment: l; }
+.lecons li::before { content: "0" counter(l); font: 500 clamp(14px, 1.2vw, 18px) var(--mono); color: var(--minium); }
+.lecons b { display: block; font-weight: 800; font-stretch: 72%; font-size: clamp(28px, 3.4vw, 58px); line-height: .98; text-transform: uppercase; }
+.lecons span { display: block; margin-top: 6px; max-width: 60ch; font-size: clamp(15px, 1.25vw, 20px); line-height: 1.4; color: var(--ink-2); }
+
+/* fin */
+.chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2vw; }
+.chiffres div { border-top: 2px solid var(--ink); padding-top: 12px; }
+.chiffres b { display: block; font-weight: 800; font-stretch: 66%; font-size: clamp(48px, 6vw, 110px); line-height: .9; }
+.chiffres span { font: 400 12px/1.4 var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.liens { display: flex; flex-wrap: wrap; gap: 12px; }
+.liens a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; border: 1px solid var(--ink); text-decoration: none; font: 500 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.liens a.pri { background: var(--ink); color: var(--paper); }
+.liens a:hover { border-color: var(--minium); }
+
+/* apparition douce à l'entrée de chaque écran */
+.s > * { transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .s:not(.in) > * { opacity: 0; transform: translateY(16px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .s > * { transition: none; } .js .s:not(.in) > * { opacity: 1; transform: none; } }
+
+/* PC : un écran à la fois */
+@media (min-width: 900px) and (min-height: 560px) {
+  html { scroll-snap-type: y mandatory; }
+  .s { scroll-snap-align: start; height: 100vh; overflow: hidden; }
+  .p { overflow-y: auto; }
+}
+/* téléphone et petites fenêtres : une page qui défile */
+@media (max-width: 899px), (max-height: 559px) {
+  .s { min-height: 0; padding: 64px 18px 56px; gap: 22px; }
+  .cover { min-height: 100dvh; padding-top: 72px; }
+  .cover .hint { display: none; }
+  .e, .pr-grid, .ia-cols { grid-template-columns: 1fr; gap: 22px; }
+  .e figure { order: 2; }
+  .mots, .regles, .chiffres { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .lecons li { grid-template-columns: 1fr; gap: 4px; }
+  .dots { display: none; }
+  .prog { top: calc(10px + env(safe-area-inset-top)); right: 10px; }
+  .p { padding-top: 64px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="prog" aria-label="Navigation">
+  <div class="dots" aria-hidden="true"></div>
+  <span id="num" aria-live="polite"></span>
+  <a href="./" title="Retour à la carte (Échap)">← Carte</a>
+</nav>
+
+<main>
+
+<section class="s cover" aria-label="Couverture">
+  <p class="k">Carnet de route · Atelier créatif · CNAM · M2 Infocom</p>
+  <h1>Ce qui a duré,<br><span>ce qui est passé</span></h1>
+  <p class="lede">Six semaines, une marche, beaucoup de pistes laissées en route. Notre projet, raconté avec sa propre question.</p>
+  <div class="who"><span>Hugo</span><span>Antoine</span><span>Alban</span><span>Sofiane</span></div>
+  <p class="k">23 octobre → 3 décembre 2026</p>
+  <p class="hint">→ ou espace pour avancer · Échap pour revenir à la carte</p>
+</section>
+
+<section class="s" aria-label="Le point de départ">
+  <p class="k">Le point de départ</p>
+  <p class="question">« Entre ce qui dure et ce qui passe, que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? »</p>
+  <div class="mots">
+    <div class="mot out"><small>Texture</small><b>Alumi&shy;nium</b><span class="tampon passe">Passe</span></div>
+    <div class="mot"><small>Mot</small><b>Contraste</b><span class="tampon dure">Dure</span></div>
+    <div class="mot out"><small>Image</small><b>Friche</b><span class="tampon passe">Passe</span></div>
+    <div class="mot"><small>Contrainte</small><b>Les repré&shy;sentations</b><span class="tampon dure">Dure</span></div>
+  </div>
+</section>
+
+<section class="s e" aria-label="23 octobre : une maquette en aluminium">
+  <div class="txt">
+    <div class="date"><i>23 oct.</i> Première version</div>
+    <h2>Une maquette en <span class="m">aluminium</span></h2>
+    <p>Le quartier en maquette lisse, comme un plan d'appli, pour mieux la retourner contre elle-même. Un curseur « Temps » froissait la feuille d'alu, sans retour possible.</p>
+    <span class="tampon passe">Passe</span>
+    <p class="reste"><b>Ce qu'il en reste :</b> le code couleur. Noir pour ce qui dure, rouge minium (la peinture anti-rouille) pour ce qui passe.</p>
+  </div>
+  <figure><img src="carnet/alu.jpg" alt="Maquette 3D grise du quartier, douze repères numérotés noirs et rouges" loading="lazy"><figcaption>Version 7, 23 octobre : douze lieux sur la maquette alu.</figcaption></figure>
+</section>
+
+<section class="s e" aria-label="23 octobre : la photo satellite contre la gravure">
+  <div class="txt">
+    <div class="date"><i>23 oct.</i> Comparatif</div>
+    <h2>La carte réelle contre la gravure</h2>
+    <p>D'un côté la 3D photoréaliste de Google, de l'autre le plan de Turgot (1739), calé sur les rues d'aujourd'hui. Deux façons de représenter le même quartier.</p>
+    <div class="tampons"><span class="tampon dure">Google 3D : dure</span><span class="tampon passe">Gravure : passe</span></div>
+    <p class="reste"><b>Ce qu'il en reste :</b> la vraie ville en fond de carte, assombrie hors du quartier.</p>
+  </div>
+  <figure><img src="carnet/turgot.jpg" alt="Extrait du plan de Turgot de 1739 autour de Saint-Martin-des-Champs" loading="lazy"><figcaption>Plan de Turgot, 1739 (domaine public).</figcaption></figure>
+</section>
+
+<section class="s e" aria-label="26 octobre : la visite en Street View">
+  <div class="txt">
+    <div class="date"><i>26 oct.</i> Visite guidée</div>
+    <h2>Rue par rue, en Street View</h2>
+    <p>Une visite accélérée : on avançait de panorama en panorama le long des rues, jusqu'à chaque lieu. La maquette alu est retirée le même jour.</p>
+    <span class="tampon passe">Passe</span>
+    <p class="reste"><b>Ce qu'il en reste :</b> l'idée d'un trajet entre les photos. Aujourd'hui, un survol de la carte.</p>
+  </div>
+  <div class="big">1 700<small>images Street View par visite complète</small></div>
+</section>
+
+<section class="s e" aria-label="Octobre : douze lieux, des images générées">
+  <div class="txt">
+    <div class="date"><i>Oct. → 6 nov.</i> Le contenu</div>
+    <h2>Douze lieux, des images <span class="m">générées</span></h2>
+    <p>Des lieux choisis dans les livres, des photos générées par IA en attendant les nôtres, un cartel d'inventaire (numéro, datation, matériaux).</p>
+    <span class="tampon passe">Passe</span>
+    <p class="reste"><b>Ce qu'il en reste :</b> rien. Les images étaient fictives : on les a toutes retirées.</p>
+  </div>
+  <figure><img src="carnet/ia.jpg" alt="Fiche de la Gaîté Lyrique avec une photo générée par IA et un cartel d'inventaire" loading="lazy"><figcaption>La Gaîté Lyrique, image générée (Midjourney), badge « à remplacer ».</figcaption></figure>
+</section>
+
+<section class="s e" aria-label="6 novembre : le son, les deux voix">
+  <div class="txt">
+    <div class="date"><i>6 nov.</i> Essais</div>
+    <h2>Le son des lieux, la lecture à deux voix</h2>
+    <p>Un son pour chaque lieu. Une lecture « à deux voix », Street View contre photo, avec des curseurs et des modes de lecture.</p>
+    <div class="tampons"><span class="tampon passe">Deux voix : passe le jour même</span><span class="tampon passe">Son : passe le 3 déc.</span></div>
+    <p class="reste"><b>Ce qu'il en reste :</b> un site muet, sans réglage. On regarde, c'est tout.</p>
+  </div>
+  <div class="barres" aria-hidden="true"><s>Curseurs</s><s>Modes</s><s>Son</s></div>
+</section>
+
+<section class="s e" aria-label="6 novembre : la marche">
+  <div class="txt">
+    <div class="date"><i>6 nov.</i> Sur le terrain</div>
+    <h2>La marche</h2>
+    <p>Une matinée à pied dans le quartier, de 8 h 57 à 12 h 37. Dix-neuf photos, toutes en noir et blanc. Onze gardées, dans l'ordre où on les a prises.</p>
+    <span class="tampon dure">Dure : c'est le cœur du projet</span>
+    <p class="reste"><b>Écartées :</b> doublons d'un même lieu, images trop anecdotiques, ou qui ne tenaient pas seules.</p>
+  </div>
+  <figure><img src="carnet/planche.jpg" alt="Planche contact des 19 photos ; les 11 retenues sont nettes, les autres estompées" loading="lazy"><figcaption>Planche contact. Nettes avec un carré rouge : les 11 photos retenues.</figcaption></figure>
+</section>
+
+<section class="s e" aria-label="1er décembre : le recentrage">
+  <div class="txt">
+    <div class="date"><i>1er déc.</i> Décision du groupe</div>
+    <h2>Le recentrage</h2>
+    <p>On garde la question, et le contraste du noir et blanc. Friche et aluminium sont abandonnés. Le ton visé : entre réflexion, art et création. Pas démonstratif.</p>
+    <span class="tampon dure">Dure</span>
+  </div>
+  <div class="barres" aria-hidden="true"><s>Aluminium</s><s>Friche</s><span>Contraste</span><span style="color:var(--minium)">La question</span></div>
+</section>
+
+<section class="s e" aria-label="1er décembre : le fait, puis le regard">
+  <div class="txt">
+    <div class="date"><i>1er déc.</i> La fiche</div>
+    <h2>Le fait d'abord, <span class="m">le regard</span> ensuite</h2>
+    <p>Chaque photo a une légende factuelle, comme dans une exposition : lieu, heure, ce qu'on voit. Notre interprétation est écrite au dos du tirage. On la retourne si on veut la lire.</p>
+    <span class="tampon dure">Dure</span>
+    <p class="reste"><b>Fin du cartel d'inventaire :</b> il parlait à la place du quartier.</p>
+  </div>
+  <figure><img src="carnet/recto-verso.jpg" alt="Deux écrans de téléphone : une photo avec sa légende, puis son dos avec notre texte" loading="lazy" style="max-height:66vh;width:auto"><figcaption>Recto : la photo et sa légende. Verso : notre regard.</figcaption></figure>
+</section>
+
+<section class="s e" aria-label="1er décembre : une contrainte qui décide">
+  <div class="txt">
+    <div class="date"><i>1er déc.</i> Imprévu</div>
+    <h2>Une contrainte qui décide pour nous</h2>
+    <p>Les tuiles 3D de Google sont bloquées pour les comptes européens (règles du 8 juillet 2025). On change d'outil : la carte 3D de Google Maps, et nos photos posées dessus comme des tirages.</p>
+    <span class="tampon dure">Dure (subie)</span>
+  </div>
+  <figure><img src="carnet/carte.jpg" alt="Le quartier en 3D photoréaliste, onze photos posées comme des tirages" loading="lazy"><figcaption>La carte actuelle : onze tirages posés sur le quartier.</figcaption></figure>
+</section>
+
+<section class="s e" aria-label="1er décembre : le téléphone d'abord">
+  <div class="txt">
+    <div class="date"><i>1er déc.</i> Le public</div>
+    <h2>Le téléphone d'abord</h2>
+    <p>En amphi, on découvrira le site sur son téléphone. Une première version mobile, rejetée. Puis trois maquettes avant d'écrire une ligne de code. Choix : le récit, une photo par écran, comme des stories.</p>
+    <span class="tampon dure">Dure</span>
+  </div>
+  <figure><img src="carnet/maquettes.jpg" alt="Maquettes de la direction « le récit » sur quatre écrans de téléphone" loading="lazy"><figcaption>Direction A, « le récit », retenue parmi trois.</figcaption></figure>
+</section>
+
+<section class="s e" aria-label="3 décembre : nos textes et le QR code">
+  <div class="txt">
+    <div class="date"><i>3 déc.</i> Aujourd'hui</div>
+    <h2>Nos textes, onze photos, un QR code</h2>
+    <p>Les textes « Notre regard » sont les nôtres. Le site est en ligne, et la soutenance commence par cet écran.</p>
+    <span class="tampon dure">Dure</span>
+  </div>
+  <figure><img src="carnet/qr.jpg" alt="Écran de présentation avec le titre, l'adresse dimitrijevic.fr et un grand QR code" loading="lazy"><figcaption>dimitrijevic.fr</figcaption></figure>
+</section>
+
+<section class="s" aria-label="La part de l'IA">
+  <p class="k">La part de l'IA</p>
+  <h2>La réflexion est à nous. <span class="m">Le code, à l'IA.</span></h2>
+  <div class="ia-cols">
+    <div><h3>Nous</h3><ul>
+      <li>la question et le choix du quartier</li>
+      <li>la marche et les 19 photos</li>
+      <li>le tri : ce qu'on garde, ce qu'on laisse</li>
+      <li>les légendes, relues, et les textes « Notre regard »</li>
+      <li>chaque décision de la frise</li>
+    </ul></div>
+    <div class="machine"><h3>L'IA (Claude Code), sur nos consignes</h3><ul>
+      <li>le code du site et de la carte</li>
+      <li>les maquettes à comparer avant de choisir</li>
+      <li>les vérifications (captures, tests sur téléphone)</li>
+      <li>la mise en ligne</li>
+    </ul></div>
+  </div>
+  <p class="ia-note">Les prompts qui suivent sont les nôtres, reformulés après coup pour montrer ce qui rend une consigne efficace.</p>
+</section>
+
+<section class="s p" aria-label="Prompt : trier les photos">
+  <p class="k">Prompt 1 / 6 · Trier les photos</p>
+  <div class="pr-grid">
+    <p class="brut">« est-ce que tu peux faire de l'analyse par image et regarder lesquelles seraient les plus intéressantes pour peu qu'elles le soit assez »</p>
+    <div class="opt"><button class="copy">Copier</button><b>Contexte</b> : projet d'atelier créatif (M2 Infocom, CNAM) sur la question « Entre ce qui dure et ce qui passe, que raconte le quartier des Arts-et-Métiers aujourd'hui ? ». Le dossier photos_projet contient 19 photos en noir et blanc prises pendant une marche le 6 novembre.
+<b>Tâche</b> : regarde chaque photo et évalue sa force par rapport à cette question.
+<b>Pour chaque photo</b> : ce qu'on voit (2 phrases, factuel), son lien avec « dure / passe », une note de 1 à 5.
+<b>Contraintes</b> : ne surinterprète pas ; signale les doublons (même lieu) ; écarte celles qui ne tiennent pas seules.
+<b>Livrable</b> : un tableau, puis une sélection de 6 à 8 photos dans l'ordre de la marche. On tranche ensuite.</div>
+  </div>
+</section>
+
+<section class="s p" aria-label="Prompt : la fiche en trois temps">
+  <p class="k">Prompt 2 / 6 · Le fait, puis le regard</p>
+  <div class="pr-grid">
+    <p class="brut">« pour chaque photo on ait une description très brève du lieu et de l'image comme on aurait pour un légende de photo classique et ensuite notre interprétation de celle ci »</p>
+    <div class="opt"><button class="copy">Copier</button><b>Objectif</b> : partager notre façon de voir le quartier sans imposer de lecture au visiteur.
+<b>Fiche en trois temps</b> :
+1. la photo seule ;
+2. une légende factuelle, comme dans une exposition : lieu, date, heure, ce qu'on voit, sans adjectif ;
+3. « Notre regard », notre interprétation, visible seulement si le visiteur la demande.
+<b>Répartition</b> : rédige les légendes ; laisse les champs « regard » vides, c'est nous qui les écrivons.
+<b>Vérification</b> : montre-moi chaque photo avec sa légende avant de les intégrer.</div>
+  </div>
+</section>
+
+<section class="s p" aria-label="Prompt : la version mobile">
+  <p class="k">Prompt 3 / 6 · Repartir de zéro sur mobile</p>
+  <div class="pr-grid">
+    <p class="brut">« Je suis vraiment pas fan, regarde ce qui se fait dans le domaine […] auto critique avec un agent spécialisé en UI mobile […] je veux quelque chose d'utilisable peu importe l'orientation du téléphone »</p>
+    <div class="opt"><button class="copy">Copier</button><b>Constat</b> : la version mobile actuelle ne nous convient pas. Ne code rien pour l'instant.
+<b>Étapes</b> :
+1. étudie les récits cartographiques sur mobile (presse, musées, applis de cartes) ;
+2. fais auditer la version actuelle par un regard indépendant, spécialisé en interfaces mobiles ;
+3. propose 3 directions en maquettes statiques, avec nos vraies photos, en portrait ET en paysage, chacune avec ses pour et ses contre.
+<b>Critères</b> : compris en 2 secondes, utilisable d'une main, une trentaine de téléphones en même temps dans un amphi.
+<b>Ensuite</b> : on choisit une direction, puis tu la codes.</div>
+  </div>
+</section>
+
+<section class="s p" aria-label="Prompt : la lumière sur le quartier">
+  <p class="k">Prompt 4 / 6 · Mettre le quartier en lumière</p>
+  <div class="pr-grid">
+    <p class="brut">« je suis pas fan des arc de cercle […] contente toi de longer la rue. augmente l'obscurité au fur et à mesure qu'on est loin du quartier et la frontière est trop brut. un peu de fondu »</p>
+    <div class="opt"><button class="copy">Copier</button><b>Effet voulu</b> : tout ce qui est hors du quartier s'assombrit, de plus en plus avec la distance.
+<b>Forme</b> : la lumière suit exactement les rues qui bordent le quartier ; pas d'arcs de cercle autour des lieux.
+<b>Frontière</b> : un fondu d'environ 40 m, pas de bord net.
+<b>Caméra</b> : à l'arrivée, le quartier entier est centré et visible ; on peut zoomer, mais pas partir loin du quartier.
+<b>Vérification</b> : capture avant / après depuis la vue d'arrivée.</div>
+  </div>
+</section>
+
+<section class="s p" aria-label="Prompt : la photo qui se retourne">
+  <p class="k">Prompt 5 / 6 · Ranger « Notre regard »</p>
+  <div class="pr-grid">
+    <p class="brut">« tu peux trouver un moyen pour ranger le texte "notre regard" ? peut être en card à retourner sur la photo ou je sais pas. met du lorem ipsum en attendant qu'on rédige les textes »</p>
+    <div class="opt"><button class="copy">Copier</button><b>Idée</b> : « Notre regard » est écrit au dos de la photo. On retourne le tirage comme une vraie photo papier (la carte pivote en 3D), sur téléphone et sur PC.
+<b>Le dos</b> : il évoque le verso d'un tirage, avec du papier et un tampon (numéro, date, heure). Il garde le style actuel.
+<b>Contenu provisoire</b> : du lorem ipsum de longueurs variées, pour tester les textes longs.
+<b>Vérification</b> : captures en portrait, en paysage et sur PC ; le retournement doit marcher dans les deux sens.</div>
+  </div>
+</section>
+
+<section class="s p" aria-label="Prompt : l'écran de soutenance">
+  <p class="k">Prompt 6 / 6 · L'écran de soutenance</p>
+  <div class="pr-grid">
+    <p class="brut">« Commence par mettre en place un bouton pour aller sur la page qui redirige vers QR code + url bien visible. »</p>
+    <div class="opt"><button class="copy">Copier</button><b>Contexte</b> : soutenance de 5 minutes, en amphi, sur vidéoprojecteur. Le public essaie le site sur son téléphone.
+<b>Demande</b> : un écran plein écran avec un grand QR code vers https://dimitrijevic.fr et l'adresse écrite en très gros.
+<b>Accès</b> : un bouton, un raccourci clavier, et une adresse directe (#qr). Échap pour fermer.
+<b>Contraintes</b> : aucune dépendance réseau au moment de projeter ; lisible du fond de la salle.
+<b>Vérification</b> : le QR code doit se décoder depuis une capture d'écran.</div>
+  </div>
+</section>
+
+<section class="s" aria-label="Ce qui rend un prompt efficace">
+  <p class="k">Ce qu'on a retenu des prompts</p>
+  <h2>Une bonne consigne, <span class="m">en quatre temps</span></h2>
+  <div class="regles">
+    <div><b>Contexte</b><span>Le projet, la question, le public. L'IA ne sait que ce qu'on lui dit.</span></div>
+    <div><b>Critères</b><span>Ce qui est réussi, mesurable : « compris en 2 secondes », « sans réseau ».</span></div>
+    <div><b>Étapes</b><span>Chercher, proposer, puis construire. Le choix reste à nous.</span></div>
+    <div><b>Preuve</b><span>Demander une vérification : capture, test, avant / après.</span></div>
+  </div>
+</section>
+
+<section class="s" aria-label="Ce qu'on a appris">
+  <p class="k">Ce qu'on a appris</p>
+  <ol class="lecons">
+    <li><div><b>Enlever plutôt qu'ajouter</b><span>La frise compte plus de « passe » que de « dure ». Le projet s'est construit par soustraction.</span></div></li>
+    <li><div><b>Le fait d'abord, le sens ensuite</b><span>Une légende sans adjectif, puis notre regard, seulement pour qui veut le lire.</span></div></li>
+    <li><div><b>Maquetter avant de construire</b><span>Une version mobile jetée ; trois maquettes ont tranché en une fois.</span></div></li>
+    <li><div><b>L'IA va vite, le tri est à nous</b><span>Elle produit des pistes en quelques minutes. Choisir lesquelles garder, c'est le travail.</span></div></li>
+  </ol>
+</section>
+
+<section class="s" aria-label="Fin">
+  <p class="k">En chiffres</p>
+  <div class="chiffres">
+    <div><b>6</b><span>semaines</span></div>
+    <div><b>1</b><span>matinée de marche</span></div>
+    <div><b>19→11</b><span>photos</span></div>
+    <div><b>1</b><span>question</span></div>
+  </div>
+  <p class="k">Hugo · Antoine · Alban · Sofiane — Atelier créatif, M2 Infocom, CNAM, 2026</p>
+  <div class="liens"><a class="pri" href="./">Voir la carte</a><a href="./#qr">Écran QR code</a></div>
+</section>
+
+</main>
+
+<script>
+document.documentElement.classList.add('js');
+const S = [...document.querySelectorAll('.s')], N = S.length;
+const dots = document.querySelector('.dots'), num = document.getElementById('num');
+dots.innerHTML = '<i></i>'.repeat(N);
+let cur = 0;
+const pad = n => String(n).padStart(2, '0');
+function mark(i) {
+  cur = i;
+  num.textContent = `${pad(i + 1)} / ${pad(N)}`;
+  dots.querySelectorAll('i').forEach((d, k) => d.className = k < i ? 'vu' : k === i ? 'cur' : '');
+}
+// l'écran le plus visible devient l'écran courant ; il apparaît en fondu
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); if (e.intersectionRatio > .5) mark(S.indexOf(e.target)); }
+}), { threshold: [.15, .55] });
+S.forEach(s => io.observe(s));
+mark(0);
+const go = i => S[Math.max(0, Math.min(N - 1, i))].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); go(cur - 1); }
+  else if (k === 'Home') { e.preventDefault(); go(0); }
+  else if (k === 'End') { e.preventDefault(); go(N - 1); }
+  else if (k === 'Escape') location.href = './';
+});
+// copier un prompt
+document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+  const t = b.parentElement.innerText.replace(/^Copier\s*/, '').trim();
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copié'; } catch { b.textContent = 'Échec'; }
+  setTimeout(() => b.textContent = 'Copier', 1600);
+});
+</script>
+</body>
+</html>

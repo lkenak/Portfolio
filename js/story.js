@@ -47,6 +47,7 @@ const CSS = `
 .st.fin .st-photo { display: none; }
 .st.fin .st-band { flex: 1; justify-content: center; }
 .st.fin .st-band h2 { font-size: 48px; }
+.st-carnet { margin-top: 18px; min-height: 44px; display: flex; align-items: center; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); text-underline-offset: 4px; }
 .st.fin .st-x { color: var(--ink); text-shadow: none; }
 .st.fin .st-prog i { background: var(--ink); }
 /* vol entre deux photos : grand numéro sur la carte */
@@ -122,7 +123,8 @@ export function createStory(ctx) {
       band.innerHTML = `<div class="st-k">Fin de la marche · ${N} photos</div>
         <h2>Et vous, qu'avez-vous vu&nbsp;?</h2>
         <p>Ce qui dure, ce qui passe : le quartier change pendant qu'on le regarde. Explorez le plan, ou refaites la marche.</p>
-        <div class="st-acts"><button class="pri" data-a="plan">Explorer le plan</button><button class="sec" data-a="debut">Revoir</button></div>`;
+        <div class="st-acts"><button class="pri" data-a="plan">Explorer le plan</button><button class="sec" data-a="debut">Revoir</button></div>
+        <a class="st-carnet" href="carnet.html">Lire notre carnet de route →</a>`;
       return;
     }
     const p = POINTS[i];
