@@ -53,11 +53,10 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
   .ph-empty { width: 100%; }
   .ph-side { display: block; padding: 0 0 calc(96px + env(safe-area-inset-bottom)); }
   .ph-side > * + * { margin-top: 0; }
-  .ph-side .fiche, .ph-side .son { width: 100%; border-left: 0; border-right: 0; border-top: 0; }
+  .ph-side .fiche { width: 100%; border-left: 0; border-right: 0; border-top: 0; }
   .ph-side .fiche { padding: 18px 16px 8px; }
   .ph-side .fiche h2 { font-size: 34px; }
   .ph-side .fiche .f-legende { font-size: 16.5px; }
-  .ph-side .son { border-bottom: 0; padding: 12px 16px 14px; }
   .ph-close { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 10px; width: 48px; height: 48px; font-size: 22px; }
   .ph-hint { display: block; position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 5px 10px; background: #0b0b0bcc; color: #eee;
     font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
@@ -74,8 +73,7 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
   .ph-frame { height: 100%; width: 100%; align-items: center; justify-content: center; } .ph-front { padding: 0; box-shadow: none; background: #0b0b0b; }
   .ph-frame img { max-height: 100dvh; }
   .ph-side { display: block; height: 100dvh; padding: 64px 12px calc(76px + env(safe-area-inset-bottom)); }
-  .ph-side .fiche, .ph-side .son { width: 100%; }
-  .ph-side .son { margin-top: 10px; }
+  .ph-side .fiche { width: 100%; }
   .ph-close { position: fixed; top: 8px; right: 12px; width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -134,7 +132,6 @@ export default {
     side.innerHTML = ctx.cartelHTML(p, i, ctx.POINTS.length);
     const btn = side.querySelector('.f-regard-btn');
     side.querySelector('.f-carte').onclick = () => ctx.close(false);   // la caméra est déjà sur le lieu
-    ctx.son?.attach(side, p);
     root.scrollTop = 0;
     root.classList.remove('flip');
     frame(p, ctx.photoSrc(p), btn ? ctx.versoHTML(p, i, ctx.POINTS.length) : '');
@@ -156,5 +153,5 @@ export default {
     timer = setTimeout(() => { root.classList.add('t1'); timer = setTimeout(() => root.classList.add('t2'), ctx.reduced ? 0 : 900); }, d);
     ctx.flyTo(i);
   },
-  hide(ctx) { clearTimeout(timer); ctx?.son?.stop(); root?.remove(); },
+  hide(ctx) { clearTimeout(timer); root?.remove(); },
 };

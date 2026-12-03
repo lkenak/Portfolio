@@ -6,9 +6,8 @@
 //   2. legende : la légende factuelle, comme sous une photo d'exposition. Des faits, pas d'adjectif ;
 //   3. regard : NOTRE interprétation, affichée seulement si le visiteur clique « Notre regard ». À écrire par le groupe.
 //   2026-12-03 : textes « Notre regard » définitifs du groupe (11 photos).
-// lieu : rue / adresse. heure : heure de la prise de vue. statut : "dure" | "passe" | "deux" (couleur du marqueur, son de maquette).
+// lieu : rue / adresse. heure : heure de la prise de vue. statut : "dure" | "passe" | "deux" (couleur du marqueur).
 // lat/lon : GPS de la photo quand il existe ; sinon position estimée (marquée « estimée »), à corriger au besoin.
-// son : chemin du son du lieu (sinon sons/<id>.mp3) ; sonDate "AAAA-MM".
 window.POINTS = [
   {
     id: "rue-boisee", nom: "Rue boisée", lieu: "Boulevard de Sébastopol", heure: "8 h 57",

@@ -42,8 +42,5 @@ html = html.replace(tag, '<script type="module">\n// Fichier généré par tools
 import base64, json
 photos = {f'photos/{f.name}': 'data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((ROOT / 'photos').glob('*.jpg'))}
 html = html.replace('<script src="data/points.js"></script>', '<script src="data/points.js"></script>\n<script>window.PHOTOS = ' + json.dumps(photos) + ';</script>')
-# sons des lieux (sons/<id>.mp3), embarqués eux aussi
-sons = {f'sons/{f.name}': 'data:audio/mpeg;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((ROOT / 'sons').glob('*.mp3'))}
-if sons: html = html.replace('<script>window.PHOTOS', '<script>window.SONS = ' + json.dumps(sons) + ';</script>\n<script>window.PHOTOS', 1)
 (ROOT / 'index.html').write_text(html)
-print('index.html', len(html) // 1024, 'Ko,', len(mods), 'modules embarqués,', len(sons), 'sons')
+print('index.html', len(html) // 1024, 'Ko,', len(mods), 'modules embarqués')

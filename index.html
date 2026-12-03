@@ -95,14 +95,6 @@ input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; margin:
 .keyrow input { flex: 1; min-width: 0; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: 6px 8px; font: 400 11px var(--mono); }
 .keyrow button { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 500 11px var(--mono); padding: 0 10px; cursor: pointer; }
 .row[hidden] { display: none; }
-/* ── son du lieu (js/son.js), sous le cartel ── */
-.son { background: var(--panel); border: 1px solid var(--ink); border-top: 2px solid var(--minium); width: 340px; max-width: 100%; padding: 10px 16px 12px; display: grid; grid-template-columns: 40px 1fr; gap: 6px 10px; align-items: center; }
-.son h3 { grid-column: 1 / -1; margin: 0; font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--minium); }
-.son button { width: 40px; height: 40px; border: 1px solid var(--minium); background: var(--paper); color: var(--minium); font: 500 14px var(--mono); cursor: pointer; }
-.son button[aria-pressed="true"] { background: var(--minium); color: #fff; }
-.son button:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
-.son canvas { width: 100%; height: 40px; display: block; }
-.son p { grid-column: 1 / -1; margin: 0; font: 400 10px/1.4 var(--mono); color: var(--ink-3); }
 #gAttrib { position: fixed; left: 50%; transform: translateX(-50%); bottom: 2px; font: 400 9.5px var(--mono); color: var(--ink-3); white-space: nowrap; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 /* sur la photo assombrie, le texte noir a besoin d'un fond papier */
 body[data-fond="google"] .kicker, body[data-fond="google"] h1 { display: table; background: var(--paper); padding: 4px 8px; margin-left: -8px; }
@@ -207,7 +199,7 @@ body[data-fond="google"] .credit { bottom: 44px; }
 }
 .tour .count.go { cursor: pointer; background: var(--ink); color: var(--paper); }
 .tour .count.revoir { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.son-btn, .intro { display: none; }
+.intro { display: none; }
 /* revenir à la vue d'arrivée */
 .recentre { position: fixed; z-index: 3; right: 24px; bottom: 76px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
 .recentre:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
@@ -229,19 +221,12 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
   h1 { font-size: 30px; }
   .sub, .words, .credit { display: none; }
   body:not([data-fail]) .desk { display: none; }
-  body[data-sons] .son-btn { display: flex; position: fixed; z-index: 3; top: calc(12px + env(safe-area-inset-top)); right: 12px; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    width: 52px; height: 52px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; font: 500 9px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
-  .son-btn i { width: 18px; height: 14px; background: currentColor; clip-path: polygon(0 30%, 30% 30%, 62% 0, 62% 100%, 30% 70%, 0 70%); position: relative; }
-  .son-btn[aria-pressed="false"] i::after { content: ""; position: absolute; inset: -2px; background: linear-gradient(135deg, transparent 45%, var(--paper) 45% 55%, transparent 55%); }
-  .son-btn[aria-pressed="false"] { color: var(--ink-3); }
   .tour, body[data-fond] .tour { left: 12px; right: 12px; transform: none; bottom: calc(38px + env(safe-area-inset-bottom)); justify-content: space-between; border-color: var(--ink); }
   .tour button { min-width: 56px; min-height: 56px; font-size: 16px; }
   .tour .count { flex: 1; min-width: 0; line-height: 1.3; padding: 0 8px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tour .count.go { font-size: 14px; letter-spacing: .02em; }
   body[data-open] .tour { bottom: calc(10px + env(safe-area-inset-bottom)); }
   body[data-intro] .tour { display: none; }
-  .son button { width: 48px; height: 48px; }
-  .son { grid-template-columns: 48px 1fr; }
   /* accueil */
   .intro { display: block; position: fixed; z-index: 5; left: 12px; right: 12px; bottom: calc(38px + env(safe-area-inset-bottom)); background: var(--panel); border: 1px solid var(--ink); padding: 16px; }
   .intro[hidden] { display: none; }
@@ -281,14 +266,6 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
   <button class="desk-toggle" id="deskToggle" aria-expanded="true" aria-controls="deskBody">Pupitre <i aria-hidden="true"></i></button>
   <div class="desk-body" id="deskBody">
   <button class="visite-btn" id="visite">Visite guidée <span>11 photos, par les rues</span></button>
-  <div class="row">
-    <span class="lbl">Son</span>
-    <div class="seg" role="group" aria-label="Son des lieux">
-      <button data-son="1" aria-pressed="true">Activé</button>
-      <button data-son="0" aria-pressed="false">Coupé</button>
-    </div>
-    <span></span>
-  </div>
   <form class="keyrow" id="keyRow" hidden><input id="gkey" type="password" placeholder="Clé Google Maps (AIza…)" autocomplete="off" aria-label="Clé API Google Maps"><button>OK</button></form>
   <div class="note warn" id="fondNote"></div>
   <details class="conso"><summary>Consommation API</summary><div id="conso"></div></details>
@@ -304,8 +281,7 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
 
 
 
-<!-- mobile : son en haut à droite, et accueil (la question + deux entrées) -->
-<button class="son-btn" id="sonBtn" aria-pressed="false" aria-label="Son des lieux"><i aria-hidden="true"></i><span>Son</span></button>
+<!-- mobile : accueil (la question + deux entrées) -->
 <button class="recentre" id="recentre" aria-label="Revenir à la vue d'ensemble" title="Vue d'ensemble"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <section class="intro" id="intro" aria-label="Accueil" hidden>
   <p>Que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? Onze photos, une marche, un matin de novembre. Notre regard, et le vôtre.</p>
@@ -420,11 +396,10 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
   .ph-empty { width: 100%; }
   .ph-side { display: block; padding: 0 0 calc(96px + env(safe-area-inset-bottom)); }
   .ph-side > * + * { margin-top: 0; }
-  .ph-side .fiche, .ph-side .son { width: 100%; border-left: 0; border-right: 0; border-top: 0; }
+  .ph-side .fiche { width: 100%; border-left: 0; border-right: 0; border-top: 0; }
   .ph-side .fiche { padding: 18px 16px 8px; }
   .ph-side .fiche h2 { font-size: 34px; }
   .ph-side .fiche .f-legende { font-size: 16.5px; }
-  .ph-side .son { border-bottom: 0; padding: 12px 16px 14px; }
   .ph-close { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 10px; width: 48px; height: 48px; font-size: 22px; }
   .ph-hint { display: block; position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 5px 10px; background: #0b0b0bcc; color: #eee;
     font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
@@ -441,8 +416,7 @@ body[data-open="photo"] .head .sub, body[data-open="photo"] #pins { visibility: 
   .ph-frame { height: 100%; width: 100%; align-items: center; justify-content: center; } .ph-front { padding: 0; box-shadow: none; background: #0b0b0b; }
   .ph-frame img { max-height: 100dvh; }
   .ph-side { display: block; height: 100dvh; padding: 64px 12px calc(76px + env(safe-area-inset-bottom)); }
-  .ph-side .fiche, .ph-side .son { width: 100%; }
-  .ph-side .son { margin-top: 10px; }
+  .ph-side .fiche { width: 100%; }
   .ph-close { position: fixed; top: 8px; right: 12px; width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -501,7 +475,6 @@ return {
     side.innerHTML = ctx.cartelHTML(p, i, ctx.POINTS.length);
     const btn = side.querySelector('.f-regard-btn');
     side.querySelector('.f-carte').onclick = () => ctx.close(false);   // la caméra est déjà sur le lieu
-    ctx.son?.attach(side, p);
     root.scrollTop = 0;
     root.classList.remove('flip');
     frame(p, ctx.photoSrc(p), btn ? ctx.versoHTML(p, i, ctx.POINTS.length) : '');
@@ -523,7 +496,7 @@ return {
     timer = setTimeout(() => { root.classList.add('t1'); timer = setTimeout(() => root.classList.add('t2'), ctx.reduced ? 0 : 900); }, d);
     ctx.flyTo(i);
   },
-  hide(ctx) { clearTimeout(timer); ctx?.son?.stop(); root?.remove(); },
+  hide(ctx) { clearTimeout(timer); root?.remove(); },
 };
 
 })();
@@ -551,144 +524,6 @@ function createConso(panelEl) {
 }
 
 return { createConso };
-
-})();
-// ── js/son.js
-const __son = await (async () => {
-// Son du lieu, joué à l'ouverture de sa fiche (mise en scène Photo + cartel).
-// sons/<id>.mp3 s'il existe (ou p.son ; embarqué en data URI par bundle.py). Sinon, maquette sonore générée selon
-// le statut — cloche et bourdon pour ce qui dure, rumeur et bombe de peinture pour ce qui passe — signalée comme telle.
-// Pas d'import local (contrainte de tools/bundle.py).
-
-const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-const fmtDate = d => { const [y, m] = String(d || '').split('-'); return y ? (m ? `${MOIS[+m - 1]} ${y}` : y) : ''; };
-
-// ── moteur : enregistrement s'il existe, sinon maquette générée selon le statut
-function createSound() {
-  let ac = null, cur = null, analyser = null;
-  const ensure = () => {
-    ac ??= new (window.AudioContext || window.webkitAudioContext)();
-    if (!analyser) { analyser = ac.createAnalyser(); analyser.fftSize = 512; analyser.connect(ac.destination); }
-    if (ac.state === 'suspended') ac.resume();
-    return ac;
-  };
-  const noise = (secs, brown) => {
-    const b = ac.createBuffer(1, ac.sampleRate * secs, ac.sampleRate), d = b.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; d[i] = brown ? (last = (last + 0.02 * w) / 1.02) * 3.5 : w; }
-    return b;
-  };
-  // maquette : la cloche et le bourdon pour ce qui dure, la rumeur et la bombe pour ce qui passe
-  function synth(statut, out) {
-    const nodes = [], timers = [];
-    const keep = n => (nodes.push(n), n);
-    if (statut !== 'dure') {
-      const src = keep(ac.createBufferSource()); src.buffer = noise(4, true); src.loop = true;
-      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
-      const g = ac.createGain(); g.gain.value = statut === 'passe' ? 0.5 : 0.28;
-      src.connect(lp).connect(g).connect(out); src.start();
-      const spray = () => {
-        const s = keep(ac.createBufferSource()); s.buffer = noise(1.2, false);
-        const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600 + Math.random() * 2400; bp.Q.value = 0.9;
-        const gg = ac.createGain(), t = ac.currentTime, len = 0.25 + Math.random() * 0.8;
-        gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(0.09, t + 0.03); gg.gain.setValueAtTime(0.09, t + len); gg.gain.linearRampToValueAtTime(0, t + len + 0.08);
-        s.connect(bp).connect(gg).connect(out); s.start(t); s.stop(t + len + 0.1);
-        timers.push(setTimeout(spray, (statut === 'passe' ? 1800 : 4500) + Math.random() * 3500));
-      };
-      timers.push(setTimeout(spray, 900));
-    }
-    if (statut !== 'passe') {
-      for (const fq of [73.4, 110]) {
-        const o = keep(ac.createOscillator()); o.frequency.value = fq;
-        const g = ac.createGain(); g.gain.value = statut === 'dure' ? 0.05 : 0.025;
-        o.connect(g).connect(out); o.start();
-      }
-      const bell = () => {
-        const t = ac.currentTime;
-        for (const [k, a] of [[1, 0.16], [2.76, 0.07], [5.4, 0.035]]) {
-          const o = keep(ac.createOscillator()); o.frequency.value = 196 * k;
-          const g = ac.createGain(); g.gain.setValueAtTime(a, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 4.5 / k ** 0.3);
-          o.connect(g).connect(out); o.start(t); o.stop(t + 5);
-        }
-        timers.push(setTimeout(bell, statut === 'dure' ? 6500 : 11000));
-      };
-      timers.push(setTimeout(bell, 400));
-    }
-    return () => { timers.forEach(clearTimeout); nodes.forEach(n => { try { n.stop(); } catch {} }); };
-  }
-  function play(p, src) {
-    stop();
-    ensure();
-    const out = ac.createGain(); out.gain.setValueAtTime(0, ac.currentTime); out.gain.linearRampToValueAtTime(1, ac.currentTime + 0.8); out.connect(analyser);
-    let kill;
-    if (src) {
-      const a = new Audio(src); a.loop = true; a.crossOrigin = 'anonymous';
-      ac.createMediaElementSource(a).connect(out); a.play().catch(() => {});
-      kill = () => a.pause();
-    } else kill = synth(p.statut, out);
-    cur = { out, kill };
-  }
-  function stop() {
-    if (!cur) return;
-    const { out, kill } = cur; cur = null;
-    out.gain.cancelScheduledValues(ac.currentTime); out.gain.setValueAtTime(out.gain.value, ac.currentTime); out.gain.linearRampToValueAtTime(0, ac.currentTime + 0.5);
-    setTimeout(() => { kill(); out.disconnect(); }, 600);
-  }
-  return { play, stop, get playing() { return !!cur; }, get analyser() { return analyser; } };
-}
-const sound = createSound();
-// un enregistrement existe-t-il ? (fichier local ou embarqué par bundle.py)
-const sonSrc = p => p.son || window.SONS?.[`sons/${p.id}.mp3`] || (window.PHOTOS ? null : `sons/${p.id}.mp3`);
-const exists = new Map();
-function probe(url) {
-  if (!url) return Promise.resolve(false);
-  if (url.startsWith('data:')) return Promise.resolve(true);
-  if (!exists.has(url)) exists.set(url, fetch(url, { method: 'HEAD' }).then(r => r.ok).catch(() => false));
-  return exists.get(url);
-}
-
-
-function createSon() {
-  let enabled = true, raf = 0, token = 0, btn = null;
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const setBtn = on => { if (btn) { btn.setAttribute('aria-pressed', on); btn.textContent = on ? '❚❚' : '▶'; } };
-  function stop() { token++; sound.stop(); setBtn(false); cancelAnimationFrame(raf); }
-  // ajoute le lecteur sous le cartel ; joue tout de suite si le son est activé
-  function attach(parent, p) {
-    stop();
-    const my = token;
-    const el = document.createElement('section');
-    el.className = 'son'; el.setAttribute('aria-label', 'Son du lieu');
-    el.innerHTML = `<h3>Le son du lieu</h3><button aria-pressed="false" aria-label="Écouter le lieu">▶</button><canvas width="600" height="80" aria-hidden="true"></canvas><p>…</p>`;
-    parent.appendChild(el);
-    btn = el.querySelector('button');
-    const note = el.querySelector('p'), wave = el.querySelector('canvas'), g = wave.getContext('2d'), buf = new Uint8Array(256);
-    let src = null;
-    const start = () => { sound.play(p, src); setBtn(true); };
-    btn.onclick = () => sound.playing ? (sound.stop(), setBtn(false)) : start();
-    probe(sonSrc(p)).then(ok => {
-      if (my !== token) return;
-      src = ok ? sonSrc(p) : null;
-      note.textContent = ok ? `Enregistré sur place${p.sonDate ? ' · ' + fmtDate(p.sonDate) : ''}`
-        : `Maquette sonore générée, à remplacer par 20 s enregistrées sur place (sons/${p.id}.mp3).`;
-      if (enabled) start();
-    });
-    const draw = () => {
-      raf = requestAnimationFrame(draw);
-      g.clearRect(0, 0, 600, 80);
-      g.strokeStyle = css('--rule'); g.lineWidth = 1; g.beginPath(); g.moveTo(0, 40); g.lineTo(600, 40); g.stroke();
-      if (!sound.playing || !sound.analyser) return;
-      sound.analyser.getByteTimeDomainData(buf);
-      g.strokeStyle = css('--minium'); g.lineWidth = 2; g.beginPath();
-      buf.forEach((v, k) => { const x = k / 255 * 600, y = 40 + (v - 128) / 128 * 70; k ? g.lineTo(x, y) : g.moveTo(x, y); });
-      g.stroke();
-    };
-    draw();
-  }
-  return { attach, stop, setEnabled(v) { enabled = v; if (!v) { sound.stop(); setBtn(false); } } };
-}
-
-return { createSon };
 
 })();
 // ── js/story.js
@@ -941,7 +776,6 @@ return { createStory };
 const { cartelHTML, versoHTML, photoSrc } = __cartel;
 const photo = __modes_photo;
 const { createConso } = __conso;
-const { createSon } = __son;
 const { createStory } = __story;
 // Carte du quartier : Google 3D Maps (Maps JavaScript API, Map3DElement), depuis le 2026-12-01.
 // Pourquoi : la Map Tiles API refuse les tuiles 3D aux comptes facturés en Europe (règles EEA du 8 juillet 2025).
@@ -1244,19 +1078,11 @@ $('keyRow').onsubmit = e => {
   // replié si l'utilisateur l'a laissé replié, et d'office en portrait (sinon il cache le quartier) — sauf si la clé manque
   if ((store.get('deskCollapsed') || portrait) && store.get('gmapsKey')) set(true);
 }
-// son : coupé d'office sur téléphone (en amphi, 30 téléphones qui jouent en même temps…) ; bouton en haut à droite
-function setSon(on) {
-  document.querySelectorAll('[data-son]').forEach(o => o.setAttribute('aria-pressed', (o.dataset.son === '1') === on));
-  $('sonBtn').setAttribute('aria-pressed', on); $('sonBtn').querySelector('span').textContent = on ? 'Son' : 'Muet';
-  ctx.son.setEnabled(on);
-}
-document.querySelectorAll('[data-son]').forEach(b => b.onclick = () => setSon(b.dataset.son === '1'));
-$('sonBtn').onclick = () => setSon($('sonBtn').getAttribute('aria-pressed') !== 'true');
 
 // ── contexte partagé avec la mise en scène
 const ctx = {
   POINTS, reduced, css, phone, stage: $('stage'), close, open, step, get current() { return current; },
-  cartelHTML, versoHTML, photoSrc, son: createSon(),
+  cartelHTML, versoHTML, photoSrc,
   // pendant la visite, la caméra est déjà sur le lieu ; sinon on y descend
   flyTo: i => tour.active ? Promise.resolve() : flyTo(AT(POINTS[i], map?.heading ?? HOME.heading), 1500),
 };
@@ -1291,7 +1117,6 @@ addEventListener('resize', () => {
   if (current < 0) flyTo(HOME, 600);
 });
 
-setSon(!phone);
 setCount();
 startMap().then(() => { window.__ready = true; });
 </script>

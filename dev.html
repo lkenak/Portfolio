@@ -95,14 +95,6 @@ input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; margin:
 .keyrow input { flex: 1; min-width: 0; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); padding: 6px 8px; font: 400 11px var(--mono); }
 .keyrow button { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 500 11px var(--mono); padding: 0 10px; cursor: pointer; }
 .row[hidden] { display: none; }
-/* ── son du lieu (js/son.js), sous le cartel ── */
-.son { background: var(--panel); border: 1px solid var(--ink); border-top: 2px solid var(--minium); width: 340px; max-width: 100%; padding: 10px 16px 12px; display: grid; grid-template-columns: 40px 1fr; gap: 6px 10px; align-items: center; }
-.son h3 { grid-column: 1 / -1; margin: 0; font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--minium); }
-.son button { width: 40px; height: 40px; border: 1px solid var(--minium); background: var(--paper); color: var(--minium); font: 500 14px var(--mono); cursor: pointer; }
-.son button[aria-pressed="true"] { background: var(--minium); color: #fff; }
-.son button:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
-.son canvas { width: 100%; height: 40px; display: block; }
-.son p { grid-column: 1 / -1; margin: 0; font: 400 10px/1.4 var(--mono); color: var(--ink-3); }
 #gAttrib { position: fixed; left: 50%; transform: translateX(-50%); bottom: 2px; font: 400 9.5px var(--mono); color: var(--ink-3); white-space: nowrap; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 /* sur la photo assombrie, le texte noir a besoin d'un fond papier */
 body[data-fond="google"] .kicker, body[data-fond="google"] h1 { display: table; background: var(--paper); padding: 4px 8px; margin-left: -8px; }
@@ -207,7 +199,7 @@ body[data-fond="google"] .credit { bottom: 44px; }
 }
 .tour .count.go { cursor: pointer; background: var(--ink); color: var(--paper); }
 .tour .count.revoir { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.son-btn, .intro { display: none; }
+.intro { display: none; }
 /* revenir à la vue d'arrivée */
 .recentre { position: fixed; z-index: 3; right: 24px; bottom: 76px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
 .recentre:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
@@ -229,19 +221,12 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
   h1 { font-size: 30px; }
   .sub, .words, .credit { display: none; }
   body:not([data-fail]) .desk { display: none; }
-  body[data-sons] .son-btn { display: flex; position: fixed; z-index: 3; top: calc(12px + env(safe-area-inset-top)); right: 12px; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    width: 52px; height: 52px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer; font: 500 9px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
-  .son-btn i { width: 18px; height: 14px; background: currentColor; clip-path: polygon(0 30%, 30% 30%, 62% 0, 62% 100%, 30% 70%, 0 70%); position: relative; }
-  .son-btn[aria-pressed="false"] i::after { content: ""; position: absolute; inset: -2px; background: linear-gradient(135deg, transparent 45%, var(--paper) 45% 55%, transparent 55%); }
-  .son-btn[aria-pressed="false"] { color: var(--ink-3); }
   .tour, body[data-fond] .tour { left: 12px; right: 12px; transform: none; bottom: calc(38px + env(safe-area-inset-bottom)); justify-content: space-between; border-color: var(--ink); }
   .tour button { min-width: 56px; min-height: 56px; font-size: 16px; }
   .tour .count { flex: 1; min-width: 0; line-height: 1.3; padding: 0 8px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tour .count.go { font-size: 14px; letter-spacing: .02em; }
   body[data-open] .tour { bottom: calc(10px + env(safe-area-inset-bottom)); }
   body[data-intro] .tour { display: none; }
-  .son button { width: 48px; height: 48px; }
-  .son { grid-template-columns: 48px 1fr; }
   /* accueil */
   .intro { display: block; position: fixed; z-index: 5; left: 12px; right: 12px; bottom: calc(38px + env(safe-area-inset-bottom)); background: var(--panel); border: 1px solid var(--ink); padding: 16px; }
   .intro[hidden] { display: none; }
@@ -281,14 +266,6 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
   <button class="desk-toggle" id="deskToggle" aria-expanded="true" aria-controls="deskBody">Pupitre <i aria-hidden="true"></i></button>
   <div class="desk-body" id="deskBody">
   <button class="visite-btn" id="visite">Visite guidée <span>11 photos, par les rues</span></button>
-  <div class="row">
-    <span class="lbl">Son</span>
-    <div class="seg" role="group" aria-label="Son des lieux">
-      <button data-son="1" aria-pressed="true">Activé</button>
-      <button data-son="0" aria-pressed="false">Coupé</button>
-    </div>
-    <span></span>
-  </div>
   <form class="keyrow" id="keyRow" hidden><input id="gkey" type="password" placeholder="Clé Google Maps (AIza…)" autocomplete="off" aria-label="Clé API Google Maps"><button>OK</button></form>
   <div class="note warn" id="fondNote"></div>
   <details class="conso"><summary>Consommation API</summary><div id="conso"></div></details>
@@ -304,8 +281,7 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
 
 
 
-<!-- mobile : son en haut à droite, et accueil (la question + deux entrées) -->
-<button class="son-btn" id="sonBtn" aria-pressed="false" aria-label="Son des lieux"><i aria-hidden="true"></i><span>Son</span></button>
+<!-- mobile : accueil (la question + deux entrées) -->
 <button class="recentre" id="recentre" aria-label="Revenir à la vue d'ensemble" title="Vue d'ensemble"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <section class="intro" id="intro" aria-label="Accueil" hidden>
   <p>Que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? Onze photos, une marche, un matin de novembre. Notre regard, et le vôtre.</p>

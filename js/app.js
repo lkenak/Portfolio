@@ -5,7 +5,6 @@
 import { cartelHTML, versoHTML, photoSrc } from './cartel.js';
 import photo from './modes/photo.js';
 import { createConso } from './conso.js';
-import { createSon } from './son.js';
 import { createStory } from './story.js';
 
 const POINTS = window.POINTS;
@@ -304,19 +303,11 @@ $('keyRow').onsubmit = e => {
   // replié si l'utilisateur l'a laissé replié, et d'office en portrait (sinon il cache le quartier) — sauf si la clé manque
   if ((store.get('deskCollapsed') || portrait) && store.get('gmapsKey')) set(true);
 }
-// son : coupé d'office sur téléphone (en amphi, 30 téléphones qui jouent en même temps…) ; bouton en haut à droite
-function setSon(on) {
-  document.querySelectorAll('[data-son]').forEach(o => o.setAttribute('aria-pressed', (o.dataset.son === '1') === on));
-  $('sonBtn').setAttribute('aria-pressed', on); $('sonBtn').querySelector('span').textContent = on ? 'Son' : 'Muet';
-  ctx.son.setEnabled(on);
-}
-document.querySelectorAll('[data-son]').forEach(b => b.onclick = () => setSon(b.dataset.son === '1'));
-$('sonBtn').onclick = () => setSon($('sonBtn').getAttribute('aria-pressed') !== 'true');
 
 // ── contexte partagé avec la mise en scène
 const ctx = {
   POINTS, reduced, css, phone, stage: $('stage'), close, open, step, get current() { return current; },
-  cartelHTML, versoHTML, photoSrc, son: createSon(),
+  cartelHTML, versoHTML, photoSrc,
   // pendant la visite, la caméra est déjà sur le lieu ; sinon on y descend
   flyTo: i => tour.active ? Promise.resolve() : flyTo(AT(POINTS[i], map?.heading ?? HOME.heading), 1500),
 };
@@ -351,6 +342,5 @@ addEventListener('resize', () => {
   if (current < 0) flyTo(HOME, 600);
 });
 
-setSon(!phone);
 setCount();
 startMap().then(() => { window.__ready = true; });
