@@ -153,7 +153,7 @@ export function createStory(ctx) {
     if (!hinted) {
       hinted = true;
       const h = document.createElement('div'); h.className = 'st-hint'; h.textContent = '← toucher les bords →';
-      $('.st-photo').appendChild(h); setTimeout(() => h.classList.add('off'), 2600); setTimeout(() => h.remove(), 3400);
+      $('.st-front').appendChild(h); setTimeout(() => h.classList.add('off'), 2600); setTimeout(() => h.remove(), 3400);
     }
   }
   function show(k, f = 'recto') {
