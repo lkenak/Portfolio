@@ -29,7 +29,7 @@ const CSS = `
 .st-full { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border: 0; background: #0b0b0bb3; color: #fff; font: 500 18px var(--mono); cursor: pointer; }
 .st-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 12px; background: #0b0b0bcc; color: #fff; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
 .st-hint.off { opacity: 0; }
-/* progression = la ligne du temps de la marche (8 h 57 → 12 h 37) : chaque photo à son heure, on voit les grappes et le blanc de midi */
+/* progression = la ligne du temps de la marche (9 h 57 → 13 h 37) : chaque photo à son heure, on voit les grappes et le blanc de midi */
 .st-prog { position: absolute; z-index: 2; top: calc(14px + env(safe-area-inset-top)); left: 18px; right: 72px; height: 26px; pointer-events: none; }
 .st-prog s { position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: #ffffff59; }
 .st-prog s.f { right: auto; width: 0; background: #fff; transition: width .6s ease; }
@@ -53,7 +53,8 @@ const CSS = `
 .st.fin .st-photo { display: none; }
 .st.fin .st-band { flex: 1; justify-content: center; }
 .st.fin .st-band h2 { font-size: 48px; }
-.st-carnet { margin-top: 18px; min-height: 44px; display: flex; align-items: center; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); text-underline-offset: 4px; }
+.st-carnet { margin-top: 18px; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--ink); color: var(--paper); font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.st-carnet + .st-acts { margin-top: 8px; } .st-carnet + .st-acts button { flex: 1; }
 .st.fin .st-x { background: var(--ink); color: var(--paper); }
 .st.fin .st-prog s { background: var(--rule); } .st.fin .st-prog s.f { background: var(--ink); }
 .st.fin .st-prog i { background: var(--ink); } .st.fin .st-prog em { color: var(--ink-3); }
@@ -137,8 +138,8 @@ export function createStory(ctx) {
       band.innerHTML = `<div class="st-k">Fin de la marche · ${N} photos · ${esc(POINTS[0].heure)} → ${esc(POINTS[N - 1].heure)}</div>
         <h2>Ici, rien ne dure tout seul.</h2>
         <p>${esc(ctx.FIN_TXT)}</p>
-        <div class="st-acts"><button class="pri" data-a="plan">Explorer le plan</button><button class="sec" data-a="debut">Revoir</button></div>
-        <a class="st-carnet" href="carnet.html">Lire notre carnet de route →</a>`;
+        <a class="st-carnet" href="carnet.html">Notre carnet de route <span aria-hidden="true">→</span></a>
+        <div class="st-acts"><button data-a="plan">Explorer le plan</button><button data-a="debut">Revoir</button></div>`;
       return;
     }
     const p = POINTS[i];

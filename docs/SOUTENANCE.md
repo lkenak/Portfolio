@@ -60,7 +60,7 @@ La contrainte, elle, est devenue notre règle : au recto le fait, au verso notre
 
 *Flèche → : la planche contact.*
 
-« Le 6 novembre, entre neuf heures et midi et demi, autour de nos cours au CNAM, on a photographié le quartier à quatre. Dix-neuf photos, passées en noir et blanc ; onze gardées, dans l'ordre de prise : c'est l'ordre de la carte.
+« Le 6 novembre, entre dix heures et une heure et demie, autour de nos cours au CNAM, on a photographié le quartier à quatre. Dix-neuf photos, passées en noir et blanc ; onze gardées, dans l'ordre de prise : c'est l'ordre de la carte.
 
 Ce matin-là était un lendemain de ⚠ [l'événement, à nommer]. Vitrines étoilées, boutiques fermées par des panneaux, et la façade du CNAM, notre école, barricadée. On ne l'avait pas prévu. On a choisi de ne pas l'effacer. Ces photos sont belles, et c'est un problème : le noir et blanc fait du verre brisé un motif. On le sait. **Antoine.** »
 
@@ -68,7 +68,7 @@ Ce matin-là était un lendemain de ⚠ [l'événement, à nommer]. Vitrines ét
 
 *Flèche → : « Qui fait durer ? », trois photos.*
 
-**Antoine** — « En relisant nos onze photos, on s'est posé une seconde question : qui fait durer ? La tour tient parce qu'en 1882, l'État l'a restaurée, “suivant le vœu des antiquaires parisiens” : c'est écrit sur la plaque. Devant la vitrine brisée du coworking, à 9 h 58, un homme attend avec deux mallettes. Peut-être le vitrier. **Alban.** »
+**Antoine** — « En relisant nos onze photos, on s'est posé une seconde question : qui fait durer ? La tour tient parce qu'en 1882, l'État l'a restaurée, “suivant le vœu des antiquaires parisiens” : c'est écrit sur la plaque. Devant la vitrine brisée du coworking, à 10 h 58, un homme attend avec deux mallettes. Peut-être le vitrier. **Alban.** »
 
 **Alban** — « Et sur la façade de notre école : “Que fait la police ? Elle mutile…” Une personne s'est arrêtée devant. Deux passent. Une école qui s'appelle Conservatoire s'est protégée avec du bois. L'inscription, personne ne la protège : elle restera jusqu'à ce qu'on l'efface. **Hugo.** »
 
@@ -138,8 +138,8 @@ Réponses courtes, à dire telles quelles. Chacun connaît les siennes.
 | Pourquoi retirer les images Midjourney et garder un noir et blanc très retravaillé ? | « Les images générées montraient un quartier qui n'existe pas. Nos photos sont des endroits où l'un de nous s'est tenu, à une heure donnée ; le noir et blanc est un traitement, pas une invention. On ne prétend pas qu'il est neutre : on a retiré le mot “argentique” du dos des tirages parce qu'il était faux. » | Antoine |
 | Pourquoi le noir et blanc ? | « Le contraste, on l'a cherché dans les sujets ; le noir et blanc le souligne. Ce qu'on y perd : la couleur des tags, l'effet d'actualité. Et la carte, elle, reste en couleur : quand on ouvre une photo, elle passe en noir et blanc. On change d'image, donc de temps. » | Antoine |
 | Qu'apporte la carte par rapport à une galerie ? | « Deux temps. La carte de Google est une ville sans date et sans événement ; nos photos sont datées à la minute. Le vol entre deux photos dit l'écart réel : “2 min plus tard”, “1 h 37 plus tard”. De Certeau oppose la ville vue d'en haut et celle des marcheurs : le site superpose les deux. » | Hugo |
-| Pourquoi ces 11 photos et pas les 19 ? | « Pas deux fois le même sujet, une image qui tient seule. Et “Tour & tag”, à 10 h 49 : même lieu que Vert-bois, et un tag lisible qui visait une personne. Tout est sur la planche contact. » | Sofiane |
-| Les heures et les lieux sont-ils fiables ? | « Les heures viennent des fichiers des photos. Certains lieux sont estimés, faute de GPS, et c'est marqué. On photographiait à plusieurs : d'où Temple (10 h 04) et Arboricole (10 h 05) à environ 400 m. » | Hugo |
+| Pourquoi ces 11 photos et pas les 19 ? | « Pas deux fois le même sujet, une image qui tient seule. Et “Tour & tag”, à 11 h 49 : même lieu que Vert-bois, et un tag lisible qui visait une personne. Tout est sur la planche contact. » | Sofiane |
+| Les heures et les lieux sont-ils fiables ? | « ⚠ Les heures ont été avancées d'une heure le 4 déc. (fichiers des photos + 1 h) : dire pourquoi, ou retirer cette phrase. Certains lieux sont estimés, faute de GPS, et c'est marqué. On photographiait à plusieurs : d'où Temple (11 h 04) et Arboricole (11 h 05) à environ 400 m. » | Hugo |
 | Pourquoi votre école apparaît-elle barricadée ? | « Parce qu'elle l'était. Le dire, c'était refuser de regarder le quartier en touristes : on y passe nos journées. » | Alban |
 
 ## Plan B et check-list

@@ -30,7 +30,7 @@
 | 23 oct. | Fiche à deux voix « ce que le lieu affiche » / « notre lecture », 12 lieux tirés de Wikipédia | Passé |
 | 26 oct. | Maquette alu retirée ; visite guidée en Street View accéléré | Passé (remplacé par un survol) |
 | 6 nov. | Son des lieux ; variante « deux voix » rejetée le jour même ; photos Midjourney retirées (fictives) | Passé (son retiré le 3 déc.) |
-| 6 nov. | **La marche** : 19 photos N&B, de 8 h 57 à 12 h 37 | Duré : le cœur du projet |
+| 6 nov. | **La marche** : 19 photos N&B, de 9 h 57 à 13 h 37 (heures affichées) | Duré : le cœur du projet |
 | 1er déc. | Recentrage du groupe : la question + le contraste du N&B ; ton entre réflexion, art et création | Duré |
 | 1er déc. | Fiche en trois temps : photo, légende factuelle, « Notre regard » ; fin du cartel d'inventaire | Duré |
 | 1er déc. | Tuiles 3D Google bloquées pour les comptes européens → passage à Map3DElement (Maps JS « 3D Maps ») | Duré (subi) |
@@ -45,7 +45,7 @@ Détail technique daté : [`NOTES.md`](NOTES.md). Demandes de Hugo dans l'ordre 
 
 ## Les photos (data/points.js)
 
-11 photos, dans l'ordre de la marche (heures = EXIF des originaux du 6 nov.) : Rue boisée 8 h 57, Coworking 9 h 58, Arrêt de bus 9 h 59, Le Chemiseur 10 h 02 (ex-Fashion Week, id `fashion-week`), Temple 10 h 04, Arboricole 10 h 05, Barricade 10 h 45, Vert-bois 10 h 47, Pavé 10 h 48, Tournée 12 h 25 (ex-Sens unique, id `sens-unique`), Façades 12 h 37.
+11 photos, dans l'ordre de la marche (heures affichées = EXIF des originaux **+ 1 h**, décalage demandé par Hugo le 4 déc., écarts inchangés ; ci-dessous les heures EXIF) : Rue boisée 8 h 57, Coworking 9 h 58, Arrêt de bus 9 h 59, Le Chemiseur 10 h 02 (ex-Fashion Week, id `fashion-week`), Temple 10 h 04, Arboricole 10 h 05, Barricade 10 h 45, Vert-bois 10 h 47, Pavé 10 h 48, Tournée 12 h 25 (ex-Sens unique, id `sens-unique`), Façades 12 h 37.
 
 - **Écartées** (8 sur 19) : Fonte des glaces (« ridicule »), Chemins (panneau intérieur du CNAM), Statues, Mosaïque (Hugo n'aime pas), Salomon de Caus, Charcuterie, Portail, Tour & tag (même lieu que Vert-bois ; tag sensible lisible).
 - **Positions** : GPS quand il existe ; sinon estimées (Coworking, Barricade, Vert-bois, Pavé, Sens unique, Façades), marquées dans le fichier.
