@@ -38,7 +38,7 @@
 | 1er déc. | Repères = petits tirages photo sur la carte ; bouton de recentrage ; mise en ligne sur dimitrijevic.fr | Duré |
 | 1er–3 déc. | « Notre regard » au dos du tirage (carte qui se retourne) ; textes du groupe ; 11 photos ; heures et lieux | Duré |
 | 3 déc. | Écran QR ; Carnet de route ; version Soutenance ; agents (recherche, jury, critique) ; retouches de textes | Duré |
-| 4 déc. | Critique en 5 regards par agents IA (photo, philo, UX, dispositif, oral : `docs/critique-2026-12-04/`), puis deux réécritures « en prenant des libertés » (demande de Hugo) et une seconde critique (`v2-*.md`) | **À valider par le groupe** |
+| 4 déc. | Critique en 5 regards par agents IA (photo, philo, UX, dispositif, oral), puis deux réécritures « en prenant des libertés » (demande de Hugo) et une seconde critique ; rapports retirés du dépôt après la soutenance (historique git) | Duré |
 | 4 déc. | Thèse « qui fait durer, qui efface ? » → réponse « Ici, rien ne dure tout seul » ; ligne « Qui fait durer ? » au dos de chaque photo ; fin de parcours sur PC ; ligne du temps et vol-horloge au téléphone ; page d'accueil à 88 Ko | À valider |
 
 Détail technique daté : [`NOTES.md`](NOTES.md). Demandes de Hugo dans l'ordre : [`HISTORIQUE-DEMANDES.md`](HISTORIQUE-DEMANDES.md).
@@ -50,7 +50,7 @@ Détail technique daté : [`NOTES.md`](NOTES.md). Demandes de Hugo dans l'ordre 
 - **Écartées** (8 sur 19) : Fonte des glaces (« ridicule »), Chemins (panneau intérieur du CNAM), Statues, Mosaïque (Hugo n'aime pas), Salomon de Caus, Charcuterie, Portail, Tour & tag (même lieu que Vert-bois ; tag sensible lisible).
 - **Positions** : GPS quand il existe ; sinon estimées (Coworking, Barricade, Vert-bois, Pavé, Sens unique, Façades), marquées dans le fichier.
 - **Originaux** : sur le PC Windows de Hugo (`Téléchargements/photos_projet`), pas dans le dépôt. Attention, ces fichiers ont été ré-exportés avec une date fausse (22-23 oct.) : les vraies heures sont celles de `points.js`.
-- **Textes** : légendes = premier jet de l'IA corrigé par le groupe ; « Notre regard » = textes du groupe, retouchés le 3 déc., puis **réécrits deux fois avec l'IA le 4 déc.** à la demande de Hugo (v4 en ligne ; trois états côte à côte : `docs/critique-2026-12-04/textes-avant-apres.md` ; archives `data/points-v2-…`, `data/points-v3-…`). Champ `soin` = ligne « Qui fait durer ? » au dos. Le texte de fin (PC et téléphone) est `FIN_TXT` dans `js/cartel.js`.
+- **Textes** : légendes = premier jet de l'IA corrigé par le groupe ; « Notre regard » = textes du groupe, retouchés le 3 déc., puis **réécrits deux fois avec l'IA le 4 déc.** à la demande de Hugo (v4 en ligne ; versions précédentes : `data/points-v2-…`, `data/points-v3-…`). Champ `soin` = ligne « Qui fait durer ? » au dos. Le texte de fin (PC et téléphone) est `FIN_TXT` dans `js/cartel.js`.
 
 ## Architecture du code
 
@@ -92,7 +92,7 @@ Détail technique daté : [`NOTES.md`](NOTES.md). Demandes de Hugo dans l'ordre 
 
 ## Pistes pour la suite
 
-- Retourner sur les lieux (Vert-bois, Coworking, Barricade) et rephotographier les mêmes cadres : ajouter un second tampon daté au dos, pour mesurer ce qui a vraiment duré. C'est la piste la plus forte des critiques (`docs/critique-2026-12-04/`).
+- Retourner sur les lieux (Vert-bois, Coworking, Barricade) et rephotographier les mêmes cadres : ajouter un second tampon daté au dos, pour mesurer ce qui a vraiment duré. C'est la piste la plus forte des critiques du 4 décembre.
 - Redévelopper les N&B depuis les originaux, avec un réglage commun.
 - Optionnel : `www.dimitrijevic.fr` (DNS) ; frise de la démarche imprimable ; carte imprimée sur alu.
 

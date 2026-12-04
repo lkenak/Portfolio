@@ -23,7 +23,7 @@ Une carte 3D du quartier des Arts-et-Métiers (Paris 3e) et onze photographies e
 | Chemin | Contenu |
 | --- | --- |
 | `index.html` | Le site, généré à partir de `dev.html` et `js/` (voir « Lancer en local »). |
-| `data/points.js` | Les onze photos : lieu, heure, position, légende, notre regard, « qui fait durer ». Les versions précédentes des textes sont à côté (`*.archive.js`). |
+| `data/points.js` | Les onze photos : lieu, heure, position, légende, notre regard, « qui fait durer ». Les versions précédentes de nos textes sont à côté (`*.archive.js`). |
 | `photos/` | Les onze photos (et leurs vignettes dans `photos/v/`). |
 | `js/` | Le code de la carte (`app.js`), du récit téléphone (`story.js`), de la fiche photo (`modes/photo.js`, `cartel.js`) et de l'écran QR (`presente.js`). `google.js`, `marqueurs.js`, `visite.js` et `streetview.js` sont l'ancienne carte (maquette en aluminium, Street View), gardée pour l'historique. |
 | `carnet.html`, `carnet/` | Le carnet de route et ses images (captures des versions successives, planche contact des 19 photos). |
@@ -38,13 +38,12 @@ Une carte 3D du quartier des Arts-et-Métiers (Paris 3e) et onze photographies e
 | --- | --- |
 | [`CONTEXTE.md`](docs/CONTEXTE.md) | Le projet de bout en bout : chronologie des choix, les photos retenues et écartées, l'architecture du site. Le meilleur point d'entrée. |
 | [`NOTES.md`](docs/NOTES.md) | Le journal de travail daté, du 23 octobre à la soutenance. |
-| [`critique-2026-12-04/`](docs/critique-2026-12-04/0-SYNTHESE.md) | Une critique du projet sous quatre regards (photographie, philosophie de l'image, ergonomie, direction artistique), puis une seconde lecture après corrections. [`textes-avant-apres.md`](docs/critique-2026-12-04/textes-avant-apres.md) montre l'évolution de nos textes. |
-| [`HISTORIQUE-DEMANDES.md`](docs/HISTORIQUE-DEMANDES.md) | Toutes les consignes données à l'IA pendant le projet, dans l'ordre, telles qu'écrites. |
+| [`HISTORIQUE-DEMANDES.md`](docs/HISTORIQUE-DEMANDES.md) | Les consignes données à l'IA pendant le projet, dans l'ordre. |
 | `archives/` | Les sauvegardes complètes des anciennes versions du site (maquette en aluminium, images générées puis retirées, son des lieux, Street View). |
 
 ## L'usage de l'IA
 
-Le site a été codé avec Claude Code (Anthropic), à partir de nos consignes. L'IA a aussi servi de regard extérieur pour challenger nos idées et nos textes, et a proposé des premiers jets que nous avons repris. La question, la marche, les photos, le choix des onze et la validation de chaque texte publié sont les nôtres. Le carnet de route (écran « La part de l'IA ») et `docs/HISTORIQUE-DEMANDES.md` le documentent sans retouche.
+Le site a été codé avec Claude Code (Anthropic), à partir de nos consignes. L'IA a aussi servi de regard extérieur pour challenger nos idées et nos textes, et a proposé des premiers jets que nous avons repris. La question, la marche, les photos, le choix des onze et la validation de chaque texte publié sont les nôtres. Le carnet de route (écran « La part de l'IA ») et `docs/HISTORIQUE-DEMANDES.md` le documentent.
 
 ## Lancer en local
 

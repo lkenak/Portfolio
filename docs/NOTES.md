@@ -223,4 +223,4 @@ Hugo n'a pas aimé la v1 mobile (retouches de la fiche bureau). Démarche : rech
 - Tests : Playwright local sans clé Google (la carte affiche son message de panne) ; PC 1440×900, téléphone 390×844 et 844×390 ; aucune erreur JS.
 
 ## Après la soutenance (décembre 2026)
-- Dépôt ouvert à l'enseignante. Retirés (restent dans l'historique git) : `docs/SOUTENANCE.md` et son archive du 3 déc., `docs/soutenance-rapports-agents.md`, les rapports d'oral `critique-2026-12-04/5-soutenance.md` et `v2-5-soutenance.md`, la vidéo `soutenance/`. README réécrit en guide du dépôt.
+- Dépôt ouvert à l'enseignante. Retirés (restent dans l'historique git) : `docs/SOUTENANCE.md` et son archive du 3 déc., `docs/soutenance-rapports-agents.md`, les rapports d'oral `critique-2026-12-04/5-soutenance.md` et `v2-5-soutenance.md`, la vidéo `soutenance/`. README réécrit en guide du dépôt. Puis retirés aussi : les critiques `docs/critique-2026-12-04/` (dont `textes-avant-apres.md`). `HISTORIQUE-DEMANDES.md` réécrit proprement (orthographe, sans messages techniques ni clés). Carnet : changer de version (Soutenance / Complet, touche M) repart toujours du premier écran.

@@ -6,8 +6,8 @@
 //   1. la photo seule (photos/<id>.jpg), entière, dans son cadre carré ;
 //   2. legende : la légende factuelle, comme sous une photo d'exposition. Des faits, pas d'adjectif évaluatif ;
 //   3. regard : notre interprétation, au dos du tirage, avec une ligne sèche « Qui fait durer ? » (champ soin).
-//   2026-12-04 : après la critique (docs/critique-2026-12-04/), légendes corrigées (faits vérifiés sur les photos)
-//   et regards réécrits autour d'une seule question : qui fait durer, qui efface ? Avant / après : docs/critique-2026-12-04/textes-avant-apres.md.
+//   2026-12-04 : après une critique du projet, légendes corrigées (faits vérifiés sur les photos)
+//   et regards réécrits autour d'une seule question : qui fait durer, qui efface ? Versions précédentes : data/points-v*.archive.js.
 // lieu : rue / adresse. heure : heure de la prise de vue (EXIF + 1 h : toutes les heures avancées d'une heure le 4 déc., écarts inchangés). statut : "dure" | "passe" | "deux" (n'est plus affiché depuis le 4 déc.).
 // lat/lon : GPS de la photo quand il existe ; sinon position estimée (marquée « estimée »), à corriger au besoin.
 window.POINTS = [

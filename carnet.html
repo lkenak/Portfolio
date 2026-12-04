@@ -569,9 +569,6 @@ function mark(i) {
   dots.querySelectorAll('i').forEach((d, k) => d.className = k < i ? 'vu' : k === i ? 'cur' : '');
 }
 function setMode(c, keep) {
-  let here = keep ? S[cur] : null;
-  // écran propre à la soutenance (QR final) → on repart du précédent qui existe dans les deux versions
-  while (here && !c && here.classList.contains('court-only')) here = COURT[COURT.indexOf(here) - 1];
   court = c;
   document.documentElement.classList.toggle('court', c);
   document.querySelectorAll('[data-court-k]').forEach(e => {
@@ -582,10 +579,8 @@ function setMode(c, keep) {
   S = c ? COURT : FULL; N = S.length;
   dots.innerHTML = '<i></i>'.repeat(N);
   history.replaceState(null, '', c ? '?soutenance' : location.pathname);
-  // vers Soutenance : toujours le premier écran (on lance la présentation) ;
-  // vers Complet : rester sur le même écran, sinon le plus proche avant lui
-  let i = 0;
-  if (here && !c) { const j = S.indexOf(here); if (j >= 0) i = j; else { const pos = FULL.indexOf(here); S.forEach((x, k) => { if (FULL.indexOf(x) <= pos) i = k; }); } }
+  // changer de version (bouton ou touche M) = repartir du premier écran
+  const i = 0;
   if (keep) { S[i].scrollIntoView({ behavior: 'instant' }); S[i].classList.add('in'); }
   mark(i);
 }
