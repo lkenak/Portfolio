@@ -1,8 +1,4 @@
 # clé Google Maps : générée au build Vercel depuis la variable GMAPS_KEY, jamais commitée
 config.js
-# données brutes, seulement pour tools/build_data.py
-data-raw/
-# notes de travail du groupe : restent en local (~/ProjetMap)
-NOTES.md
 .vercel
 .npmrc
