@@ -1,5 +1,7 @@
 # Critique complète du site et de la soutenance — 4 décembre 2026
 
+> Après la soutenance : les documents de préparation de l'oral (`SOUTENANCE.md`, rapports 5 et v2-5) ont été retirés du dépôt. Les mentions ci-dessous sont gardées telles quelles ; ces fichiers restent dans l'historique git.
+
 Cinq critiques indépendants (agents spécialisés), chacun avec son angle, puis vérification croisée par l'orchestrateur. Matériel : le site en ligne (97 captures PC 1440/1920, téléphone portrait et paysage, carnet complet et soutenance), le code, `data/points.js`, les 11 photos originales du dépôt, `docs/`.
 
 | # | Regard | Note | Rapport |
@@ -8,7 +10,7 @@ Cinq critiques indépendants (agents spécialisés), chacun avec son angle, puis
 | 2 | Philosophie, sémiologie (le propos) | **11/20** | [2-philo.md](2-philo.md) |
 | 3 | Ergonomie, rendu, accessibilité | **15/20** | [3-ux.md](3-ux.md) |
 | 4 | Direction artistique (la forme fait-elle sens ?) | **12/20** | [4-dispositif.md](4-dispositif.md) |
-| 5 | Jury de soutenance (oral, argumentation) | **13/20** → 16 atteignable | [5-soutenance.md](5-soutenance.md) |
+| 5 | Jury de soutenance (oral, argumentation) | **13/20** → 16 atteignable | rapport retiré après la soutenance |
 
 ## Verdict
 

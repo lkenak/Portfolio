@@ -1,13 +1,13 @@
 # CLAUDE.md — Ce qui dure, ce qui passe (dimitrijevic.fr)
 
-Site du projet CNAM (M2 Infocom, atelier créatif) : carte 3D du quartier des Arts-et-Métiers + 11 photos N&B. **Lire d'abord [`docs/CONTEXTE.md`](docs/CONTEXTE.md)** (projet, chronologie, architecture, pièges, préférences), puis [`docs/SOUTENANCE.md`](docs/SOUTENANCE.md) si la question touche la soutenance.
+Site du projet CNAM (M2 Infocom, atelier créatif) : carte 3D du quartier des Arts-et-Métiers + 11 photos N&B. **Lire d'abord [`docs/CONTEXTE.md`](docs/CONTEXTE.md)** (projet, chronologie, architecture, pièges, préférences). La soutenance est passée (décembre 2026).
 
 ## Règles
 
 - Ce dépôt est **public** : aucune clé API, aucun email, aucune donnée privée dans un fichier commité. La clé Google vient de la variable Vercel `GMAPS_KEY` (build → `config.js`, ignoré par git).
 - Ce dépôt est la **source unique** du site (plus de copie depuis `~/ProjetMap`).
 - Push sur `main` = mise en production (Vercel, ~30 s). Ne pousser que quand Hugo dit « pousse ». Vérifier ensuite avec `curl` sur https://dimitrijevic.fr.
-- Ne jamais supprimer l'historique des pistes abandonnées (`docs/`, `*.archive.js`, `maquettes/`, `docs/archives/`) : matière de la soutenance.
+- Ne jamais supprimer l'historique des pistes abandonnées (`docs/`, `*.archive.js`, `maquettes/`, `docs/archives/`) : c'est la trace de la démarche.
 - Textes « Notre regard » (`data/points.js`, champ `regard`) : ce sont les textes du groupe. Ne les modifier qu'avec l'accord de Hugo, et toujours montrer l'avant/après.
 - Répondre en français, court. Proposer des directions avant de refaire un design.
 
@@ -26,5 +26,5 @@ Vérification visuelle : Playwright (Chromium) en headless avec `--use-gl=angle 
 - `dev.html`, `js/` → `index.html` (généré). `data/points.js` : les 11 photos (séparé, pas besoin de rebundler).
 - `carnet.html` + `carnet/` : Carnet de route (versions Soutenance / Complet).
 - `js/presente.js` : écran QR (`#qr`). `?photo=<id>` ouvre une photo.
-- `docs/` : contexte, notes datées, soutenance, rapports d'agents, historique des demandes, archives. Non servi.
+- `docs/` : contexte, notes datées, critiques, historique des demandes, archives. Non servi.
 - `vercel.json` : build qui écrit `config.js` depuis `GMAPS_KEY`. `.vercelignore` : ce qui n'est pas servi.

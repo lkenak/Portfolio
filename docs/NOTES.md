@@ -221,3 +221,6 @@ Hugo n'a pas aimé la v1 mobile (retouches de la fiche bureau). Démarche : rech
 - `index.html` n'embarque plus les photos (88 Ko) ; vignettes `photos/v/` (160 px) ; `index-horsligne.html` pour le plan B (gitignore).
 - Carnet : écran 03 « Qui fait durer ? » (triptyque), section « 4 déc. Relire contre nous-mêmes » (Ukeles, la question appliquée au site), écran IA honnête (la question vient de la critique de l'IA), réponse + phrase dialectique.
 - Tests : Playwright local sans clé Google (la carte affiche son message de panne) ; PC 1440×900, téléphone 390×844 et 844×390 ; aucune erreur JS.
+
+## Après la soutenance (décembre 2026)
+- Dépôt ouvert à l'enseignante. Retirés (restent dans l'historique git) : `docs/SOUTENANCE.md` et son archive du 3 déc., `docs/soutenance-rapports-agents.md`, les rapports d'oral `critique-2026-12-04/5-soutenance.md` et `v2-5-soutenance.md`, la vidéo `soutenance/`. README réécrit en guide du dépôt.

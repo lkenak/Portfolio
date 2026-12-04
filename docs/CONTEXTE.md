@@ -9,7 +9,7 @@
 - **Mots imposés par l'atelier** : texture « aluminium », mot « contraste », image « friche », contrainte « les représentations ». Aluminium et friche ont quitté le visuel du site mais restent dans trois textes « Notre regard » (Arrêt de bus, Arboricole, Façades) : ne pas les dire « abandonnés ».
 - **Groupe** : Hugo (développement avec Claude Code), Antoine, Alban, Sofiane.
 - **En ligne** : https://dimitrijevic.fr (Vercel, déploiement continu depuis la branche `main` de ce dépôt).
-- **Soutenance** : 5 minutes en amphi. Déroulé, texte intégral, questions du jury et plan B : [`SOUTENANCE.md`](SOUTENANCE.md).
+- **Soutenance** : passée (5 minutes en amphi, décembre 2026). Les documents de préparation de l'oral ont été retirés du dépôt ensuite ; ils restent dans l'historique git.
 
 ## Les pages du site
 
@@ -61,7 +61,7 @@ Détail technique daté : [`NOTES.md`](NOTES.md). Demandes de Hugo dans l'ordre 
 - `js/son.js` n'existe plus dans le dépôt (son retiré) ; ancienne version dans `docs/archives/`.
 - `carnet.html` : page autonome (CSS/JS inline), images dans `carnet/`. Sections `data-court="ordre"` = version Soutenance ; `.court-only` = écran QR final ; textes alternatifs `data-court-k`.
 - `tools/build_data.py` + `data-raw/osm.json` → `data/quartier.js` (bâti OSM). `tools/build_limite.py` → `data/limite.js` (obscurité hors du quartier).
-- `maquettes/`, `comparatif.html`, `dev.html`, `docs/`, `tools/`, `data-raw/`, `soutenance/` : dans le dépôt mais **pas servis** (`.vercelignore`).
+- `maquettes/`, `comparatif.html`, `dev.html`, `docs/`, `tools/`, `data-raw/` : dans le dépôt mais **pas servis** (`.vercelignore`).
 
 ## Clé Google Maps et déploiement
 
@@ -90,17 +90,13 @@ Détail technique daté : [`NOTES.md`](NOTES.md). Demandes de Hugo dans l'ordre 
 - Ne jamais effacer l'historique des pistes abandonnées : c'est la matière de la soutenance (archiver, pas supprimer).
 - Ne pas surinterpréter les photos : décrire simplement, laisser le sens au groupe.
 
-## Ce qui reste à faire
+## Pistes pour la suite
 
-- [ ] **Groupe** : relire les textes v4 (`textes-avant-apres.md`), en refuser ou changer au moins un, valider « Ici, rien ne dure tout seul » et le texte de fin ; remplir les ⚠ de `SOUTENANCE.md` (événement de la veille, qui a pris et écrit quoi).
-- [ ] **Groupe** : retourner sur les lieux (Vert-bois, Coworking, Barricade) et photographier les mêmes cadres ; redévelopper les N&B depuis les originaux (réglage commun). C'est ce qui manque pour 17 côté photo (voir `docs/critique-2026-12-04/v2-1-photo.md`).
-- [ ] Commiter `photos/v/` (vignettes) avec le reste avant tout push : sinon les repères sont vides en ligne.
-- [ ] Répéter au chronomètre ; tester sur plusieurs téléphones ; vérifier la consigne IA auprès de l'enseignant.
-- [ ] Optionnel : `www.dimitrijevic.fr` (DNS), Barricade (« interpelle la police » jugé euphémisant par le jury simulé).
-- Idées en réserve : frise de la démarche imprimable, objet physique (carte imprimée sur alu).
+- Retourner sur les lieux (Vert-bois, Coworking, Barricade) et rephotographier les mêmes cadres : ajouter un second tampon daté au dos, pour mesurer ce qui a vraiment duré. C'est la piste la plus forte des critiques (`docs/critique-2026-12-04/`).
+- Redévelopper les N&B depuis les originaux, avec un réglage commun.
+- Optionnel : `www.dimitrijevic.fr` (DNS) ; frise de la démarche imprimable ; carte imprimée sur alu.
 
 ## Ressources hors dépôt
 
-- Document de soutenance (Claude Docs, privé) : https://claude.ai/artifact/E5XEkLCZVj9uG6wGwS2a7V — copie dans `SOUTENANCE.md`.
 - Version 7 avec la maquette alu (artifact claude.ai, privé) : https://claude.ai/artifact/J84ovgC9Cm8zZEBs31io3V — captures dans `carnet/alu.jpg` et `carnet/ia.jpg`.
 - Sauvegardes complètes des anciennes versions : `docs/archives/ProjetMap-backup-2026-11-06.tgz` (version avec photos IA, son, Street View) et `…-2026-12-01.tgz` (v1 avant le recentrage).
