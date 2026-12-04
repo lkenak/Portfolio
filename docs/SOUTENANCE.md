@@ -3,6 +3,7 @@
 Version du 4 décembre 2026, réécrite après la critique (`docs/critique-2026-12-04/`). La version du 3 décembre est archivée : `docs/archives/SOUTENANCE-2026-12-03.md`. Le document de travail en ligne (Claude Docs, privé : https://claude.ai/artifact/E5XEkLCZVj9uG6wGwS2a7V) correspond encore à l'ancienne version.
 
 **À trancher par le groupe avant la répétition** (marqué ⚠ dans le texte) :
+
 1. Nommer l'événement de la veille du 6 novembre (nature, date). Nous ne l'avons écrit nulle part ; le jury le demandera.
 2. Valider la phrase-réponse « Ici, rien ne dure tout seul » ou la remplacer par une phrase à vous (elle est dans `carnet.html`, `.rep-txt`, et à la fin du récit sur le site).
 3. Relire les textes « Notre regard » réécrits le 4 décembre (avant / après : `docs/critique-2026-12-04/textes-avant-apres.md`) : ce sont désormais les vôtres si vous les gardez, à vous de pouvoir les défendre.
@@ -26,7 +27,7 @@ Version du 4 décembre 2026, réécrite après la critique (`docs/critique-2026-
 
 **Environ 610 mots** (comptés sur le texte ci-dessous, 4 déc. après-midi), soit 4 min 20 de parole à 140 mots/min, et environ 4 min 45 avec les gestes et les silences : c'est le maximum. Au-delà en répétition, appliquer la ligne « On dépasse le temps » du plan B. Si une répétition passe sous 4 min 10, vous allez trop vite : ralentissez et tenez les silences, n'ajoutez pas de texte.
 
-Répartition : Alban ≈ 165 mots, Antoine ≈ 140, Sofiane ≈ 170, Hugo ≈ 135. Hugo, qui a piloté l'IA, tient le clavier et porte seul le bloc sur l'IA, y compris ce qu'elle a apporté à la thèse.
+Répartition : Alban ≈ 165 mots, Antoine ≈ 140, Sofiane ≈ 170, Hugo ≈ 135. Hugo, qui a piloté l'IA, tient le clavier et porte seul le bloc sur l'IA.
 
 ## Le texte de la soutenance
 
