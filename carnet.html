@@ -142,6 +142,7 @@ p { text-wrap: pretty; }
 .reponse { align-content: center; gap: 5vh; }
 .rep-txt { margin: 0; max-width: 18ch; font-weight: 800; font-stretch: 70%; font-size: clamp(48px, 8.4vw, 160px); line-height: .92; text-transform: uppercase; text-wrap: balance; }
 .rep-txt span { color: var(--minium); }
+.rep-sub { margin: 0; max-width: 46ch; font: 400 clamp(15px, 1.4vw, 22px)/1.45 var(--sans, inherit); color: var(--ink-2); }
 /* QR final de la soutenance */
 .qrfin { grid-template-columns: minmax(0, 1fr) auto; column-gap: 6vw; align-items: center; }
 .qf-txt { display: grid; gap: 3vh; }
@@ -152,7 +153,16 @@ p { text-wrap: pretty; }
 .qf-qr svg { display: block; width: 100%; height: 100%; }
 .s.court-only { display: none; }
 .court .s.court-only { display: grid; }
-.court .bil li[data-long] { display: none; }
+.court [data-long], .court .ia-note { display: none; }
+.court .ia-cols ul { gap: 1.6vh; font-size: clamp(20px, 2vw, 34px); }
+/* « Qui fait durer ? » : trois photos, trois mots */
+.trip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4vw; }
+.trip figure { margin: 0; display: grid; gap: 12px; align-content: start; }
+.trip img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #0b0b0b; max-height: 52vh; }
+.trip figcaption { display: grid; gap: 4px; }
+.trip figcaption b { font-weight: 780; font-stretch: 74%; font-size: clamp(22px, 2.3vw, 40px); line-height: 1; text-transform: uppercase; }
+.trip figcaption span { font: 400 clamp(12px, 1vw, 16px)/1.45 var(--mono); color: var(--ink-2); }
+.trip figcaption i { font-style: normal; color: var(--minium); }
 .court .bil ul { gap: 2vh; font-size: clamp(22px, 2.7vw, 48px); }
 .court .bil h2 { font-size: clamp(36px, 4.6vw, 84px); }
 .court main { display: flex; flex-direction: column; }
@@ -175,7 +185,7 @@ p { text-wrap: pretty; }
   .s { min-height: 0; padding: 64px 18px 56px; gap: 22px; }
   .cover { min-height: 100dvh; padding-top: 72px; }
   .cover .hint { display: none; }
-  .e, .pr-grid, .ia-cols, .bil, .qrfin { grid-template-columns: 1fr; gap: 22px; }
+  .e, .pr-grid, .ia-cols, .bil, .qrfin, .trip { grid-template-columns: 1fr; gap: 22px; }
   .qf-qr { width: min(80vw, 420px); padding: 22px; }
   .e figure { order: 2; }
   .mots, .regles, .chiffres { grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -206,7 +216,7 @@ p { text-wrap: pretty; }
   <h1>Ce qui a duré,<br><span>ce qui est passé</span></h1>
   <p class="lede">Six semaines, une marche, beaucoup de pistes laissées en route. Notre projet, raconté avec sa propre question.</p>
   <div class="who"><span>Hugo</span><span>Antoine</span><span>Alban</span><span>Sofiane</span></div>
-  <p class="k">23 octobre → 3 décembre 2026</p>
+  <p class="k">23 octobre → 4 décembre 2026</p>
   <p class="hint" data-court-k="Version soutenance · → pour avancer">→ ou espace pour avancer · Échap pour revenir à la carte</p>
 </section>
 
@@ -214,14 +224,14 @@ p { text-wrap: pretty; }
   <p class="k">Le point de départ</p>
   <p class="question">« Entre ce qui dure et ce qui passe, que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? »</p>
   <div class="mots">
-    <div class="mot moved"><small>Texture</small><b>Alumi&shy;nium</b><span class="tampons"><span class="tampon passe">Écran : passe</span><span class="tampon dure">Textes : dure</span></span></div>
+    <div class="mot moved"><small>Texture</small><b>Alumi&shy;nium</b><span class="tampon dure">Dans nos textes</span></div>
     <div class="mot"><small>Mot</small><b>Contraste</b><span class="tampon dure">Dure</span></div>
-    <div class="mot moved"><small>Image</small><b>Friche</b><span class="tampons"><span class="tampon passe">Écran : passe</span><span class="tampon dure">Textes : dure</span></span></div>
+    <div class="mot moved"><small>Image</small><b>Friche</b><span class="tampon dure">Dans nos textes</span></div>
     <div class="mot"><small>Contrainte</small><b>Les repré&shy;sentations</b><span class="tampon dure">Dure</span></div>
   </div>
 </section>
 
-<section data-court="3" class="s bilan" aria-label="Le bilan en un écran">
+<section data-court="4" class="s bilan" aria-label="Le bilan en un écran">
   <p class="k">Six semaines en un écran</p>
   <div class="bil">
     <div class="col passe"><h2>Ce qui est passé</h2><ul>
@@ -234,13 +244,15 @@ p { text-wrap: pretty; }
       <li data-long>Le cartel d'inventaire <i>1er déc.</i></li>
       <li data-long>La première version mobile <i>1er déc.</i></li>
       <li>Le son des lieux <i>3 déc.</i></li>
+      <li data-long>Le tri des photos en « dure » et « passe » <i>4 déc.</i></li>
+      <li data-long>Notre première réponse <i>4 déc.</i></li>
     </ul></div>
     <div class="col dure"><h2>Ce qui a duré</h2><ul>
-      <li>La question</li>
+      <li>La question, et une seconde&nbsp;: qui fait durer&nbsp;?</li>
       <li data-long>Aluminium et friche, dans nos textes</li>
       <li data-long>Le contraste du noir et blanc</li>
-      <li data-long>Noir pour ce qui dure, minium pour ce qui passe</li>
-      <li data-long>La vraie ville en 3D</li>
+      <li data-long>Le minium, la peinture qui fait durer le métal</li>
+      <li data-long>La ville selon Google, sans date</li>
       <li>La marche du 6 novembre : 11 photos</li>
       <li>Le fait d'abord, notre regard au dos</li>
       <li data-long>Le récit sur téléphone</li>
@@ -254,7 +266,7 @@ p { text-wrap: pretty; }
     <h2>Une maquette en <span class="m">aluminium</span></h2>
     <p>Le quartier en maquette lisse, comme un plan d'appli, pour mieux la retourner contre elle-même. Un curseur « Temps » froissait la feuille d'alu, sans retour possible.</p>
     <span class="tampon passe">Passe</span>
-    <p class="reste"><b>Ce qu'il en reste :</b> le code couleur. Noir pour ce qui dure, rouge minium (la peinture anti-rouille) pour ce qui passe.</p>
+    <p class="reste"><b>Ce qu'il en reste :</b> le rouge minium, la peinture anti-rouille : ce qui fait durer le métal. Il marque aujourd'hui le lieu qu'on regarde. Et l'idée d'un temps qui ne revient pas en arrière.</p>
   </div>
   <figure><img src="carnet/alu.jpg" alt="Maquette 3D grise du quartier, douze repères numérotés noirs et rouges" loading="lazy"><figcaption>Version 7, 23 octobre : douze lieux sur la maquette alu.</figcaption></figure>
 </section>
@@ -265,7 +277,7 @@ p { text-wrap: pretty; }
     <h2>La carte réelle contre la gravure</h2>
     <p>D'un côté la 3D photoréaliste de Google, de l'autre le plan de Turgot (1739), calé sur les rues d'aujourd'hui. Deux façons de représenter le même quartier.</p>
     <div class="tampons"><span class="tampon dure">Google 3D : dure</span><span class="tampon passe">Gravure : passe</span></div>
-    <p class="reste"><b>Ce qu'il en reste :</b> la vraie ville en fond de carte, assombrie hors du quartier.</p>
+    <p class="reste"><b>Ce qu'il en reste :</b> la ville selon Google en fond de carte. Pas « la vraie ville » : une représentation sans date et sans événement, sous des photos datées à la minute.</p>
   </div>
   <figure><img src="carnet/turgot.jpg" alt="Extrait du plan de Turgot de 1739 autour de Saint-Martin-des-Champs" loading="lazy"><figcaption>Plan de Turgot, 1739 (domaine public).</figcaption></figure>
 </section>
@@ -307,9 +319,10 @@ p { text-wrap: pretty; }
   <div class="txt">
     <div class="date"><i>6 nov.</i> Sur le terrain</div>
     <h2>La marche</h2>
-    <p>Une matinée à pied dans le quartier, de 8 h 57 à 12 h 37. Dix-neuf photos, toutes en noir et blanc. Onze gardées, dans l'ordre où on les a prises.</p>
+    <p data-court-k="Le 6 novembre, autour de nos cours au CNAM. Dix-neuf photos, onze gardées, dans l'ordre de la marche.">Le 6 novembre, entre 9 h et midi et demi, autour de nos cours au CNAM. Dix-neuf photos, passées en noir et blanc. Onze gardées, dans l'ordre où on les a prises. Ce matin-là, beaucoup de vitrines étaient brisées ou fermées par des panneaux, et la façade de notre école était barricadée. On ne l'avait pas prévu ; on ne l'a pas effacé. Le noir et blanc rend cette casse belle : c'est un risque, et nous le savons.</p>
     <span class="tampon dure">Dure : c'est le cœur du projet</span>
-    <p class="reste"><b>Écartées :</b> doublons d'un même lieu, images trop anecdotiques, ou qui ne tenaient pas seules.</p>
+    <p class="reste"><b>Écartées :</b> doublons d'un même lieu, images trop anecdotiques, ou qui ne tenaient pas seules. Et une photo dont le tag, lisible, visait quelqu'un : on ne l'a pas publiée.</p>
+    <p class="reste" data-long><b>Trois vitres en quatre minutes</b> (9 h 58 → 10 h 02) : un coworking, un abribus, un chemisier. Trois réparateurs différents : un vitrier, un exploitant, une assurance.</p>
   </div>
   <figure><img src="carnet/planche.jpg" alt="Planche contact des 19 photos ; les 11 retenues sont nettes, les autres estompées" loading="lazy"><figcaption>Planche contact. Nettes avec un carré rouge : les 11 photos retenues.</figcaption></figure>
 </section>
@@ -318,7 +331,7 @@ p { text-wrap: pretty; }
   <div class="txt">
     <div class="date"><i>1er déc.</i> Décision du groupe</div>
     <h2>Le recentrage</h2>
-    <p>On garde la question, et le contraste du noir et blanc. Aluminium et friche quittent l'écran, mais pas le projet : ils reviennent dans nos textes, « comme l'aluminium froissé », « comme dans la friche ». Le ton visé : entre réflexion, art et création. Pas démonstratif.</p>
+    <p>On garde la question, et le contraste du noir et blanc. Aluminium et friche quittent l'écran, mais pas le projet : ils reviennent dans nos textes : le sol « comme une feuille d'aluminium froissée », des arbres plantés, « l'inverse d'une friche ». Le ton visé : entre réflexion, art et création. Pas démonstratif.</p>
     <span class="tampon dure">Dure</span>
   </div>
   <div class="barres" aria-hidden="true"><s>Alu à l'écran</s><s>Friche à l'écran</s><span style="color:var(--ink-2)">→ dans nos mots</span><span>Contraste</span><span style="color:var(--minium)">La question</span></div>
@@ -365,26 +378,49 @@ p { text-wrap: pretty; }
   <figure><img src="carnet/qr.jpg" alt="Écran de présentation avec le titre, l'adresse dimitrijevic.fr et un grand QR code" loading="lazy"><figcaption>dimitrijevic.fr</figcaption></figure>
 </section>
 
-<section data-court="4" class="s" aria-label="La part de l'IA">
+<section class="s e" aria-label="4 décembre : relire contre nous-mêmes">
+  <div class="txt">
+    <div class="date"><i>4 déc.</i> Relecture</div>
+    <h2>Relire <span class="m">contre nous-mêmes</span></h2>
+    <p>Nous avons demandé à des agents d'IA une critique sans complaisance (photo, philosophie, design, dispositif, oral), puis nous l'avons vérifiée sur nos photos. Verdict : beau, mais sage. Nos textes répétaient « l'ancien et le neuf dans le même cadre ». Il y avait des erreurs : « huit siècles » au lieu de près de neuf, un filigrane « tirage argentique » sur des photos numériques.</p>
+    <span class="tampon passe">Passe : notre première réponse</span>
+    <p class="reste"><b>Ce qu'il en reste :</b> une seconde question, proposée par cette critique et posée à chaque photo : qui fait durer, qui efface&nbsp;? L'IA a réécrit nos textes autour d'elle ; au dos de chaque photo, nous ne signons que ce que nous assumons.</p>
+    <p data-long>La question n'est pas neuve. En 1969, l'artiste Mierle Laderman Ukeles écrit un <i>Manifeste pour un art de l'entretien</i> ; en 1973, elle lave à genoux les marches d'un musée. Ce qui dure est d'abord un travail, rarement montré. Et la question vaut pour ce site : il ne durera pas tout seul non plus. Un hébergeur, un nom de domaine à renouveler, une carte qui dépend de Google.</p>
+  </div>
+  <div class="barres" aria-hidden="true"><s>Dure / passe</s><s>Trois époques</s><span style="color:var(--minium)">Qui fait durer&nbsp;?</span></div>
+</section>
+
+<section data-court="3" class="s" aria-label="Qui fait durer ?">
+  <p class="k">En relisant nos onze photos</p>
+  <h2>Qui fait <span class="m">durer</span>&nbsp;?</h2>
+  <div class="trip">
+    <figure><img src="photos/vert-bois.jpg" alt="La tour du prieuré et la fontaine du Vertbois, avec la plaque de 1882 et le tag « J'ai faim »" loading="lazy"><figcaption><b>Restaurée en 1882</b><span>La tour : l'État, « suivant le vœu des antiquaires ». <i>« J'ai faim » : personne n'y répond.</i></span></figcaption></figure>
+    <figure><img src="photos/coworking.jpg" alt="Un homme devant une vitrine brisée, deux mallettes à ses pieds" loading="lazy"><figcaption><b>9 h 58, un homme et ses mallettes</b><span>Le verre : un vitrier, peut-être celui-ci.</span></figcaption></figure>
+    <figure><img src="photos/barricade.jpg" alt="La façade du CNAM aux fenêtres obturées, tags sur le soubassement, une personne arrêtée" loading="lazy"><figcaption><b>Notre école, barricadée</b><span>Les fenêtres : le CNAM, avec du bois. <i>L'inscription : le temps qu'on la nettoie.</i></span></figcaption></figure>
+  </div>
+</section>
+
+<section data-court="5" class="s" aria-label="La part de l'IA">
   <p class="k">La part de l'IA</p>
-  <h2>La réflexion est à nous. <span class="m">Le code, à l'IA.</span></h2>
+  <h2>L'IA a fabriqué l'outil. <span class="m">Le quartier, c'est nous qui l'avons regardé.</span></h2>
   <div class="ia-cols">
     <div><h3>Nous</h3><ul>
-      <li>la question et le choix du quartier</li>
+      <li>la question de départ</li>
       <li>la marche et les 19 photos</li>
-      <li>le tri : ce qu'on garde, ce qu'on laisse</li>
-      <li>les textes « Notre regard »</li>
-      <li>la correction des légendes</li>
-      <li>chaque décision de la frise</li>
+      <li>le choix des 11, et chaque décision de la frise</li>
+      <li>la première version des textes « Notre regard »</li>
+      <li data-long>la validation de chaque texte publié</li>
     </ul></div>
     <div class="machine"><h3>L'IA (Claude Code), sur nos consignes</h3><ul>
       <li>le code du site et de la carte</li>
-      <li>les légendes factuelles, en premier jet</li>
-      <li>les maquettes à comparer avant de choisir</li>
-      <li>les vérifications (captures, tests sur téléphone)</li>
-      <li>la mise en ligne</li>
+      <li>un premier tri des photos, tranché par nous</li>
+      <li>des critiques, et la seconde question : « qui fait durer&nbsp;? »</li>
+      <li>des réécritures de nos textes</li>
+      <li data-long>les légendes en premier jet, les maquettes à comparer</li>
+      <li data-long>l'aide à préparer cette soutenance</li>
     </ul></div>
   </div>
+  <p class="k">Notre règle : l'IA peut fabriquer l'outil et critiquer nos mots. Les photos, et la signature au dos de chacune, sont à nous.</p>
   <p class="ia-note" data-court-k="Nos consignes, reformulées pour montrer ce qui rend un prompt efficace, sont dans le carnet complet (bouton en haut à droite).">Les prompts qui suivent sont les nôtres, reformulés après coup pour montrer ce qui rend une consigne efficace.</p>
 </section>
 
@@ -474,11 +510,11 @@ p { text-wrap: pretty; }
   </div>
 </section>
 
-<section data-court="6" class="s qrfin court-only" aria-label="Le site, à vous">
+<section data-court="7" class="s qrfin court-only" aria-label="Le site, à vous">
   <div class="qf-txt">
     <p class="k">À vous</p>
     <p class="qf-url">dimitrijevic<i>.</i>fr</p>
-    <p class="qf-sub">Explorez, retournez les photos, faites-vous votre propre regard.</p>
+    <p class="qf-sub">Retournez les photos. Au dos : notre regard, et qui fait durer.</p>
     <p class="k">Hugo · Antoine · Alban · Sofiane — merci. Vos questions.</p>
   </div>
   <div class="qf-qr"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="QR code vers https://dimitrijevic.fr"><path fill="#141414" d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h2v1h-2zM13 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM13 1h2v1h-2zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h1v1h-1zM13 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h1v1h-1zM13 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h3v1h-3zM14 7h2v1h-2zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM10 8h2v1h-2zM16 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM1 9h5v1h-5zM7 9h1v1h-1zM9 9h1v1h-1zM15 9h2v1h-2zM18 9h2v1h-2zM21 9h1v1h-1zM23 9h2v1h-2zM0 10h2v1h-2zM5 10h2v1h-2zM10 10h3v1h-3zM14 10h2v1h-2zM17 10h1v1h-1zM19 10h4v1h-4zM24 10h1v1h-1zM2 11h2v1h-2zM7 11h2v1h-2zM11 11h2v1h-2zM14 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM0 12h2v1h-2zM4 12h4v1h-4zM9 12h2v1h-2zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h2v1h-2zM24 12h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM15 13h2v1h-2zM18 13h2v1h-2zM23 13h2v1h-2zM0 14h2v1h-2zM3 14h1v1h-1zM5 14h2v1h-2zM9 14h3v1h-3zM15 14h2v1h-2zM21 14h2v1h-2zM24 14h1v1h-1zM3 15h1v1h-1zM9 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h3v1h-3zM0 16h3v1h-3zM5 16h2v1h-2zM8 16h5v1h-5zM15 16h6v1h-6zM23 16h1v1h-1zM8 17h3v1h-3zM12 17h1v1h-1zM15 17h2v1h-2zM20 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM15 19h2v1h-2zM20 19h1v1h-1zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM12 20h1v1h-1zM15 20h6v1h-6zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM22 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h2v1h-2zM14 22h1v1h-1zM16 22h2v1h-2zM19 22h3v1h-3zM23 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM15 23h2v1h-2zM18 23h3v1h-3zM0 24h7v1h-7zM8 24h2v1h-2zM11 24h4v1h-4zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg></div>
@@ -490,13 +526,14 @@ p { text-wrap: pretty; }
     <li><div><b>Enlever plutôt qu'ajouter</b><span>La frise compte plus de « passe » que de « dure ». Le projet s'est construit par soustraction.</span></div></li>
     <li><div><b>Le fait d'abord, le sens ensuite</b><span>Une légende sans adjectif, puis notre regard, seulement pour qui veut le lire.</span></div></li>
     <li><div><b>Maquetter avant de construire</b><span>Une version mobile jetée ; trois maquettes ont tranché en une fois.</span></div></li>
-    <li><div><b>L'IA va vite, le tri est à nous</b><span>Elle produit des pistes en quelques minutes. Choisir lesquelles garder, c'est le travail.</span></div></li>
+    <li><div><b>L'IA va vite, le tri est à nous</b><span>Elle produit des pistes et des critiques en quelques minutes. Choisir lesquelles garder, c'est le travail.</span></div></li>
   </ol>
 </section>
 
-<section data-court="5" class="s reponse" aria-label="Notre réponse">
+<section data-court="6" class="s reponse" aria-label="Notre réponse">
   <p class="k">Que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;?</p>
-  <p class="rep-txt">Ce qui dure, c'est ce qu'on <span>choisit de regarder</span>.</p>
+  <p class="rep-txt">Ici, rien ne dure <span>tout seul</span>.</p>
+  <p class="rep-sub">La pierre dure parce qu'on la restaure. «&nbsp;J'ai faim&nbsp;» dure parce que personne ne répond. Sur ce site, c'est nous qui le faisons durer.</p>
   <p class="k">Notre réponse</p>
 </section>
 
@@ -517,8 +554,8 @@ p { text-wrap: pretty; }
 <script>
 document.documentElement.classList.add('js');
 // Deux versions, au choix en haut à droite (ou touche M) :
-//   Soutenance : 6 écrans (sections data-court="ordre"), pour les 5 minutes en amphi ; on y arrive depuis l'écran QR (#qr) avec →
-//   (départ → marche → bilan 3+3 → IA → réponse → QR final) ; texte de l'oral dans le doc « Soutenance » du groupe
+//   Soutenance : 7 écrans (sections data-court="ordre"), pour les 5 minutes en amphi ; on y arrive depuis l'écran QR (#qr) avec →
+//   (départ → marche → qui fait durer ? → bilan 3+3 → IA → réponse → QR final) ; texte de l'oral dans le doc « Soutenance » du groupe
 //   Complet : tout le carnet, pour les profs qui lisent après coup (par défaut)
 const ALL = [...document.querySelectorAll('.s')];
 ALL.forEach(x => { if (x.dataset.court) x.style.order = x.dataset.court; });

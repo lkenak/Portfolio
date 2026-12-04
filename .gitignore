@@ -2,3 +2,6 @@
 config.js
 .vercel
 .npmrc
+
+# plan B hors ligne (photos embarquées, 7 Mo) : généré par tools/bundle.py, copié à la main sur le PC de soutenance
+index-horsligne.html

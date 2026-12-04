@@ -12,11 +12,12 @@
   --paper: #e6e5e1;
   --ink: #141414;
   --ink-2: #4a4a48;
-  --ink-3: #6f6f6c;
+  --ink-3: #5e5e5b;
   --rule: #b9b8b3;
   --panel: #f2f1ee;
-  --minium: #d23a16;          /* peinture primaire anti-rouille : le seul accent, = ce qui passe */
+  --minium: #d23a16;          /* minium : la peinture anti-rouille, ce qui fait durer le métal ; marque le lieu qu'on regarde */
   --minium-soft: #d23a1622;
+  --minium-txt: #b3300f;      /* minium foncé pour le texte de moins de 18 px (contraste ≥ 4,5:1) */
   --scene-bg: #e6e5e1;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --sans: "Archivo", system-ui, sans-serif;
@@ -48,13 +49,15 @@ h1 .passe { color: var(--minium); }
 .sr-only:focus { position: fixed; left: 24px; top: 24px; width: auto; height: auto; clip: auto; z-index: 9; background: var(--paper); border: 2px solid var(--minium); padding: 6px 10px; font: 500 12px var(--mono); }
 .map-tip { position: fixed; left: 0; top: 0; z-index: 7; pointer-events: none; background: var(--paper); border: 1px solid var(--ink); padding: 4px 8px; font: 500 11px var(--mono); color: var(--ink); white-space: nowrap; }
 .map-tip[hidden] { display: none; }
+.sub a { color: var(--ink); text-underline-offset: 3px; pointer-events: auto; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
 .sub { background: color-mix(in srgb, var(--paper) 88%, transparent); padding: 6px 8px; margin-left: -8px !important; margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink-2); max-width: 400px; font-stretch: 92%; }
 
 /* ── légende des mots ── */
 .words { position: fixed; top: 22px; right: 24px; text-align: right; font: 500 11px/1.7 var(--mono); color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
 .words span { color: var(--ink); }
 
-/* ── pupitre ── */
+/* ── pupitre : outils de présentation (visite, QR, clé, consommation API). Caché du public ; ?pupitre l'affiche. ── */
+body:not([data-pupitre]) .desk { display: none; }
 .desk { position: fixed; left: 24px; bottom: 20px; width: 340px; background: var(--panel); border: 1px solid var(--rule); padding: 14px 16px 12px; }
 .row { display: grid; grid-template-columns: 74px 1fr 52px; align-items: center; gap: 10px; min-height: 36px; }
 .row + .row { border-top: 1px solid var(--rule); }
@@ -113,11 +116,31 @@ body[data-fond="google"] .credit, body[data-fond="google"] #gAttrib { background
 .tour #home[hidden] { display: none; }
 .tour .count { border: 0; background: none; cursor: default; font: 500 12px var(--mono); padding: 0 12px; min-width: 150px; text-align: center; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); line-height: 44px; }
 
-body[data-tour] #prev { display: none; }
+.tour button:disabled { opacity: .3; cursor: default; }
+.tour button:disabled:hover { background: none; }
+/* fiche ouverte sur PC : on retire l'en-tête et les crédits, la photo prend la place */
+body[data-open] .head, body[data-open] .credit { visibility: hidden; }
+/* fin du parcours sur PC */
+.pc-fin { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(640px, calc(100vw - 48px)); background: var(--panel); border: 1px solid var(--ink); padding: 32px 36px 28px; box-shadow: 0 24px 60px #0005; }
+.pc-fin .k { margin: 0; font: 500 11px/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.pc-fin h2 { margin: 14px 0 12px; font-weight: 780; font-stretch: 72%; font-size: clamp(38px, 4vw, 56px); line-height: .95; text-transform: uppercase; text-wrap: balance; }
+.pc-fin p:not(.k) { margin: 0; font-size: 17px; line-height: 1.5; max-width: 48ch; }
+.pc-fin .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; }
+.pc-fin button { min-height: 46px; padding: 0 16px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.pc-fin button.pri { background: var(--ink); color: var(--paper); }
+.pc-fin a { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); text-underline-offset: 4px; margin-left: 6px; }
+/* carte indisponible (public) : un mot, les photos restent là */
+.panne { position: fixed; z-index: 3; right: 24px; top: 20px; width: min(380px, calc(100vw - 32px)); margin: 0; background: var(--panel); border: 1px solid var(--ink); padding: 18px 20px; font-size: 15px; line-height: 1.45; }
+.panne[hidden] { display: none; }
+body[data-intro] .panne, body[data-story] .panne, body[data-open] .panne, body[data-fin] .panne { display: none; }
+.panne .p-tel { display: none; }
+@media (max-width: 760px), (max-height: 500px) { .panne .p-pc { display: none; } .panne .p-tel { display: inline; } }
+@media (max-width: 760px), (max-height: 500px) { .panne { left: 12px; right: 12px; width: auto; top: auto; bottom: calc(108px + env(safe-area-inset-bottom)); font-size: 14px; } }
 /* ── marqueurs ── */
 #pins { position: fixed; inset: 0; pointer-events: none; }
 
-.credit { position: fixed; right: 24px; bottom: 20px; font: 400 10px var(--mono); color: var(--ink-3); }
+.credit { position: fixed; right: 24px; bottom: 20px; font: 400 10px/1.5 var(--mono); color: var(--ink-3); text-align: right; }
+.credit b { font-weight: 500; color: var(--ink); }
 .credit a { color: inherit; }
 
 /* ── scène des mises en scène ── */
@@ -131,28 +154,35 @@ select#mise { width: 100%; min-height: 30px; font: 500 11px var(--mono); text-tr
 .fiche h2 { margin: 8px 0 12px; font-weight: 780; font-stretch: 74%; font-size: 30px; line-height: .98; text-transform: uppercase; text-wrap: balance; }
 .fiche .f-legende { margin: 0; font-size: 15px; line-height: 1.5; }
 .fiche .f-meta { margin: 8px 0 0; font: 400 11px/1.5 var(--mono); color: var(--ink-3); }
-.fiche .f-regard-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 16px; padding: 10px 0 2px; border: 0; border-top: 1px solid var(--ink); background: none; cursor: pointer; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--ink); }
+.fiche .f-regard-btn { display: flex; justify-content: center; gap: 10px; align-items: center; width: 100%; min-height: 48px; margin-top: 16px; padding: 0 14px; border: 1px solid var(--ink); background: var(--ink); cursor: pointer; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--paper); }
+.fiche .f-regard-btn:hover { background: var(--minium); border-color: var(--minium); }
+.fiche .f-acts { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.fiche .f-suite { min-height: 40px; padding: 0 12px; border: 1px solid var(--ink); background: none; cursor: pointer; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+.fiche .f-suite:hover { background: var(--ink); color: var(--paper); }
+.fiche .f-suite:focus-visible { outline: 3px solid var(--minium); outline-offset: 2px; }
 .fiche .f-regard-btn i { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .2s; }
 .fiche .f-regard-btn[aria-expanded="true"] i { transform: rotate(45deg); }
 .fiche .f-regard-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.fiche .f-carte { margin-top: 10px; padding: 0; border: 0; background: none; cursor: pointer; font: 500 11px var(--mono); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
+.fiche .f-carte { margin-top: 0; padding: 0; border: 0; background: none; cursor: pointer; font: 500 11px var(--mono); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; min-height: 32px; }
 @media (max-width: 760px), (max-height: 500px) {
   .fiche .f-carte { min-height: 44px; font-size: 12px; }
-  .fiche .f-regard-btn { min-height: 52px; padding: 12px 0; font-size: 12px; }
+  .fiche .f-regard-btn { min-height: 52px; font-size: 12px; }
 }
 .fiche .f-regard-txt { margin: 10px 0 0; font-size: 15px; line-height: 1.55; font-style: italic; color: var(--ink-2); }
 .fiche .f-todo { font: 400 11px/1.5 var(--mono); font-style: normal; color: var(--ink-3); border: 1px dashed var(--rule); padding: 6px 8px; }
-.fiche .f-regard-btn span { font-size: 15px; transition: transform .5s; }
-.fiche .f-regard-btn[aria-pressed="true"] span { transform: rotate(180deg); }
+.fiche .f-regard-btn .f-r-ico { font-size: 15px; transition: transform .5s; }
+.fiche .f-regard-btn[aria-pressed="true"] .f-r-ico { transform: rotate(180deg); }
 /* dos du tirage (« Notre regard ») : papier photo clair même en thème sombre, comme un vrai tirage */
 .dos { background: #f2f0ea; color: #1b1b1a; overflow-y: auto; overscroll-behavior: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120'%3E%3Ctext x='0' y='40' transform='rotate(-24 150 60)' font-family='monospace' font-size='9' letter-spacing='2' fill='%231b1b1a' fill-opacity='.05'%3EARTS ET MÉTIERS · TIRAGE ARGENTIQUE · %3C/text%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120'%3E%3Ctext x='0' y='40' transform='rotate(-24 150 60)' font-family='monospace' font-size='9' letter-spacing='2' fill='%231b1b1a' fill-opacity='.05'%3EARTS ET MÉTIERS · 6.11.2026 · %3C/text%3E%3C/svg%3E");
   box-shadow: inset 0 0 0 1px #1b1b1a14, inset 0 0 40px #8a7a5a14; }
 .dos-in { min-height: 100%; display: flex; flex-direction: column; padding: clamp(18px, 4vmin, 34px); box-sizing: border-box; }
-.dos .v-stamp { align-self: flex-start; margin: 0; padding: 5px 8px; border: 1.5px solid var(--minium); color: var(--minium); font: 500 10.5px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-2.5deg); opacity: .85; }
+.dos .v-stamp { align-self: flex-start; margin: 0; padding: 5px 8px; border: 1.5px solid var(--minium-txt); color: var(--minium-txt); font: 500 10.5px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-2.5deg); opacity: .85; }
 .dos .v-k { margin: auto 0 8px; padding-top: 18px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #6d6c68; }
 .dos .v-txt { margin: 0; font-size: clamp(16px, 2.3vmin + 8px, 22px); line-height: 1.4; font-stretch: 96%; text-wrap: pretty; }
 .dos .v-todo { font: 400 13px/1.5 var(--mono); color: #6d6c68; border: 1px dashed #1b1b1a40; padding: 10px; }
+.dos .v-soin { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid #1b1b1a26; font: 400 12px/1.5 var(--mono); color: #3d3c39; }
+.dos .v-soin b { font-weight: 500; color: #b3300f; letter-spacing: .04em; text-transform: uppercase; font-size: 11px; margin-right: 4px; }
 .dos .v-sig { margin: auto 0 0; padding-top: 14px; font: 400 11px/1.4 var(--mono); color: #6d6c68; }
 
 /* ── ancien cartel d'inventaire (non utilisé depuis le 2026-12-01) ── */
@@ -235,6 +265,7 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
   .intro { display: block; position: fixed; z-index: 5; left: 12px; right: 12px; bottom: calc(38px + env(safe-area-inset-bottom)); background: var(--panel); border: 1px solid var(--ink); padding: 16px; }
   .intro[hidden] { display: none; }
   .intro p { margin: 0 0 14px; font-size: 17px; line-height: 1.42; color: var(--ink); }
+  .intro .i-temps { margin: -6px 0 12px; font: 400 11px/1.5 var(--mono); color: var(--ink-3); }
   .intro-go { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 56px; padding: 0 16px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer;
     font: 500 14px var(--mono); text-transform: uppercase; letter-spacing: .05em; }
   .intro-go span { font-size: 11px; opacity: .7; text-transform: none; }
@@ -262,7 +293,7 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
 <header class="head">
   <div class="kicker"><span class="k-std"><span class="k-long">Atelier créatif · </span>CNAM · <b>Paris 3<sup>e</sup>, quartier n°9</b></span></div>
   <h1>Ce qui dure,<br><span class="passe">ce qui passe</span></h1>
-  <p class="sub">Que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? Onze photographies prises le 6 novembre 2026, dans l'ordre de notre marche. Notre regard, et le vôtre.</p>
+  <p class="sub">Que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? Onze photographies prises le 6 novembre 2026, dans l'ordre de notre marche. Au dos de chacune, notre regard, et une question&nbsp;: qui fait durer&nbsp;? <a href="carnet.html">Notre carnet de route →</a></p>
 </header>
 
 
@@ -290,12 +321,14 @@ body[data-open] .recentre, body[data-intro] .recentre, body[data-story] .recentr
 <!-- mobile : accueil (la question + deux entrées) -->
 <button class="recentre" id="recentre" aria-label="Revenir à la vue d'ensemble" title="Vue d'ensemble"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <section class="intro" id="intro" aria-label="Accueil" hidden>
-  <p>Que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? Onze photos, une marche, un matin de novembre. Notre regard, et le vôtre.</p>
+  <p>Que raconte le quartier des Arts-et-Métiers aujourd'hui&nbsp;? Onze photos, une marche, un matin de novembre. Au dos de chacune, notre regard.</p>
+  <p class="i-temps">Nos photos : 6 nov. 2026, 8&nbsp;h&nbsp;57 → 12&nbsp;h&nbsp;37. Dessous, la ville selon Google : des images sans date.</p>
   <button class="intro-go" id="introGo">Commencer <span>11 photos · 5 min</span></button>
   <button class="intro-free" id="introFree">ou explorer le plan</button>
 </section>
 
-<div class="credit">Photographies du groupe · CNAM — carte Google</div>
+<p class="panne" id="panne" hidden>La carte 3D ne s'affiche pas sur cet appareil. Les onze photos, elles, sont là&nbsp;: <span class="p-pc">flèche → ou «&nbsp;Visite guidée&nbsp;», en bas de l'écran.</span><span class="p-tel">touchez «&nbsp;Commencer&nbsp;».</span></p>
+<div class="credit"><b>Nos photos</b> : 6 nov. 2026, 8&nbsp;h&nbsp;57 → 12&nbsp;h&nbsp;37<br><b>Le fond</b> : la ville selon Google, des images sans date</div>
 
 <script src="config.js"></script><!-- optionnel, sur le serveur : window.GMAPS_KEY (voir config.example.js) -->
 <script src="data/points.js"></script>

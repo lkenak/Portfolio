@@ -2,7 +2,7 @@
 // Pourquoi : la Map Tiles API refuse les tuiles 3D aux comptes facturés en Europe (règles EEA du 8 juillet 2025).
 // L'ancienne carte three.js + 3D Tiles (google.js, marqueurs.js, visite.js, streetview.js) reste dans js/ pour l'historique,
 // mais n'est plus chargée. Le passage par la Maps JavaScript API est l'alternative indiquée par Google.
-import { cartelHTML, versoHTML, photoSrc } from './cartel.js';
+import { cartelHTML, versoHTML, photoSrc, esc, FIN_TXT } from './cartel.js';
 import photo from './modes/photo.js';
 import { createConso } from './conso.js';
 import { createStory } from './story.js';
@@ -17,6 +17,17 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const pad = n => String(n).padStart(2, '0');
+// le temps de la marche : « 10 h 47 » → minutes ; écart réel entre deux photos, dit pendant le vol (« 2 min plus tard », « 1 h 37 plus tard »)
+const minutes = h => { const m = /(\d+)\s*h\s*(\d+)/.exec(h || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const plusTard = k => {
+  const a = minutes(POINTS[k - 1]?.heure), b = minutes(POINTS[k]?.heure);
+  if (a == null || b == null) return '';
+  const d = b - a;
+  return d < 60 ? `${d} min plus tard` : `${Math.floor(d / 60)} h ${pad(d % 60)} plus tard`;
+};
+// pupitre (visite, QR, clé, consommation API) : outil de présentation, caché du public ; ?pupitre ou file:// l'affiche
+const pupitre = /pupitre/.test(location.search) || location.protocol === 'file:';
+if (pupitre) document.body.dataset.pupitre = '1';
 
 // ── caméras
 // quartier : boîte englobante du périmètre éclairé (data/limite.js), sinon des lieux
@@ -56,7 +67,9 @@ function loadGoogle(key) {
   (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({ key, v: 'beta', language: 'fr', region: 'FR' });
 }
 function fail(msg) {
-  document.body.dataset.fail = '1'; hideIntro();
+  document.body.dataset.fail = '1';
+  if (!pupitre) { $('panne').hidden = false; return; }   // public : un mot, et les photos restent accessibles (le récit marche sans carte)
+  hideIntro();
   document.querySelector('.desk').classList.remove('collapsed'); $('deskToggle').setAttribute('aria-expanded', true);
   $('fondNote').textContent = msg; $('keyRow').hidden = false;
 }
@@ -119,14 +132,16 @@ async function startMap() {
     fail(`Google indisponible (${e.message}).`);
   }
 }
-// repères : la photo en petit tirage, posée de travers sur la carte, avec son numéro sur une étiquette
-// (encre = ce qui dure, minium = ce qui passe, encre soulignée de minium = les deux). Le lieu ouvert : cadre minium, plus grand.
+// repères : la photo en petit tirage, posée de travers sur la carte, avec son numéro sur une étiquette noire.
+// Le lieu ouvert : cadre minium, plus grand. (Jusqu'au 3 déc., l'étiquette triait les photos en « dure » / « passe » / « deux » :
+// retiré le 4 déc., le tri imposait une lecture avant même la légende.)
+// Vignettes : photos/v/<id>.jpg (160 px) en ligne ; la photo embarquée en hors-ligne (file://).
 // Dessinés dans un canvas (polices du site comprises), puis passés à Google en <img> dans un <template>.
 const thumbs = new Map();
 const loadImg = src => thumbs.get(src) || (thumbs.set(src, new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; })), thumbs.get(src));
 async function vignette(p, i, on) {
   await document.fonts?.ready;
-  const im = await loadImg(photoSrc(p) === p.photo ? p.photo : (p.photo || photoSrc(p)));
+  const im = await loadImg(p.photo || `photos/v/${p.id}.jpg`);
   const K = 2, S = on ? 58 : 44, B = on ? 4 : 3, W = S + 2 * B + 16, H = S + 2 * B + 22;   // en px CSS
   const c = document.createElement('canvas'); c.width = W * K; c.height = H * K;
   const g = c.getContext('2d'); g.scale(K, K);
@@ -139,9 +154,8 @@ async function vignette(p, i, on) {
   if (im) { const k = Math.min(im.width, im.height); g.drawImage(im, (im.width - k) / 2, (im.height - k) / 2, k, k, -S / 2, -S / 2, S, S); }
   const n = String(i + 1).padStart(2, '0'), tw = on ? 30 : 24, th = on ? 20 : 16;
   const tx = -S / 2 - B - 4, ty = S / 2 + B - th / 2;
-  g.fillStyle = p.statut === 'passe' ? '#d23a16' : '#141414';
+  g.fillStyle = on ? '#d23a16' : '#141414';
   g.fillRect(tx, ty, tw, th);
-  if (p.statut === 'deux') { g.fillStyle = '#d23a16'; g.fillRect(tx, ty + th - 3, tw, 3); }
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = `800 ${on ? 14 : 11.5}px Archivo, "Arial Narrow", sans-serif`;
   g.fillText(n, tx + tw / 2, ty + th / 2 + 0.5);
@@ -204,6 +218,7 @@ function setCount(txt) {
   const c = $('count'), open = !!document.body.dataset.open;
   c.classList.remove('go', 'revoir');
   $('home').hidden = open || (current < 0 && !tour.active);   // ⌂ : revenir à la vue d'ensemble (ou quitter la visite)
+  $('prev').disabled = tour.active ? tour.i <= 0 : current <= 0;   // ← ne fait rien sur la photo 01 ni à l'accueil
   if (phone) {   // téléphone : un seul bouton, commencer ou reprendre le récit
     c.textContent = current >= 0 ? `Reprendre · ${pad(current + 1)} ${POINTS[current].nom}` : `Commencer · ${POINTS.length} photos`;
     return c.classList.add('go');
@@ -214,12 +229,36 @@ function setCount(txt) {
   else { c.textContent = `▶ Visite guidée · ${POINTS.length} photos`; c.classList.add('go'); }
 }
 function open(i) {
-  current = (i + POINTS.length) % POINTS.length;
+  if (i < 0) return;
+  if (i >= POINTS.length) return fin();
+  fermeFin();
+  current = i;
   const p = POINTS[current];
   paintMarkers();
   document.body.dataset.open = mode.id;
   setCount();
   mode.show(ctx, current);
+}
+// fin du parcours (PC) : la même fin que sur téléphone, au lieu de reboucler sur la photo 01
+let finEl = null;
+function fermeFin() { finEl?.remove(); finEl = null; delete document.body.dataset.fin; }
+function fin() {
+  if (tour.active) { tour.active = false; delete document.body.dataset.tour; $('next').setAttribute('aria-label', 'Lieu suivant'); }
+  close(false); current = -1; paintMarkers(); flyTo(HOME, 1800); setCount();
+  document.body.dataset.fin = '1';
+  finEl = document.createElement('section');
+  finEl.className = 'pc-fin'; finEl.setAttribute('role', 'dialog'); finEl.setAttribute('aria-labelledby', 'pcfin-t');
+  finEl.innerHTML = `<p class="k">Fin de la marche · ${POINTS.length} photos · 6 nov. 2026, ${esc(POINTS[0].heure)} → ${esc(POINTS.at(-1).heure)}</p>
+    <h2 id="pcfin-t">Ici, rien ne dure tout seul.</h2>
+    <p>${esc(FIN_TXT)}</p>
+    <div class="acts"><button class="pri" data-a="plan">Explorer le plan</button><button data-a="debut">Revoir depuis le début</button><a href="carnet.html">Lire notre carnet de route →</a></div>`;
+  finEl.addEventListener('click', e => {
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'plan') fermeFin();
+    if (a === 'debut') { fermeFin(); open(0); }
+  });
+  $('stage').appendChild(finEl);
+  finEl.querySelector('.pri').focus();
 }
 function close(home = true) {
   if (!document.body.dataset.open) return;
@@ -233,11 +272,11 @@ function close(home = true) {
 const tour = {
   active: false, i: -1, busy: false,
   async go(i) {
-    if (i >= POINTS.length) return this.quit();
+    if (i >= POINTS.length) return fin();
     this.busy = true; this.i = i;
     close(false);
     current = i; paintMarkers();
-    setCount(`Visite · vers ${pad(i + 1)} · ${POINTS[i].nom}`);
+    setCount(`Vers ${pad(i + 1)} · ${POINTS[i].nom}${i ? ' · ' + plusTard(i) : ''}`);
     const from = POINTS[i - 1];
     const heading = from ? bearing(from, POINTS[i]) : HOME.heading;
     await flyTo(AT(POINTS[i], heading), i === 0 ? 4200 : 3600);
@@ -246,7 +285,7 @@ const tour = {
     open(i);
     $('next').setAttribute('aria-label', i + 1 < POINTS.length ? `Vers ${pad(i + 2)}` : 'Terminer la visite');
   },
-  start() { hideIntro(); this.active = true; document.body.dataset.tour = '1'; this.go(0); },
+  start() { hideIntro(); fermeFin(); this.active = true; document.body.dataset.tour = '1'; this.go(0); },
   next() { if (!this.busy) this.go(this.i + 1); },
   quit() {
     this.active = false; delete document.body.dataset.tour; $('next').setAttribute('aria-label', 'Lieu suivant');
@@ -264,14 +303,14 @@ addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'Enter') tour.next();
     return;
   }
-  if (e.key === 'Escape') document.body.dataset.open ? close() : goHome();
+  if (e.key === 'Escape') finEl ? fermeFin() : document.body.dataset.open ? close() : goHome();
   if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) location.href = 'carnet.html';
   if (e.key === 'ArrowRight') open(current + 1);
-  if (e.key === 'ArrowLeft') open(current < 0 ? POINTS.length - 1 : current - 1);
+  if (e.key === 'ArrowLeft' && current > 0) open(current - 1);
 });
 const step = d => d > 0
   ? (tour.active ? tour.next() : open(current + 1))
-  : (tour.active ? (tour.i > 0 && !tour.busy && tour.go(tour.i - 1)) : open(current < 0 ? POINTS.length - 1 : current - 1));
+  : (tour.active ? (tour.i > 0 && !tour.busy && tour.go(tour.i - 1)) : current > 0 && open(current - 1));
 function goHome() {
   if (tour.active) return tour.quit();
   close(false); current = -1; paintMarkers(); flyTo(HOME, 1400); setCount();
@@ -311,7 +350,7 @@ $('keyRow').onsubmit = e => {
 // ── contexte partagé avec la mise en scène
 const ctx = {
   POINTS, reduced, css, phone, stage: $('stage'), close, open, step, get current() { return current; },
-  cartelHTML, versoHTML, photoSrc,
+  cartelHTML, versoHTML, photoSrc, esc,
   // pendant la visite, la caméra est déjà sur le lieu ; sinon on y descend
   flyTo: i => tour.active ? Promise.resolve() : flyTo(AT(POINTS[i], map?.heading ?? HOME.heading), 1500),
 };
@@ -323,7 +362,7 @@ window.__ctx = ctx; window.__tour = tour;
 const brouillon = location.protocol === 'file:' || /brouillon/.test(location.search);
 window.BROUILLON = brouillon;
 const story = createStory({
-  POINTS, photoSrc, versoHTML, reduced, brouillon,
+  POINTS, photoSrc, versoHTML, reduced, brouillon, esc, plusTard, minutes, FIN_TXT, hasMap: () => !!map,
   setCurrent(k) { current = k; paintMarkers(); },
   flyToPoint(k, ms) {
     const from = POINTS[k - 1];

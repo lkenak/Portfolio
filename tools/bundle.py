@@ -10,7 +10,7 @@ PKG = re.compile(r"^import\s+.+?\s+from\s+'[^.][^']*';\n", re.M)
 hoisted = []
 
 def wrap(name, path):
-    src = (ROOT / 'js' / path).read_text()
+    src = (ROOT / 'js' / path).read_text(encoding='utf-8')
     for imp in PKG.findall(src):
         if imp not in hoisted: hoisted.append(imp)
     src = PKG.sub('', src)
@@ -21,7 +21,7 @@ def wrap(name, path):
         src += '\nreturn { %s };\n' % ', '.join(named)
     return f'// ── js/{path}\nconst {name} = await (async () => {{\n{src}\n}})();\n'
 
-app = (ROOT / 'js/app.js').read_text()
+app = (ROOT / 'js/app.js').read_text(encoding='utf-8')
 mods, binds = [], []
 for spec, path in LOCAL.findall(app):
     name = '__' + re.sub(r'\W', '_', path[:-3])
@@ -34,13 +34,18 @@ last_import = max((i for i, l in enumerate(lines) if l.startswith('import ')), d
 wrapped = ''.join(wrap(n, p) for n, p in mods)
 body = '\n'.join(lines[:last_import + 1]) + '\n' + ''.join(h for h in hoisted if h not in app) + wrapped + '\n'.join(binds) + '\n' + '\n'.join(lines[last_import + 1:])
 
-html = (ROOT / 'dev.html').read_text()
+html = (ROOT / 'dev.html').read_text(encoding='utf-8')
 tag = '<script type="module" src="js/app.js"></script>'
 assert tag in html
 html = html.replace(tag, '<script type="module">\n// Fichier généré par tools/bundle.py — modifier dev.html et js/, pas ce fichier.\n' + body + '</script>')
-# photos embarquées : en file://, le WebGL refuse les images locales (origine « null »)
+# En ligne (index.html) : les photos restent des fichiers (photos/<id>.jpg, vignettes photos/v/<id>.jpg) : page légère,
+# chargée en quelques secondes même en 4G d'amphi (avant le 4 déc., 7,5 Mo de photos embarquées bloquaient la page).
+(ROOT / 'index.html').write_text(html, encoding='utf-8', newline='\n')
+print('index.html', len(html.encode()) // 1024, 'Ko,', len(mods), 'modules embarqués')
+# Hors ligne (index-horsligne.html, plan B sur clé USB, non servi) : photos embarquées,
+# car en file:// le canvas refuse les images locales (origine « null »).
 import base64, json
 photos = {f'photos/{f.name}': 'data:image/jpeg;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((ROOT / 'photos').glob('*.jpg'))}
-html = html.replace('<script src="data/points.js"></script>', '<script src="data/points.js"></script>\n<script>window.PHOTOS = ' + json.dumps(photos) + ';</script>')
-(ROOT / 'index.html').write_text(html)
-print('index.html', len(html) // 1024, 'Ko,', len(mods), 'modules embarqués')
+off = html.replace('<script src="data/points.js"></script>', '<script src="data/points.js"></script>\n<script>window.PHOTOS = ' + json.dumps(photos) + ';</script>')
+(ROOT / 'index-horsligne.html').write_text(off, encoding='utf-8', newline='\n')
+print('index-horsligne.html', len(off.encode()) // 1024, 'Ko')
