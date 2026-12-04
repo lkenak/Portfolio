@@ -13,7 +13,7 @@ window.POINTS = [
     id: "rue-boisee", nom: "Rue boisée", lieu: "Boulevard de Sébastopol", heure: "8 h 57",
     lat: 48.86702, lon: 2.35314, statut: "passe",
     legende: "Vitrines de boutiques murées de panneaux de bois, sous une façade haussmannienne.",
-    regard: "Les arbres de la rue Volta ont ici un double : le bois, mais du bois mort, aggloméré, vissé sur les vitrines pour les protéger. Au-dessus des panneaux, une enseigne promet « l'art d'habiller vos fenêtres ». Ce paysage provisoire, monté en prévision d'une manifestation, raconte l'attente d'un événement plus que l'événement lui-même. C'est l'éphémère qui s'organise."
+    regard: "Ici, le bois n'a rien de vivant : aggloméré, vissé sur les vitrines pour les protéger. Au-dessus des panneaux, une enseigne promet « l'art d'habiller vos fenêtres ». Ce paysage provisoire, monté en prévision d'une manifestation, raconte l'attente d'un événement plus que l'événement lui-même. C'est l'éphémère qui s'organise."
   },
   {
     id: "coworking", nom: "Coworking", lieu: "Rue Notre-Dame-de-Nazareth, côté boulevard de Sébastopol", heure: "9 h 58",
@@ -31,19 +31,19 @@ window.POINTS = [
     id: "fashion-week", nom: "Fashion Week", lieu: "Le Chemiseur · rue Notre-Dame-de-Nazareth", heure: "10 h 02",
     lat: 48.86718, lon: 2.36007, statut: "passe",
     legende: "Vitrine d'un chemisier, verre étoilé par un impact. Trois chemises sur bustes derrière.",
-    regard: "Derrière la vitrine éclatée, des chemises impeccables sur des mannequins sans tête. L'élégance du commerce et la violence de l'impact se superposent dans une même image. Le titre joue sur ce décalage : la vitrine, faite pour séduire, montre désormais une fracture. Les mannequins, sans visage, semblent aussi indifférents que les passants."
+    regard: "Derrière la vitrine éclatée, des chemises impeccables sur des mannequins sans tête. L'élégance du commerce et la violence de l'impact se superposent dans une même image. La vitrine, faite pour séduire, montre désormais une fracture. Les mannequins, sans visage, ne regardent rien : ils continuent de vendre."
   },
   {
     id: "temple", nom: "Temple", lieu: "Rue du Temple, près de la place de la République", heure: "10 h 04",
     lat: 48.867192, lon: 2.362969, statut: "dure",
     legende: "Angle d'immeuble arrondi portant deux plaques « Rue du Temple », l'une en haut, l'autre à hauteur d'homme.",
-    regard: "Deux plaques pour une même rue. L'une est ancienne et gravée dans la pierre, l'autre est émaillée et plus récente. Le nom ne change pas, seule la manière de le dire évolue. Cette image est la plus discrète de la série, mais c'est peut-être la plus juste : le quartier se nomme lui-même, à plusieurs époques, sur le même angle de mur."
+    regard: "Deux plaques pour une même rue, posées à deux hauteurs, à deux époques. Le nom ne change pas, seule la manière de le dire évolue. Cette image est la plus discrète de la série, mais c'est peut-être la plus juste : le quartier se nomme lui-même, à plusieurs époques, sur le même angle de mur."
   },
   {
     id: "arboricole", nom: "Arboricole", lieu: "Rue de Turbigo, vers la rue Volta", heure: "10 h 05",
     lat: 48.865936, lon: 2.357969, statut: "deux",
     legende: "Rue plantée d'arbres en alignement, entre lampadaires et façades d'immeubles.",
-    regard: "Sous la voûte des arbres, la rue disparaît presque. Ici, c'est le vivant qui encadre la ville : les feuillages changent à chaque saison, alors que les façades et les lampadaires restent les mêmes. Comme dans la friche, la nature s'installe dans la structure établie. Dans ce quartier minéral, elle rappelle que tout ce qui dure n'est pas en pierre."
+    regard: "Sous la voûte des arbres, la rue disparaît presque. Ici, c'est le vivant qui encadre la ville : les feuillages changent à chaque saison, alors que les façades et les lampadaires restent les mêmes. Rien n'est sauvage pourtant : ce sont des arbres plantés, l'inverse d'une friche. Ici, la nature est un choix de la ville. Dans ce quartier minéral, elle rappelle que tout ce qui dure n'est pas en pierre."
   },
   {
     id: "barricade", nom: "Barricade", lieu: "CNAM · rue du Vertbois", heure: "10 h 45",
@@ -61,7 +61,7 @@ window.POINTS = [
     id: "pave", nom: "Pavé", lieu: "Abords du CNAM", heure: "10 h 48",
     lat: 48.8673, lon: 2.3553, statut: "deux",   // position estimée (pas de GPS)
     legende: "Pavés descellés et fissurés.",
-    regard: "Le sol de la ville, qu'on ne regarde jamais. Les pavés se déchaussent, se fendent, se déplacent. Ce matériau du temps long s'use sous les pas et les roues, et il a souvent servi d'outil de contestation dans l'histoire parisienne. Ici, le durable porte les plis de tout ce qui l'a traversé."
+    regard: "Le sol de la ville, qu'on ne regarde jamais. Les pavés se déchaussent, se fendent, se déplacent. Ce matériau du temps long s'use sous les pas et les roues, et il a souvent servi d'outil de contestation dans l'histoire parisienne. Ici, le durable garde la trace de tout ce qui l'a traversé."
   },
   {
     id: "sens-unique", nom: "Sens unique", lieu: "Abords du CNAM", heure: "12 h 25",
@@ -73,6 +73,6 @@ window.POINTS = [
     id: "facades", nom: "Façades", lieu: "Abords du CNAM", heure: "12 h 37",
     lat: 48.86655, lon: 2.35415, statut: "deux",   // position estimée (pas de GPS) : prise vers midi et demi, après la matinée au CNAM
     legende: "Trois immeubles mitoyens à un carrefour. Celui du milieu, contemporain, est habillé de lames métalliques.",
-    regard: "Trois immeubles, trois âges. Au milieu des façades anciennes, un bâtiment contemporain habillé de lames métalliques s'impose. C'est presque notre carte de l'aluminium, à l'échelle d'une rue. Ce contraste-là n'est pas une rupture : c'est l'architecture elle-même qui montre que le durable aussi se transforme et s'ajoute à ce qui existe déjà."
+    regard: "Trois immeubles, trois âges. Au milieu des façades anciennes, un bâtiment contemporain habillé de lames métalliques s'impose. On pense à l'aluminium : une peau de métal posée entre les pierres, à l'échelle d'une rue. Ce contraste-là n'est pas une rupture : c'est l'architecture elle-même qui montre que le durable aussi se transforme et s'ajoute à ce qui existe déjà."
   }
 ];
