@@ -582,9 +582,10 @@ function setMode(c, keep) {
   S = c ? COURT : FULL; N = S.length;
   dots.innerHTML = '<i></i>'.repeat(N);
   history.replaceState(null, '', c ? '?soutenance' : location.pathname);
-  // rester sur le même écran s'il existe dans les deux versions, sinon le plus proche avant lui
+  // vers Soutenance : toujours le premier écran (on lance la présentation) ;
+  // vers Complet : rester sur le même écran, sinon le plus proche avant lui
   let i = 0;
-  if (here) { const j = S.indexOf(here); if (j >= 0) i = j; else { const pos = FULL.indexOf(here); S.forEach((x, k) => { if (FULL.indexOf(x) <= pos) i = k; }); } }
+  if (here && !c) { const j = S.indexOf(here); if (j >= 0) i = j; else { const pos = FULL.indexOf(here); S.forEach((x, k) => { if (FULL.indexOf(x) <= pos) i = k; }); } }
   if (keep) { S[i].scrollIntoView({ behavior: 'instant' }); S[i].classList.add('in'); }
   mark(i);
 }
